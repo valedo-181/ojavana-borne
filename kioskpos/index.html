@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille. Réservez un appel de 15 minutes pour parler de votre besoin et fixer votre démo gratuite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
 <title>KioskPOS · Borne de commande pour restaurants · L'heure de pointe, sans la file</title>
 <style>
-:root{--night:#5A010E;--night-2:#6e0a19;--night-3:#650714;--ink-n:#F7EFE3;--mute-n:#dcc4b3;--soft-n:#F2E6D4;--line-n:#7a2230;--amber:#F5C542;--day:#F2E6D4;--day-2:#eadbc4;--ink:#5A010E;--mute:#6e3b3b;--teal:#5A010E;--teal-hi:#6e0a19;--mint:#F5C542;--line:#e0cdb0;--ok:#2e6b2f;--disp:Arial,Helvetica,sans-serif;--serif:Arial,Helvetica,sans-serif;--mono:Arial,Helvetica,sans-serif}
+:root{--night:#211634;--night-2:#2e2146;--night-3:#281c3d;--ink-n:#FFF7DE;--mute-n:#cfc3e6;--soft-n:#FFEEBD;--line-n:#3d2f5c;--amber:#7556FF;--day:#FFEEBD;--day-2:#fbe3a0;--ink:#211634;--mute:#4a3d63;--teal:#211634;--teal-hi:#2e2146;--mint:#A895FF;--line:#ecd9a0;--ok:#2e6b2f;--disp:"Bricolage Grotesque",system-ui,sans-serif;--serif:"Bricolage Grotesque",system-ui,sans-serif;--mono:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--day);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--day);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 a{color:var(--teal)}a:hover{color:var(--teal-hi)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -17,18 +20,18 @@ section{padding:88px 24px}
 .night{background:var(--night);color:var(--ink-n)}
 .white{background:#fff}
 .clock{margin:0 0 14px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--teal)}
-.night .clock{color:var(--mint)}.clock.amber{color:var(--amber)}
+.night .clock{color:var(--mint)}.clock.amber{color:var(--mint)}
 h1,h2,h3{margin:0}
-h1,h2{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.06}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:1.04}
 h1{font-size:66px;margin-bottom:20px;line-height:1.02}
 h2{font-size:44px;margin-bottom:16px}
 h1 em,h2 em{font-style:normal;font-weight:400;color:var(--teal)}
 .night h1 em,.night h2 em{color:var(--mint)}
-h2 em.amber{color:var(--amber)!important}
+h2 em.amber{color:var(--mint)!important}
 .lead{margin:0 0 40px;font-size:19px;color:var(--mute);max-width:700px}
 .night .lead{color:var(--soft-n)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--amber);color:var(--night);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
-.btn:hover{background:#f7d36b;color:var(--night);transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--amber);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{background:#8a70ff;color:#fff;transform:translateY(-1px)}
 .btn.ghost{background:none;border:1px solid #3a4847;color:var(--ink-n);font-weight:600}
 .btn.ghost:hover{background:var(--night-2)}
 .btn.sm{min-height:44px;padding:0 20px;font-size:16px;font-weight:600}
@@ -36,7 +39,7 @@ h2 em.amber{color:var(--amber)!important}
 .card{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--day)}
 .night .card{background:var(--night-2);border-color:var(--line-n)}
 .tag{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-.night .tag{color:var(--amber)}
+.night .tag{color:var(--mint)}
 .card h3{font-family:var(--disp);font-size:23px;margin-bottom:8px}
 .card p{margin:0;font-size:16px;color:var(--mute)}
 .night .card p{color:var(--soft-n)}
@@ -46,14 +49,14 @@ h2 em.amber{color:var(--amber)!important}
 .check li{display:flex;gap:12px}
 .check svg{flex:none;margin-top:3px}
 /* banner + header */
-.promo{display:block;background:var(--amber);color:var(--ink);text-align:center;padding:10px 16px;font-size:15px;font-weight:600;text-decoration:none}
-.promo:hover{color:var(--ink)}
+.promo{display:block;background:var(--amber);color:#fff;text-align:center;padding:10px 16px;font-size:15px;font-weight:600;text-decoration:none}
+.promo:hover{color:#fff}
 header{position:sticky;top:0;z-index:20;background:rgba(12,17,18,.94);border-bottom:1px solid var(--line-n);backdrop-filter:blur(8px)}
 header .wrap{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-n)}
 .logo:hover{color:var(--ink-n)}
-.logo i{position:relative;width:38px;height:38px;border-radius:11px;background:var(--amber);display:flex;align-items:center;justify-content:center;font:normal 900 22px var(--disp);color:var(--night)}.logo i::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--ink-n)}
-.logo b{font:400 19px var(--disp);letter-spacing:-.02em}.logo b span{font-weight:900;color:var(--amber)}
+.logo i{position:relative;width:38px;height:38px;border-radius:11px;background:var(--amber);display:flex;align-items:center;justify-content:center;font:normal 900 22px var(--disp);color:#fff}.logo i::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--ink-n)}
+.logo b{font:400 19px var(--disp);letter-spacing:-.02em}.logo b span{font-weight:800;color:var(--mint)}
 .hclock{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:16px}
 /* hero */
 .hero{padding:64px 24px 56px}
@@ -87,7 +90,7 @@ header .wrap{padding:14px 24px;display:flex;align-items:center;justify-content:s
 .price span{font-size:20px;color:var(--mute-n)}
 .pills{margin:0 0 28px;display:flex;flex-wrap:wrap;gap:10px}
 .pills span{border:1px solid #3a4847;padding:6px 12px;border-radius:999px;font-size:15px}
-.pills .save{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:700}
+.pills .save{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:700}
 .small-n{margin:16px 0 0;font-size:14px;color:var(--mute-n)}
 /* ROI */
 .sliders{display:flex;flex-direction:column;gap:18px}
@@ -107,7 +110,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
 .gallery figure{margin:0}
 .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
 .gallery figcaption{margin-top:10px;font:700 18px var(--disp)}
-.gallery figcaption span{display:block;font:400 15px Arial,Helvetica,sans-serif;color:var(--mute)}
+.gallery figcaption span{display:block;font:400 15px "Bricolage Grotesque",sans-serif;color:var(--mute)}
 .network{margin-top:20px;padding:24px;border-radius:16px;border:1px solid var(--line-n);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .network p{margin:0;font-size:17px}.network span{color:var(--soft-n)}
 .network a{color:var(--mint);font-weight:700}
@@ -133,7 +136,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 footer a{color:var(--soft-n)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--night);border-top:1px solid var(--line-n);padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--ink-n)}
-.bar strong{color:var(--amber)}
+.bar strong{color:var(--mint)}
 /* film */
 dialog.film{padding:0;border:0;background:#000;max-width:min(96vw,1100px);width:100%;border-radius:16px;overflow:hidden}
 dialog.film::backdrop{background:rgba(0,0,0,.85)}
