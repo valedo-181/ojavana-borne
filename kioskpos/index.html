@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille. Réservez un appel de 15 minutes pour parler de votre besoin et fixer votre démo gratuite.">
+<title>KioskPOS · Borne de commande pour restaurants · L'heure de pointe, sans la file</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--night:#002941;--night-2:#0a3753;--night-3:#06314b;--ink-n:#EAF5F1;--mute-n:#a9c7c6;--soft-n:#CFE8E1;--line-n:#1d4a63;--amber:#FD6E6E;--day:#EEF7F4;--day-2:#CFE8E1;--ink:#002941;--mute:#3b5866;--teal:#002941;--teal-hi:#0a3753;--mint:#FD6E6E;--line:#b9d6ce;--ok:#1d6b4f;--disp:"Unbounded",system-ui,sans-serif;--serif:"Unbounded",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--day);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--teal)}a:hover{color:var(--teal-hi)}
+.wrap{max-width:1180px;margin:0 auto}
+section{padding:88px 24px}
+.night{background:var(--night);color:var(--ink-n)}
+.white{background:#fff}
+.clock{margin:0 0 14px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--teal)}
+.night .clock{color:var(--mint)}.clock.amber{color:var(--amber)}
+h1,h2,h3{margin:0}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:56px;margin-bottom:20px;line-height:1.05}
+h2{font-size:38px;margin-bottom:16px}
+h1 em,h2 em{font-style:normal;font-weight:300;color:var(--teal)}
+.night h1 em,.night h2 em{color:var(--mint)}
+h2 em.amber{color:var(--amber)!important}
+.lead{margin:0 0 40px;font-size:19px;color:var(--mute);max-width:700px}
+.night .lead{color:var(--soft-n)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--amber);color:var(--night);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{background:#ff8a8a;color:var(--night);transform:translateY(-1px)}
+.btn.ghost{background:none;border:1px solid #3a4847;color:var(--ink-n);font-weight:600}
+.btn.ghost:hover{background:var(--night-2)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:16px;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--day)}
+.night .card{background:var(--night-2);border-color:var(--line-n)}
+.tag{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.night .tag{color:var(--amber)}
+.card h3{font-family:var(--disp);font-size:23px;margin-bottom:8px}
+.card p{margin:0;font-size:16px;color:var(--mute)}
+.night .card p{color:var(--soft-n)}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.split>*{flex:1 1 440px;min-width:0}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.check li{display:flex;gap:12px}
+.check svg{flex:none;margin-top:3px}
+/* banner + header */
+.promo{display:block;background:var(--amber);color:var(--ink);text-align:center;padding:10px 16px;font-size:15px;font-weight:600;text-decoration:none}
+.promo:hover{color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:rgba(12,17,18,.94);border-bottom:1px solid var(--line-n);backdrop-filter:blur(8px)}
+header .wrap{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-n)}
+.logo:hover{color:var(--ink-n)}
+.logo i{position:relative;width:38px;height:38px;border-radius:11px;background:var(--amber);display:flex;align-items:center;justify-content:center;font:normal 900 22px var(--disp);color:var(--night)}.logo i::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--ink-n)}
+.logo b{font:400 19px var(--disp);letter-spacing:-.02em}.logo b span{font-weight:900;color:var(--amber)}
+.hclock{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:16px}
+/* hero */
+.hero{padding:64px 24px 56px}
+.hero-media{border-radius:20px;overflow:hidden;background:var(--night-2);aspect-ratio:4/5;max-height:560px}
+.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero .sub{margin:0 0 32px;font-size:20px;color:var(--soft-n);max-width:540px}
+.hero .note{margin:14px 0 0;font-size:15px;color:var(--mute-n)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.proof{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:20px 24px;border:1px solid var(--line-n);border-radius:16px;background:var(--night-2)}
+.proof span{font-size:16px}.proof strong{font-family:var(--disp)}.proof .c{color:var(--mute-n)}
+.proof a{margin-left:auto;color:var(--mint);font-weight:600;font-size:15px}
+.facts{margin-top:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.facts div{padding:16px 20px;border-radius:12px;background:var(--night-3);border:1px solid var(--line-n)}
+.facts strong{display:block;font-size:16px}.facts span{font-size:14px;color:var(--mute-n)}
+.question{margin:64px 0 0;text-align:center;font:700 30px/1.2 var(--disp);letter-spacing:-.02em}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.steps b{font-family:var(--mono);color:var(--teal);font-size:16px;margin-top:2px}
+.steps h3{font-size:18px;font-weight:600;margin-bottom:2px}
+.steps p{margin:0;font-size:16px;color:var(--mute)}
+.product{max-width:460px;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+.chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+/* offer */
+.offer{display:flex;flex-wrap:wrap;border-radius:24px;overflow:hidden;background:var(--night);color:var(--ink-n)}
+.offer>div{flex:1 1 520px;min-width:0;padding:48px}
+.offer>img{flex:1 1 360px;min-width:0;min-height:420px;object-fit:cover}
+.price{margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.price b{font:800 52px var(--disp);letter-spacing:-.03em}
+.price span{font-size:20px;color:var(--mute-n)}
+.pills{margin:0 0 28px;display:flex;flex-wrap:wrap;gap:10px}
+.pills span{border:1px solid #3a4847;padding:6px 12px;border-radius:999px;font-size:15px}
+.pills .save{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:700}
+.small-n{margin:16px 0 0;font-size:14px;color:var(--mute-n)}
+/* ROI */
+.sliders{display:flex;flex-direction:column;gap:18px}
+.sliders label{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.sliders .row{display:flex;justify-content:space-between;gap:12px}
+.sliders output{font-family:var(--mono);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
+.roi{align-self:flex-start;background:var(--night);color:var(--ink-n);border-radius:20px;padding:36px}
+.roi .big{margin:4px 0 0;font:800 44px var(--disp);letter-spacing:-.03em;color:var(--mint)}
+.roi .sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line-n);padding-top:20px;margin-top:24px}
+.roi .sub3 span{display:block;font-size:13px;color:var(--mute-n)}
+.roi .sub3 strong{font-size:17px}
+.roi a{color:var(--mint);font-weight:600}
+.pay{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.pay img{height:32px;width:auto}
+/* gallery */
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.gallery figcaption{margin-top:10px;font:700 18px var(--disp)}
+.gallery figcaption span{display:block;font:400 15px Inter,sans-serif;color:var(--mute)}
+.network{margin-top:20px;padding:24px;border-radius:16px;border:1px solid var(--line-n);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.network p{margin:0;font-size:17px}.network span{color:var(--soft-n)}
+.network a{color:var(--mint);font-weight:700}
+/* booking */
+.book{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px}
+.book h3{font:700 24px var(--disp);margin-bottom:20px}
+.book ol{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:14px}
+.book ol li{display:flex;gap:14px}
+.book ol b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--day-2);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.book .btn{width:100%;min-height:58px;font-size:18px}
+.badges{margin:14px 0 0;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:15px;color:var(--ok);font-weight:600}
+.legal{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{min-height:64px;padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:19px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--teal);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 22px;color:var(--mute);font-size:17px}
+footer{background:var(--night);color:var(--mute-n);padding:40px 24px 110px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer a{color:var(--soft-n)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--night);border-top:1px solid var(--line-n);padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--ink-n)}
+.bar strong{color:var(--amber)}
+/* film */
+dialog.film{padding:0;border:0;background:#000;max-width:min(96vw,1100px);width:100%;border-radius:16px;overflow:hidden}
+dialog.film::backdrop{background:rgba(0,0,0,.85)}
+dialog.film video{width:100%;height:auto}
+dialog.film button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;cursor:pointer;z-index:2}
+@media (max-width:720px){
+  body{font-size:17px}
+  section{padding:64px 20px}
+  h1{font-size:36px}h2{font-size:27px}
+  .question{font-size:21px}
+  .price b{font-size:38px}.roi .big{font-size:34px}
+  .offer>div{padding:28px}
+  .hclock{display:none}
+  .proof a{margin-left:0}
+  .bar .txt{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media video{display:none}.hero-media{background:url(/img/borne-seule.jpg) center/cover}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<a class="promo" href="#offre">Offre de lancement · <strong>caisse + borne + terminal à −55 %</strong> · 50 premières commandes →</a>
+
+<header>
+<div class="wrap">
+<a class="logo" href="#top" aria-label="KioskPOS, accueil"><i>K</i><b>Kiosk<span>POS</span></b></a>
+<div class="actions">
+<span class="hclock" aria-hidden="true">12:00</span>
+<a class="btn sm" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+</div>
+</div>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section id="top" class="night hero">
+<div class="wrap">
+<div class="split">
+<div style="flex-basis:520px">
+<p class="clock amber">12:00 · POUR FAST-FOODS, SNACKS ET CAFÉS SUISSES</p>
+<h1>L'heure de pointe, <em>sans la file.</em></h1>
+<p class="sub">La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille.</p>
+<div class="actions">
+<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+<button class="btn ghost" type="button" id="open-film">▶ Voir le film (1 min)</button>
+</div>
+<p class="note">Un appel de 15 minutes pour comprendre votre besoin, puis une démo gratuite sur votre carte.</p>
+</div>
+<div class="hero-media" style="flex-basis:420px"><video autoplay muted loop playsinline preload="auto" poster="/img/hero-krousty.jpg" aria-hidden="true"><source src="/video/hero.mp4" type="video/mp4"></video></div>
+</div>
+<div class="proof">
+<span class="c">Déjà en service chez</span>
+<span><strong>Pizza'Fun</strong> <span class="c">Neuchâtel</span></span>
+<span><strong>Big Boss Snack Bar</strong> <span class="c">La Neuveville</span></span>
+<span><strong>Curtis</strong> <span class="c">Courtelary</span></span>
+<span><strong>Krousty</strong> <span class="c">Lausanne</span></span>
+<a href="#installations">Voir les installations →</a>
+</div>
+<div class="facts">
+<div><strong>TWINT et cartes</strong><span>Visa, Mastercard, PostFinance</span></div>
+<div><strong>Support à Boudry (NE)</strong><span>FR · DE · EN · IT</span></div>
+<div><strong>Installée en 48 h à 5 jours</strong><span>Votre carte programmée par nos soins</span></div>
+<div><strong>Un seul système</strong><span>Borne + caisse O'javana</span></div>
+</div>
+</div>
+</section>
+
+<!-- 2. LE COÛT DES FILES -->
+<section class="night">
+<div class="wrap">
+<p class="clock amber">12:15</p>
+<h2 style="max-width:820px">Chaque midi, votre comptoir décide de votre <em class="amber">chiffre d'affaires.</em></h2>
+<p class="lead">Quand une seule personne prend les commandes, encaisse et répond au téléphone, votre restaurant ne peut pas servir plus vite qu'elle.</p>
+<div class="grid">
+<article class="card"><p class="tag">La file qui fait fuir</p><p>Ils entrent, voient la file, regardent l'heure. Et ressortent sans rien dire.</p></article>
+<article class="card"><p class="tag">L'erreur qui coûte deux fois</p><p>Une commande mal comprise, c'est un produit refait, un client déçu et du temps perdu en plein service.</p></article>
+<article class="card"><p class="tag">Le supplément oublié</p><p>En plein rush, personne n'a le temps de proposer la boisson, le menu ou le dessert.</p></article>
+</div>
+<p class="question">Combien de clients sont repartis de chez vous ce midi&nbsp;?</p>
+</div>
+</section>
+
+<!-- 3. COMMENT ÇA MARCHE -->
+<section>
+<div class="wrap split">
+<img class="product" src="/img/borne-seule.jpg" alt="Borne de commande 23,8 pouces sur pied" loading="lazy" style="flex:1 1 360px">
+<div style="flex-basis:520px">
+<p class="clock">12:20 · COMMENT ÇA MARCHE</p>
+<h2>De la file au ticket, <em>en cinq gestes.</em></h2>
+<p class="lead" style="margin-bottom:28px">Avec la borne KioskPOS, vos clients commandent et paient eux-mêmes. Votre comptoir n'est plus le goulot d'étranglement.</p>
+<ol class="steps">
+<li><b>01</b><div><h3>Ils choisissent</h3><p>Vos produits en grand, en photo, classés comme sur votre carte.</p></div></li>
+<li><b>02</b><div><h3>Ils personnalisent</h3><p>Sans oignons, sauce à part, taille XL. Il n'y a plus rien à interpréter.</p></div></li>
+<li><b>03</b><div><h3>La borne propose</h3><p>Une boisson, des frites, un dessert. À chaque commande, sans oublier, sans insister.</p></div></li>
+<li><b>04</b><div><h3>Ils paient</h3><p>Sur le terminal de paiement noir, fixé à côté de l'écran.</p></div></li>
+<li><b>05</b><div><h3>Votre cuisine reçoit</h3><p>Le ticket sort avec le numéro de commande, la commande arrive en cuisine sans ressaisie.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- 4. AVANTAGES -->
+<section class="white">
+<div class="wrap">
+<p class="clock">12:30</p>
+<h2 style="margin-bottom:40px">Votre équipe ne court plus <em>après la caisse.</em></h2>
+<div class="grid">
+<div class="card"><p class="tag">Pour vous</p><h3>Un service que vous maîtrisez</h3><p>Plus de commandes prises pendant l'heure de pointe, un supplément proposé à chaque client.</p></div>
+<div class="card"><p class="tag">Pour votre équipe</p><h3>Moins de pression au comptoir</h3><p>Plus de temps pour préparer, servir et accueillir. Les commandes arrivent directement en cuisine.</p></div>
+<div class="card"><p class="tag">Pour vos clients</p><h3>Commander à leur rythme</h3><p>Ils commandent à leur rythme, dans leur langue, sans faire la queue pour passer commande.</p></div>
+</div>
+<div class="chips">
+<span><strong>Écran</strong> · tactile 23,8″ anti-reflet</span>
+<span><strong>Pose</strong> · sur pied ou sur comptoir</span>
+<span><strong>Langues</strong> · plusieurs au choix</span>
+<span><strong>Lecteur</strong> · carte de fidélité</span>
+<span><strong>Ticket</strong> · avec numéro de commande</span>
+<span><strong>Paiement</strong> · TWINT, Visa, Mastercard, PostFinance</span>
+<span><strong>Caisse</strong> · fonctionne avec la caisse O'javana</span>
+<span><strong>Installation</strong> · 48 h à 5 jours</span>
+</div>
+</div>
+</section>
+
+<!-- 5. OFFRE -->
+<section id="offre">
+<div class="wrap offer">
+<div>
+<p class="clock amber">12:35 · OFFRE DE LANCEMENT</p>
+<h2 style="margin-bottom:12px">Caisse + borne + terminal.</h2>
+<p class="lead" style="margin-bottom:28px">Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
+<p class="price"><b>CHF 1'999.–</b><span>au lieu de <s>CHF 4'400.–</s></span></p>
+<p class="pills"><span class="save">Vous économisez CHF 2'401.–</span><span>Réservé aux 50 premières commandes</span></p>
+<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+<p class="small-n">Programmation de votre carte et installation sur place : CHF 380, une seule fois. On vous explique tout pendant l'appel.</p>
+</div>
+<img src="/img/produit-curtis.jpg" alt="Borne de commande installée chez Curtis à Courtelary" loading="lazy">
+</div>
+</section>
+
+<!-- 6. CALCULATEUR -->
+<section class="white">
+<div class="wrap split" style="align-items:flex-start">
+<div style="flex-basis:520px">
+<p class="clock">12:35 · VOTRE CALCUL</p>
+<h2 style="font-size:clamp(32px,4vw,46px)">Combien la borne peut vous rapporter&nbsp;?</h2>
+<p class="lead" style="margin-bottom:28px;font-size:17px">Faites le calcul avec les chiffres de votre restaurant. Déplacez les curseurs.</p>
+<form class="sliders" id="roi" onsubmit="return false">
+<label><span class="row"><span>Commandes par jour</span><output data-for="orders"></output></span><input type="range" name="orders" min="10" max="400" step="5" value="80" data-unit=""></label>
+<label><span class="row"><span>Ticket moyen</span><output data-for="ticket"></output></span><input type="range" name="ticket" min="5" max="60" step="1" value="18" data-unit=" CHF"></label>
+<label><span class="row"><span>Jours d'ouverture par mois</span><output data-for="days"></output></span><input type="range" name="days" min="10" max="31" step="1" value="26" data-unit=" jours"></label>
+<label><span class="row"><span>Commandes en plus par jour, grâce à moins de clients qui repartent</span><output data-for="extra"></output></span><input type="range" name="extra" min="0" max="50" step="1" value="5" data-unit=""></label>
+<label><span class="row"><span>Clients qui acceptent un supplément proposé par la borne</span><output data-for="pct"></output></span><input type="range" name="pct" min="0" max="50" step="1" value="10" data-unit=" %"></label>
+<label><span class="row"><span>Prix moyen du supplément</span><output data-for="supp"></output></span><input type="range" name="supp" min="1" max="15" step="0.5" value="4" data-unit=" CHF"></label>
+</form>
+</div>
+<div class="roi" style="flex-basis:380px" aria-live="polite">
+<p style="margin:0;font-size:15px;color:var(--mute-n)">Chiffre d'affaires supplémentaire</p>
+<p class="big" id="r-month">CHF 0.–</p>
+<p style="margin:0;color:var(--mute-n)">par mois</p>
+<div class="sub3">
+<div><span>Par an</span><strong id="r-year">CHF 0.–</strong></div>
+<div><span>Commandes en plus</span><strong id="r-orders">CHF 0.–</strong></div>
+<div><span>Suppléments</span><strong id="r-extras">CHF 0.–</strong></div>
+</div>
+<p style="margin:24px 0 0"><a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Vérifier ce calcul avec nous →</a></p>
+<p style="margin:16px 0 0;font-size:13px;color:var(--mute-n)">Simulation basée uniquement sur les chiffres que vous entrez. Les valeurs de départ sont des exemples, pas des résultats mesurés. Ce n'est pas une garantie.</p>
+</div>
+</div>
+<div class="wrap pay">
+<span style="font-size:15px;color:var(--mute)">Paiements acceptés sur la borne</span>
+<img src="/img/pay-twint.png" alt="TWINT" loading="lazy">
+<img src="/img/pay-visa.png" alt="Visa" loading="lazy">
+<img src="/img/pay-mastercard.png" alt="Mastercard" loading="lazy">
+<img src="/img/pay-postfinance.png" alt="PostFinance" loading="lazy">
+</div>
+</section>
+
+<!-- 7. INSTALLATIONS -->
+<section id="installations">
+<div class="wrap">
+<p class="clock">12:45 · ILS NOUS FONT CONFIANCE</p>
+<h2>Ce n'est pas un film. <em>C'est déjà leur quotidien.</em></h2>
+<p class="lead">Des restaurants de Suisse romande ont déjà changé leur heure de pointe avec la borne KioskPOS.</p>
+<div class="grid gallery" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+<figure><img src="/img/pizzafun.jpg" alt="Borne de commande chez Pizza'Fun à Neuchâtel" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
+<figure><img src="/img/bigboss.jpg" alt="Borne de commande chez Big Boss Snack Bar à La Neuveville" loading="lazy"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
+<figure><img src="/img/curtis.jpg" alt="Borne de commande chez Curtis à Courtelary" loading="lazy"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
+<figure><img src="/img/krousty.jpg" alt="Deux bornes de commande chez Krousty à Lausanne" loading="lazy"><figcaption>Krousty<span>Lausanne</span></figcaption></figure>
+</div>
+<p style="margin:32px 0 0"><a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je veux la même chez moi</a></p>
+</div>
+</section>
+
+<!-- 8. SUPPORT -->
+<section class="night">
+<div class="wrap">
+<p class="clock">12:50 · LE SUPPORT CHANGE TOUT</p>
+<h2 style="margin-bottom:40px">Une équipe suisse, <em>à côté de chez vous.</em></h2>
+<div class="grid">
+<div class="card"><h3>Support en Suisse</h3><p>Une équipe basée à Boudry (NE) répond en français, en allemand, en anglais ou en italien.</p></div>
+<div class="card"><h3>Un seul système</h3><p>La borne fait partie de la caisse O'javana. Un seul interlocuteur, une seule carte à gérer, aucune double saisie.</p></div>
+<div class="card"><h3>Installée en 48 h à 5 jours</h3><p>On programme votre carte et on installe la borne chez vous.</p></div>
+</div>
+<div class="network">
+<p><strong>Plusieurs établissements ?</strong> <span>Menus centralisés, tableau de bord multi-sites et un interlocuteur dédié.</span></p>
+<a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Parler de mon réseau →</a>
+</div>
+</div>
+</section>
+
+<!-- 9. RÉSERVATION -->
+<section id="demo">
+<div class="wrap split" style="align-items:flex-start">
+<div>
+<p class="clock">13:00 · PRÊT À DÉMARRER ?</p>
+<h2 style="margin-bottom:24px">Parlons de votre restaurant. <em>15 minutes au téléphone.</em></h2>
+<ul class="check">
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Un appel de 15 minutes, à l'heure que vous choisissez.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On écoute votre besoin : votre carte, votre espace, vos heures de pointe.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On fixe ensemble votre démo gratuite, sur votre propre carte.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuit et sans engagement.</li>
+</ul>
+</div>
+<div class="book">
+<h3>Choisissez l'heure de votre appel.</h3>
+<ol>
+<li><b>1</b>Ouvrez notre agenda et choisissez un créneau de 15 minutes.</li>
+<li><b>2</b>Indiquez votre nom, votre numéro de téléphone et votre restaurant.</li>
+<li><b>3</b>On vous appelle à l'heure choisie et on fixe votre démo gratuite.</li>
+</ol>
+<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je réserve mon appel</a>
+<p class="badges"><span>✓ Gratuit</span><span>✓ Sans engagement</span><span>✓ 15 minutes</span></p>
+<p class="legal">La réservation s'ouvre dans Google Agenda. Vos données servent uniquement à organiser votre appel et votre démonstration. <a href="/confidentialite">Confidentialité</a></p>
+</div>
+</div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="white">
+<div class="faq">
+<h2 style="font-size:clamp(32px,4vw,46px);margin-bottom:28px">Vos questions, nos réponses.</h2>
+<details open><summary>Est-ce compliqué à utiliser ?</summary><p>Non. Vos clients choisissent avec de grandes images et quelques touches, comme sur un smartphone. Et pour votre équipe, l'interface suit la même logique que la caisse O'javana.</p></details>
+<details><summary>Est-ce adapté à mon restaurant ?</summary><p>La borne est pensée pour les fast-foods, snacks, kebabs, burgers, pizzerias et cafés qui ont des heures de pointe. Elle existe sur pied ou sur comptoir. La démo sert justement à vérifier qu'elle convient à votre espace et à votre carte.</p></details>
+<details><summary>Comment les commandes arrivent-elles en cuisine ?</summary><p>Directement, dès que le client a payé. Elles s'affichent sur un écran de cuisine (en option) ou sortent sur l'imprimante de la cuisine, sans ressaisie.</p></details>
+<details><summary>Quels moyens de paiement sont acceptés ?</summary><p>TWINT, Visa, Mastercard et PostFinance, sur le terminal de paiement fixé à la borne.</p></details>
+<details><summary>Combien coûte la borne ?</summary><p>Offre de lancement : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
+<details><summary>Est-elle compatible avec mon système de caisse ?</summary><p>La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
+<details><summary>Combien de temps faut-il pour l'installation ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
+<p style="margin:28px 0 0;font-size:18px">Une autre question ? Posez-la pendant l'appel. <a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener" style="font-weight:700">Réserver mon appel gratuit →</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span><strong style="color:var(--ink-n)">KioskPOS</strong> · kioskpos.ch · Borne et caisse O'javana, installées et suivies en Suisse romande</span>
+<span><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></span>
+</div>
+</footer>
+
+<div class="bar">
+<div class="wrap">
+<span class="txt"><strong>−55 %</strong> · Caisse + borne + terminal à CHF 1'999.–</span>
+<a class="btn sm" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+</div>
+</div>
+
+<dialog class="film" id="film" aria-label="Film : 12:00">
+<button type="button" id="close-film" aria-label="Fermer le film">×</button>
+<video controls playsinline preload="none" poster="/video/film-poster.jpg"><source src="/video/film.mp4" type="video/mp4"></video>
+</dialog>
+
+<script>
+(function(){
+  // Film
+  var d=document.getElementById('film'),v=d.querySelector('video');
+  document.getElementById('open-film').addEventListener('click',function(){d.showModal();v.play().catch(function(){});});
+  function close(){v.pause();d.close();}
+  document.getElementById('close-film').addEventListener('click',close);
+  d.addEventListener('click',function(e){if(e.target===d)close();});
+  d.addEventListener('close',function(){v.pause();});
+  // FAQ : une question ouverte à la fois
+  var ds=document.querySelectorAll('.faq details');
+  ds.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)ds.forEach(function(y){if(y!==x)y.open=false;});});});
+  // Calculateur
+  var f=document.getElementById('roi');
+  function chf(n){return 'CHF '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"'")+'.–';}
+  function calc(){
+    var g=function(k){return Number(f.elements[k].value);};
+    f.querySelectorAll('input').forEach(function(i){f.querySelector('output[data-for="'+i.name+'"]').textContent=i.value+i.dataset.unit;});
+    var a=g('extra')*g('ticket')*g('days'), b=g('orders')*g('pct')/100*g('supp')*g('days');
+    document.getElementById('r-month').textContent=chf(a+b);
+    document.getElementById('r-year').textContent=chf((a+b)*12);
+    document.getElementById('r-orders').textContent=chf(a);
+    document.getElementById('r-extras').textContent=chf(b);
+  }
+  f.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>
