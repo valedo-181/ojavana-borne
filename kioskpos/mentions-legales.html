@@ -40,6 +40,15 @@ footer .in{padding-block:28px 40px;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--butter)}
 footer a:hover{color:#A895FF}
 @media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+.logo i{animation:kpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.logo i::after{animation:ktap 3.2s ease-in-out 1s infinite}
+.logo i::before{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:kring 3.2s ease-out 1s infinite;box-sizing:border-box}
+.logo:hover i{animation:kwiggle .5s ease-in-out}
+@keyframes kpop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ktap{0%,70%,100%{transform:scale(1)}78%{transform:scale(.55)}86%{transform:scale(1.35)}}
+@keyframes kring{0%,76%{opacity:0;transform:scale(1)}80%{opacity:.9}100%{opacity:0;transform:scale(3.2)}}
+@keyframes kwiggle{0%,100%{transform:none}30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.logo i,.logo i::after,.logo i::before{animation:none}}
 </style>
 </head>
 <body>
