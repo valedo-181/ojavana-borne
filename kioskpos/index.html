@@ -61,7 +61,7 @@ header .wrap{padding:14px 24px;display:flex;align-items:center;justify-content:s
 .logo:hover{color:var(--ink-n)}
 .logo i{position:relative;width:38px;height:38px;border-radius:11px;background:var(--amber);display:flex;align-items:center;justify-content:center;font:normal 900 22px var(--disp);color:#fff}.logo i::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--ink-n)}
 .logo b{font:400 19px var(--disp);letter-spacing:-.02em}.logo b span{font-weight:800;color:var(--mint)}
-.hclock{font-family:var(--mono);font-weight:700;color:#fff;font-size:16px}
+.hclock{font-family:var(--mono);font-weight:700;color:#fff;font-size:16px;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px;min-width:62px}.hclock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(117,86,255,.25)}
 /* hero */
 .hero{padding:64px 24px 56px}
 .hero-media{border-radius:20px;overflow:hidden;background:var(--night-2);aspect-ratio:4/5;max-height:560px}
@@ -158,7 +158,7 @@ dialog.film button{position:absolute;top:10px;right:10px;width:44px;height:44px;
   .question{font-size:21px}
   .price b{font-size:38px}.roi .big{font-size:34px}
   .offer>div{padding:28px}
-  .hclock{display:none}
+  .hclock{font-size:14px}
   .proof a{margin-left:0}
   .bar .txt{font-size:14px}
 }
@@ -453,6 +453,25 @@ dialog.film button{position:absolute;top:10px;right:10px;width:44px;height:44px;
     document.getElementById('r-extras').textContent=chf(b);
   }
   f.addEventListener('input',calc);calc();
+  // Horloge qui suit le défilement : de 12:00 à 13:00
+  var hc=document.querySelector('.hclock'),marks=[];
+  document.querySelectorAll('p.clock').forEach(function(p){var m=p.textContent.match(/(\d{1,2}):(\d{2})/);if(m)marks.push({el:p,min:(+m[1])*60+(+m[2])});});
+  function fmt(t){t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+  var ticking=false;
+  function tick(){
+    ticking=false;if(!hc||!marks.length)return;
+    var line=window.innerHeight*0.45,t=marks[0].min;
+    for(var i=0;i<marks.length;i++){
+      var y=marks[i].el.getBoundingClientRect().top;
+      if(y<=line){t=marks[i].min;var n=marks[i+1];
+        if(n){var ny=n.el.getBoundingClientRect().top;if(ny>line&&ny>y){t=marks[i].min+(n.min-marks[i].min)*Math.min(1,(line-y)/(ny-y));}}
+      }
+    }
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)t=marks[marks.length-1].min;
+    var txt=fmt(t);if(hc.textContent!==txt)hc.textContent=txt;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(tick);}},{passive:true});
+  window.addEventListener('resize',tick);tick();
 })();
 </script>
 </body>
