@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille. Réservez un appel de 15 minutes pour parler de votre besoin et fixer votre démo gratuite.">
 <title>KioskPOS · Borne de commande pour restaurants · L'heure de pointe, sans la file</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--night:#002941;--night-2:#0a3753;--night-3:#06314b;--ink-n:#EAF5F1;--mute-n:#a9c7c6;--soft-n:#CFE8E1;--line-n:#1d4a63;--amber:#FD6E6E;--day:#EEF7F4;--day-2:#CFE8E1;--ink:#002941;--mute:#3b5866;--teal:#002941;--teal-hi:#0a3753;--mint:#FD6E6E;--line:#b9d6ce;--ok:#1d6b4f;--disp:"Unbounded",system-ui,sans-serif;--serif:"Unbounded",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root{--night:#5A010E;--night-2:#6e0a19;--night-3:#650714;--ink-n:#F7EFE3;--mute-n:#dcc4b3;--soft-n:#F2E6D4;--line-n:#7a2230;--amber:#F5C542;--day:#F2E6D4;--day-2:#eadbc4;--ink:#5A010E;--mute:#6e3b3b;--teal:#5A010E;--teal-hi:#6e0a19;--mint:#F5C542;--line:#e0cdb0;--ok:#2e6b2f;--disp:Arial,Helvetica,sans-serif;--serif:Arial,Helvetica,sans-serif;--mono:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--day);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--day);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 a{color:var(--teal)}a:hover{color:var(--teal-hi)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -22,16 +19,16 @@ section{padding:88px 24px}
 .clock{margin:0 0 14px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--teal)}
 .night .clock{color:var(--mint)}.clock.amber{color:var(--amber)}
 h1,h2,h3{margin:0}
-h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1.08}
-h1{font-size:56px;margin-bottom:20px;line-height:1.05}
-h2{font-size:38px;margin-bottom:16px}
-h1 em,h2 em{font-style:normal;font-weight:300;color:var(--teal)}
+h1,h2{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.06}
+h1{font-size:66px;margin-bottom:20px;line-height:1.02}
+h2{font-size:44px;margin-bottom:16px}
+h1 em,h2 em{font-style:normal;font-weight:400;color:var(--teal)}
 .night h1 em,.night h2 em{color:var(--mint)}
 h2 em.amber{color:var(--amber)!important}
 .lead{margin:0 0 40px;font-size:19px;color:var(--mute);max-width:700px}
 .night .lead{color:var(--soft-n)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--amber);color:var(--night);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
-.btn:hover{background:#ff8a8a;color:var(--night);transform:translateY(-1px)}
+.btn:hover{background:#f7d36b;color:var(--night);transform:translateY(-1px)}
 .btn.ghost{background:none;border:1px solid #3a4847;color:var(--ink-n);font-weight:600}
 .btn.ghost:hover{background:var(--night-2)}
 .btn.sm{min-height:44px;padding:0 20px;font-size:16px;font-weight:600}
@@ -110,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
 .gallery figure{margin:0}
 .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
 .gallery figcaption{margin-top:10px;font:700 18px var(--disp)}
-.gallery figcaption span{display:block;font:400 15px Inter,sans-serif;color:var(--mute)}
+.gallery figcaption span{display:block;font:400 15px Arial,Helvetica,sans-serif;color:var(--mute)}
 .network{margin-top:20px;padding:24px;border-radius:16px;border:1px solid var(--line-n);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .network p{margin:0;font-size:17px}.network span{color:var(--soft-n)}
 .network a{color:var(--mint);font-weight:700}
@@ -145,7 +142,7 @@ dialog.film button{position:absolute;top:10px;right:10px;width:44px;height:44px;
 @media (max-width:720px){
   body{font-size:17px}
   section{padding:64px 20px}
-  h1{font-size:36px}h2{font-size:27px}
+  h1{font-size:42px}h2{font-size:31px}
   .question{font-size:21px}
   .price b{font-size:38px}.roi .big{font-size:34px}
   .offer>div{padding:28px}
