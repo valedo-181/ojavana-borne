@@ -4,975 +4,437 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="La borne de commande O'javana prend les commandes et les paiements pendant que votre équipe prépare et accueille. Réservez un appel de 15 minutes pour parler de votre besoin et fixer votre démo gratuite.">
-<title>O'javana Borne 12:00</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>O'javana Borne 12:00 · L'heure de pointe, sans la file</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: one lunch peak, 12:00 → 13:00. Night (problem) sections give way to daylight (solution) sections; a scroll-driven clock is the thread. */
-:root{
-  color-scheme: dark;
-  --night:#0c1112;        /* rush, before the kiosk */
-  --night-2:#151c1d;
-  --ink-on-night:#eef2f1;
-  --mute-on-night:#9aa7a6;
-  --amber:#f2a541;        /* neon heat of the counter */
-  --day:#f6f7f5;          /* after the kiosk */
-  --day-2:#e9ecea;
-  --ink:#0f1a1a;
-  --mute:#4f5f5e;
-  --teal:#1e5b5a;         /* O'javana logo teal (approx. — to confirm) */
-  --teal-hi:#2f8582;
-  --line-day:#d5dbd8;
-  --line-night:#263132;
-  --ok:#2f8a5b;
-  --err:#b3402f;
-  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
-  --wrap:1180px;
-}
+:root{--night:#0c1112;--night-2:#151c1d;--night-3:#0f1617;--ink-n:#eef2f1;--mute-n:#9aa7a6;--soft-n:#c8d6d4;--line-n:#263132;--amber:#f2a541;--day:#f6f7f5;--day-2:#e9ecea;--ink:#0f1a1a;--mute:#4f5f5e;--teal:#1e5b5a;--teal-hi:#2f8582;--mint:#7fd3c8;--line:#d5dbd8;--ok:#2f8a5b;--disp:"Archivo","Arial Narrow",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--ink-on-night);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:var(--f-display);font-stretch:85%;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.6rem,7.2vw,6rem);font-weight:850}
-h2{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:800}
-h3{font-size:1.3rem;font-weight:700;font-stretch:95%;line-height:1.2}
-p{margin:0}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
-.time{font-family:var(--f-mono);font-weight:700;font-size:.85rem;letter-spacing:.12em;color:var(--amber)}
-.day .time{color:var(--teal)}
-.lead{font-size:1.2rem;max-width:62ch}
-:focus-visible{outline:3px solid var(--teal-hi);outline-offset:3px;border-radius:4px}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:.6em;font:600 1rem/1 var(--f-body);padding:1.05em 1.5em;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:var(--teal-hi);transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.btn-ghost:hover{transform:translateY(-1px)}
-.play{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
-
-/* Header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,17,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-night);transition:background .4s,color .4s,border-color .4s}
-.top.is-day{background:rgba(246,247,245,.88);color:var(--ink);border-color:var(--line-day)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{font-family:var(--f-display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.45em}
-.logo-mark{width:30px;height:30px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#dff3ef;font-size:1rem;font-weight:800}
-.clock{font-family:var(--f-mono);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--amber);padding:.35em .7em;border-radius:6px;background:rgba(242,165,65,.1);transition:color .4s,background .4s}
-.top.is-day .clock{color:var(--teal);background:rgba(30,91,90,.1)}
-.top .btn{padding:.8em 1.2em;font-size:.92rem}
-.head-r{display:flex;align-items:center;gap:12px}
-
-/* Hero */
-.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.05);transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,17,18,.35) 0%,rgba(12,17,18,.55) 45%,var(--night) 100%),radial-gradient(80% 60% at 70% 30%,rgba(242,165,65,.18),transparent 60%)}
-@keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.hero .wrap{width:100%;padding-block:clamp(48px,9vh,96px)}
-.hero-copy{max-width:780px;display:grid;gap:22px}
-.hero h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero .sub{font-size:clamp(1.1rem,1.8vw,1.35rem);color:#dbe3e2;max-width:52ch}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero .note{font-size:.88rem;color:var(--mute-on-night)}
-.proto{position:absolute;top:18px;right:var(--gutter-r);font:500 .72rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:.5em .8em;border-radius:4px;max-width:260px}
-@keyframes rise{from{transform:translateY(.35em);opacity:.0001}to{transform:none;opacity:1}}
-
-/* Night sections */
-.night{background:var(--night);color:var(--ink-on-night)}
-section{padding-block:clamp(72px,11vw,140px)}
-.s-head{display:grid;gap:18px;margin-bottom:48px;max-width:860px}
-.s-head p{color:var(--mute-on-night)}
-.day .s-head p{color:var(--mute)}
-.pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pain{background:var(--night-2);border:1px solid var(--line-night);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pain-vid{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#182122 0 12px,#1b2526 12px 24px);display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute-on-night);font:500 .75rem/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;position:relative}
-.pain-vid b{display:block;font-size:2.4rem;color:var(--amber);font-family:var(--f-display);letter-spacing:0;margin-bottom:6px}
-.pain-body{padding:22px;display:grid;gap:8px}
-.pain-body p{color:var(--mute-on-night)}
-.question{margin-top:72px;text-align:center;font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.08;text-wrap:balance;max-width:900px;margin-inline:auto}
-.question em{font-style:normal;color:var(--amber)}
-
-/* The switch: night → day */
-.switch{background:linear-gradient(180deg,var(--night) 0%,#16211f 30%,#1f3634 62%,#3f6764 84%,var(--day) 100%);padding-block:clamp(90px,12vw,160px) clamp(140px,16vw,220px)}
-.switch-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.switch h2{color:#fff}
-.switch .lead{color:#e4ebe9;margin-top:20px}
-.switch .btn{margin-top:28px}
-.switch-kiosk{position:relative;justify-self:center;max-width:380px;width:100%}
-.switch-kiosk img{border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-
-/* Day sections */
-.day{background:var(--day);color:var(--ink)}
-.day.alt{background:var(--day-2)}
-
-/* How it works: pinned kiosk */
-.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
-.how-pin{position:sticky;top:120px}
-.screen{position:relative;max-width:400px;margin-inline:auto;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -35px rgba(15,26,26,.5)}
-.screen img{width:100%}
-.screen-ui{position:absolute;left:12%;right:12%;top:8%;bottom:39%;border-radius:6px;background:#fff;display:flex;flex-direction:column;padding:12px;gap:8px;font-family:var(--f-body);color:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:opacity .35s}
-.ui-title{font:700 .9rem/1.2 var(--f-body)}
-.ui-sub{font-size:.68rem;color:var(--mute)}
-.ui-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:6px;flex:1;min-height:0}
-.ui-tile{border-radius:6px;background:var(--day-2);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:4px 4px 5px;font-size:.55rem;font-weight:600;transition:background .3s,box-shadow .3s;min-height:0}
-.ui-tile svg{width:auto;max-width:82%;height:100%;min-height:0;display:block}
-.ui-tile.on{background:#d9ecea;box-shadow:inset 0 0 0 2px var(--teal)}
-.ui-list{display:grid;gap:6px;flex:1;align-content:start}
-.ui-row{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;padding:6px 8px;border-radius:6px;background:var(--day-2)}
-.ui-row s{color:var(--mute)}
-.ui-pill{font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--teal);color:#fff}
-.ui-foot{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;border-top:1px solid var(--line-day);padding-top:8px;font-variant-numeric:tabular-nums}
-.ui-btn{background:#d6362e;color:#fff;border-radius:5px;padding:5px 10px;font-size:.62rem}
-.ui-pay{display:grid;gap:6px;flex:1;align-content:center;justify-items:center;text-align:center}
-.ui-pay .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
-.ui-pay .chip{font-size:.6rem;font-weight:700;padding:5px 8px;border-radius:5px;background:var(--day-2)}
-.ui-pay .chip.on{background:var(--ink);color:#fff}
-.ui-kds{background:#111a1a;color:#eaf1ef;border-radius:6px;padding:10px;display:grid;gap:5px;font-family:var(--f-mono);font-size:.62rem;flex:1;align-content:start}
-.ui-kds b{color:#7fd1c8}
-.steps{display:grid;gap:14px;counter-reset:st}
-.step{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:26px;border-radius:14px;border:1px solid var(--line-day);background:#fff;transition:border-color .3s,box-shadow .3s,transform .3s;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.step-n{font:700 .85rem/1 var(--f-mono);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--day-2);color:var(--mute);transition:background .3s,color .3s}
-.step p{color:var(--mute);margin-top:6px}
-.step.active{border-color:var(--teal);box-shadow:0 14px 34px -22px rgba(30,91,90,.6);transform:translateX(4px)}
-.step.active .step-n{background:var(--teal);color:#fff}
-.progress{height:4px;border-radius:4px;background:var(--line-day);margin-bottom:22px;overflow:hidden;max-width:400px;margin-inline:auto}
-.progress i{display:block;height:100%;width:20%;background:var(--teal);transition:width .4s}
-
-/* Benefits */
-.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.benefit{padding:30px;border-radius:14px;background:#fff;border:1px solid var(--line-day);display:grid;gap:12px;align-content:start}
-.benefit .who{font:700 .78rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-.benefit p{color:var(--mute)}
-.center-cta{display:flex;justify-content:center;margin-top:48px}
-
-/* Product */
-.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.hotspot-wrap{position:relative;max-width:440px;margin-inline:auto;width:100%}
-.hotspot-wrap img{border-radius:18px}
-.hs{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;background:var(--teal);color:#fff;font:700 1rem/1 var(--f-body);cursor:pointer;box-shadow:0 0 0 6px rgba(30,91,90,.25);transition:transform .2s}
-.hs::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--teal-hi);animation:ping 2.4s ease-out infinite}
-.hs:hover,.hs[aria-expanded="true"]{transform:scale(1.15)}
-.hs[aria-expanded="true"]{background:var(--ink)}
-@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
-.specs{display:grid;gap:10px;margin-top:28px}
-.spec{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 18px;border-radius:12px;border:1px solid var(--line-day);background:#fff;transition:border-color .3s,background .3s}
-.spec.on{border-color:var(--teal);background:#eef6f5}
-.spec-k{font:700 .78rem/1.6 var(--f-mono);color:var(--teal);width:22px}
-.spec p{color:var(--mute);font-size:.95rem}
-.spec strong{display:block}
-.mount{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.tag{font:600 .85rem/1 var(--f-body);padding:.7em 1em;border-radius:99px;background:var(--day-2)}
-.pay-logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pay{font:800 .85rem/1 var(--f-display);font-stretch:100%;letter-spacing:.02em;padding:.75em 1.1em;border-radius:8px;background:var(--ink);color:#fff}
-.pay.twint{background:#000}
-
-/* Results */
-.results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:40px;scrollbar-width:thin}
-.client{flex:0 0 clamp(220px,26vw,300px);scroll-snap-align:start;margin:0}
-.client img{aspect-ratio:3/4;object-fit:cover;border-radius:14px;width:100%}
-.client figcaption{margin-top:12px;display:grid;gap:2px}
-.client figcaption span{font-size:.85rem;color:var(--mute)}
-.real-note{font:500 .75rem/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:8px}
-.real-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
-
-/* Why */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.why-item{display:grid;gap:10px;align-content:start;padding-top:22px;border-top:2px solid var(--ink)}
-.why-item p{color:var(--mute)}
-.chain{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 32px;border-radius:14px;background:var(--ink);color:#fff}
-.chain p{color:#c8d3d1;max-width:60ch}
-.chain a{font-weight:600}
-
-/* Demo */
-.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
-.big-clock{font:700 clamp(3.4rem,8vw,6.5rem)/1 var(--f-mono);color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-.gets{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.gets li{display:grid;grid-template-columns:24px 1fr;gap:12px}
-.gets li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
-.call{margin-top:28px;padding:18px 20px;border-radius:12px;background:var(--day-2);font-size:.95rem}
-.call strong{font-variant-numeric:tabular-nums}
-form{background:#fff;border:1px solid var(--line-day);border-radius:18px;padding:clamp(22px,3.5vw,40px);display:grid;gap:18px;box-shadow:0 30px 70px -45px rgba(15,26,26,.45)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{display:grid;gap:7px;min-width:0}
-label{font-weight:600;font-size:.92rem}
-input,select{font:inherit;font-size:1rem;padding:.85em 1em;border-radius:10px;border:1.5px solid var(--line-day);background:var(--day);color:var(--ink);width:100%;transition:border-color .2s,background .2s}
-input:focus,select:focus{outline:none;border-color:var(--teal);background:#fff}
-.field.ok input,.field.ok select{border-color:var(--ok)}
-.field.bad input,.field.bad select{border-color:var(--err)}
-.msg{font-size:.82rem;color:var(--err);min-height:1.1em}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label{font-weight:500;padding:.6em 1em;border-radius:99px;border:1.5px solid var(--line-day);cursor:pointer;background:var(--day);font-size:.92rem}
-.seg input:checked + label{background:var(--teal);border-color:var(--teal);color:#fff}
-.seg input:focus-visible + label{outline:3px solid var(--teal-hi);outline-offset:2px}
-form .btn{justify-content:center;width:100%;font-size:1.05rem}
-.reassure{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--mute)}
-.next{font-size:.85rem;text-align:center;color:var(--teal);font-weight:600}
-.privacy{font-size:.78rem;color:var(--mute);text-align:center}
-.done{display:grid;gap:16px;text-align:center;justify-items:center;padding:20px 0}
-.done .big{font:800 2.2rem/1.05 var(--f-display);font-stretch:85%}
-.cal{width:100%;border:1.5px dashed var(--teal);border-radius:14px;padding:22px;display:grid;gap:12px;background:#f1f7f6}
-.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.slot{font:600 .9rem/1 var(--f-mono);padding:.7em 1em;border-radius:8px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
-.slot[aria-pressed="true"]{background:var(--teal);color:#fff}
-.cal small{color:var(--mute)}
-
-.book{background:#fff;border:1px solid var(--line-day);border-radius:18px;padding:clamp(24px,3.5vw,44px);display:grid;gap:20px;box-shadow:0 30px 70px -45px rgba(15,26,26,.45)}
-.book .big{font:800 clamp(1.9rem,3vw,2.5rem)/1.05 var(--f-display);font-stretch:85%}
-.book-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.book-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;color:var(--mute)}
-.book-steps b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e3f0ee;color:var(--teal);font:700 .85rem/1 var(--f-mono)}
-.book-btn{justify-content:center;font-size:1.08rem;padding:1.2em 1.5em}
-/* FAQ */
-.faq{max-width:860px;margin-inline:auto}
-details{border-bottom:1px solid var(--line-day)}
-summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font:700 1.15rem/1.35 var(--f-body);position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-9px;border-right:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(45deg);transition:transform .3s}
-details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
-details p{padding:0 0 24px;color:var(--mute);max-width:68ch}
-.faq-cta{display:grid;justify-items:center;gap:16px;margin-top:56px;text-align:center}
-
-/* Footer */
-footer{background:var(--ink);color:#c8d3d1;padding-block:48px calc(48px + 76px)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.92rem}
-footer .logo{color:#fff}
-
-/* Mobile sticky CTA */
-.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:12px var(--gutter-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:rgba(246,247,245,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line-day);display:none;transform:translateY(110%);transition:transform .35s}
-.sticky-cta.show{transform:none}
-.sticky-cta .btn{width:100%;justify-content:center}
-
-/* ===== Scroll experience ===== */
-/* Reveal on scroll (only when JS runs; content stays visible otherwise) */
-.js .rv{opacity:0;transform:translateY(56px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 110ms)}
-.js .rv.in{opacity:1;transform:none}
-/* Page progress */
-.scrollbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none}
-.scrollbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--teal-hi));transform-origin:0 50%;transform:scaleX(0)}
-/* Hero parallax */
-.hero-media{will-change:transform}
-.hero-copy{will-change:transform,opacity}
-/* Pain cards: image drifts inside its frame */
-.pain-vid{position:relative;overflow:hidden}
-.pain-vid img{transform:translateY(calc(var(--py,0) * 1px)) scale(1.18);will-change:transform}
-/* Question lights up word by word */
-.question .qw{opacity:.16;transition:opacity .25s}
-.question .qw.on{opacity:1}
-/* The switch: pinned, kiosk rises into the light */
-.switch{height:260vh;padding:0;background:#18292a;position:relative}
-.switch-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:center;overflow:hidden}
-.switch-glow{position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 50%,rgba(191,227,222,.55),transparent 70%);opacity:var(--g,0);pointer-events:none}
-.switch-copy{will-change:transform,opacity}
-.switch-kiosk img{will-change:transform;transform-origin:50% 80%}
-.to-day{height:32vh;background:linear-gradient(#18292a,var(--day))}
-/* How it works: scroll scrubs the five steps */
-.how{display:block;height:calc(5 * 75vh + 100vh);position:relative}
-.how-sticky{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
-.how-pin{position:relative;top:0}
-.how .screen{width:min(400px,calc((100vh - 170px) * .75))}
-.how .progress{width:min(400px,calc((100vh - 170px) * .75))}
-.step{opacity:.45;transition:opacity .4s,border-color .3s,box-shadow .3s,transform .4s}
-.step.active{opacity:1}
-.step.past .step-n{background:#cfe5e2;color:var(--teal)}
-.screen-ui{transition:opacity .25s,transform .35s}
-/* Product: pinned, specs light up one by one */
-.prod-scroll{height:calc(6 * 45vh + 100vh);position:relative}
-.prod-sticky{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;align-items:center}
-.prod-sticky .hotspot-wrap{width:min(440px,calc((100vh - 140px) * .75))}
-.prod-sticky .specs{gap:8px;margin-top:22px}
-.prod-sticky .spec{padding:12px 16px;opacity:.5;transition:opacity .35s,border-color .3s,background .3s,transform .35s}
-.prod-sticky .spec.on{opacity:1;transform:translateX(6px)}
-#produit{padding-block:clamp(40px,6vw,80px)}
-/* Clients: vertical scroll drives a horizontal reel */
-#resultats{padding:0}
-.hs-scroll{position:relative}
-.hs-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:64px}
-.js .hs-sticky .reel{overflow:visible;scroll-snap-type:none;padding-left:max(var(--gutter-l),calc((100vw - var(--wrap)) / 2 + 16px));padding-right:var(--gutter-r);will-change:transform;width:max-content}
-.hs-sticky .client{flex:0 0 clamp(240px,28vw,360px)}
-.hs-sticky .client img{aspect-ratio:auto;height:min(calc(100vh - 440px),480px);min-height:180px}
-.hs-sticky .results-head .s-head h2{font-size:clamp(1.8rem,3.8vw,3rem)}
-@media (max-width:900px){
-  .how-sticky{grid-template-columns:1fr;gap:18px;align-content:center;top:56px;height:calc(100svh - 56px)}
-  .how .screen,.how .progress{width:min(300px,calc((100svh - 330px) * .75))}
-  .how .progress{margin-bottom:12px}
-  .steps .step:not(.active){display:none}
-  .steps .step{opacity:1;transform:none}
-  .prod-scroll{height:auto}
-  .prod-sticky{position:relative;top:0;height:auto}
-  .prod-sticky .spec{opacity:1}
-  .prod-sticky .hotspot-wrap{width:100%;max-width:340px}
-  .switch-grid{gap:24px;text-align:left}
-  .switch-kiosk{max-width:min(240px,34svh)}
-  .switch h2{font-size:clamp(1.7rem,7vw,2.4rem)}
-  .switch .lead{font-size:1rem}
-  .hs-sticky .client img{height:min(calc(100svh - 440px),420px);min-height:170px}
-  .hs-sticky .results-head .btn{display:none}
-  .hs-sticky .results-head .lead{font-size:1rem}
-  .hs-sticky .reel{margin-top:22px}
-  .hs-sticky{padding-bottom:84px}
+body{margin:0;background:var(--day);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--teal)}a:hover{color:var(--teal-hi)}
+.wrap{max-width:1180px;margin:0 auto}
+section{padding:88px 24px}
+.night{background:var(--night);color:var(--ink-n)}
+.white{background:#fff}
+.clock{margin:0 0 14px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--teal)}
+.night .clock{color:var(--mint)}.clock.amber{color:var(--amber)}
+h1,h2,h3{margin:0}
+h1,h2{font-family:var(--disp);font-stretch:85%;font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:76px;margin-bottom:20px;line-height:.98}
+h2{font-size:50px;margin-bottom:16px}
+h1 em,h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--teal)}
+.night h1 em,.night h2 em{color:var(--mint)}
+h2 em.amber{color:var(--amber)!important}
+.lead{margin:0 0 40px;font-size:19px;color:var(--mute);max-width:700px}
+.night .lead{color:var(--soft-n)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{background:var(--teal-hi);color:#fff;transform:translateY(-1px)}
+.btn.ghost{background:none;border:1px solid #3a4847;color:var(--ink-n);font-weight:600}
+.btn.ghost:hover{background:var(--night-2)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:16px;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--day)}
+.night .card{background:var(--night-2);border-color:var(--line-n)}
+.tag{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.night .tag{color:var(--amber)}
+.card h3{font-family:var(--disp);font-size:23px;margin-bottom:8px}
+.card p{margin:0;font-size:16px;color:var(--mute)}
+.night .card p{color:var(--soft-n)}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.split>*{flex:1 1 440px;min-width:0}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.check li{display:flex;gap:12px}
+.check svg{flex:none;margin-top:3px}
+/* banner + header */
+.promo{display:block;background:var(--amber);color:var(--ink);text-align:center;padding:10px 16px;font-size:15px;font-weight:600;text-decoration:none}
+.promo:hover{color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:rgba(12,17,18,.94);border-bottom:1px solid var(--line-n);backdrop-filter:blur(8px)}
+header .wrap{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-n)}
+.logo:hover{color:var(--ink-n)}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font:normal 800 20px var(--disp);color:#fff}
+.logo b{font:700 21px var(--disp);letter-spacing:-.02em}
+.hclock{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:16px}
+/* hero */
+.hero{padding:64px 24px 56px}
+.hero-media{border-radius:20px;overflow:hidden;background:var(--night-2);aspect-ratio:4/5;max-height:560px}
+.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero .sub{margin:0 0 32px;font-size:20px;color:var(--soft-n);max-width:540px}
+.hero .note{margin:14px 0 0;font-size:15px;color:var(--mute-n)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.proof{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:20px 24px;border:1px solid var(--line-n);border-radius:16px;background:var(--night-2)}
+.proof span{font-size:16px}.proof strong{font-family:var(--disp)}.proof .c{color:var(--mute-n)}
+.proof a{margin-left:auto;color:var(--mint);font-weight:600;font-size:15px}
+.facts{margin-top:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.facts div{padding:16px 20px;border-radius:12px;background:var(--night-3);border:1px solid var(--line-n)}
+.facts strong{display:block;font-size:16px}.facts span{font-size:14px;color:var(--mute-n)}
+.question{margin:64px 0 0;text-align:center;font:700 38px/1.15 var(--disp);letter-spacing:-.02em}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.steps b{font-family:var(--mono);color:var(--teal);font-size:16px;margin-top:2px}
+.steps h3{font-size:18px;font-weight:600;margin-bottom:2px}
+.steps p{margin:0;font-size:16px;color:var(--mute)}
+.product{max-width:460px;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+.chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+/* offer */
+.offer{display:flex;flex-wrap:wrap;border-radius:24px;overflow:hidden;background:var(--night);color:var(--ink-n)}
+.offer>div{flex:1 1 520px;min-width:0;padding:48px}
+.offer>img{flex:1 1 360px;min-width:0;min-height:420px;object-fit:cover}
+.price{margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.price b{font:800 68px var(--disp);letter-spacing:-.03em}
+.price span{font-size:20px;color:var(--mute-n)}
+.pills{margin:0 0 28px;display:flex;flex-wrap:wrap;gap:10px}
+.pills span{border:1px solid #3a4847;padding:6px 12px;border-radius:999px;font-size:15px}
+.pills .save{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:700}
+.small-n{margin:16px 0 0;font-size:14px;color:var(--mute-n)}
+/* ROI */
+.sliders{display:flex;flex-direction:column;gap:18px}
+.sliders label{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.sliders .row{display:flex;justify-content:space-between;gap:12px}
+.sliders output{font-family:var(--mono);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
+.roi{align-self:flex-start;background:var(--night);color:var(--ink-n);border-radius:20px;padding:36px}
+.roi .big{margin:4px 0 0;font:800 56px var(--disp);letter-spacing:-.03em;color:var(--mint)}
+.roi .sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line-n);padding-top:20px;margin-top:24px}
+.roi .sub3 span{display:block;font-size:13px;color:var(--mute-n)}
+.roi .sub3 strong{font-size:17px}
+.roi a{color:var(--mint);font-weight:600}
+.pay{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.pay img{height:32px;width:auto}
+/* gallery */
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.gallery figcaption{margin-top:10px;font:700 18px var(--disp)}
+.gallery figcaption span{display:block;font:400 15px Inter,sans-serif;color:var(--mute)}
+.network{margin-top:20px;padding:24px;border-radius:16px;border:1px solid var(--line-n);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.network p{margin:0;font-size:17px}.network span{color:var(--soft-n)}
+.network a{color:var(--mint);font-weight:700}
+/* booking */
+.book{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px}
+.book h3{font:700 24px var(--disp);margin-bottom:20px}
+.book ol{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:14px}
+.book ol li{display:flex;gap:14px}
+.book ol b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--day-2);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.book .btn{width:100%;min-height:58px;font-size:18px}
+.badges{margin:14px 0 0;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:15px;color:var(--ok);font-weight:600}
+.legal{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{min-height:64px;padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:19px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--teal);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 22px;color:var(--mute);font-size:17px}
+footer{background:var(--night);color:var(--mute-n);padding:40px 24px 110px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer a{color:var(--soft-n)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--night);border-top:1px solid var(--line-n);padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--ink-n)}
+.bar strong{color:var(--amber)}
+/* film */
+dialog.film{padding:0;border:0;background:#000;max-width:min(96vw,1100px);width:100%;border-radius:16px;overflow:hidden}
+dialog.film::backdrop{background:rgba(0,0,0,.85)}
+dialog.film video{width:100%;height:auto}
+dialog.film button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;cursor:pointer;z-index:2}
+@media (max-width:720px){
+  body{font-size:17px}
+  section{padding:64px 20px}
+  h1{font-size:46px}h2{font-size:34px}
+  .question{font-size:26px}
+  .price b{font-size:48px}.roi .big{font-size:40px}
+  .offer>div{padding:28px}
+  .hclock{display:none}
+  .proof a{margin-left:0}
+  .bar .txt{font-size:14px}
 }
-
-@media (max-width:900px){
-  .pain-grid,.benefits{grid-template-columns:1fr}
-  .switch-grid,.how,.product,.demo{grid-template-columns:1fr}
-  .why{grid-template-columns:1fr 1fr}
-  .top .btn{display:none}
-  .sticky-cta{display:block}
-  .switch-kiosk{max-width:300px}
-}
-@media (max-width:560px){
-  body{font-size:16px}
-  .why,.row2{grid-template-columns:1fr}
-  .proto{position:static;margin:12px var(--gutter-r) 0 var(--gutter-l);display:inline-block}
-  .hero{flex-direction:column;align-items:stretch;justify-content:flex-end}
-  .step{padding:20px;gap:14px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
-  .switch,.how,.prod-scroll,.hs-scroll{height:auto!important}
-  .switch-pin,.how-sticky,.prod-sticky,.hs-sticky{position:relative;top:0;height:auto}
-  .switch-pin{padding-block:100px}
-  .steps .step:not(.active){display:grid}
-  .js .hs-sticky .reel{overflow-x:auto;width:auto}
-}
-
-/* Film modal */
-.film-modal{position:fixed;inset:0;z-index:100;background:rgba(6,9,10,.92);display:grid;place-items:center;padding:16px}
-.film-modal video{width:min(1100px,100%);max-height:86vh;border-radius:12px;background:#000}
-.film-modal .x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.4rem;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.hero-media video{display:none}.hero-media{background:url(img/hero-krousty.jpg) center/cover}}
-.pain-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
-.pain-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,17,18,.55))}
-.spec-k{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:.72rem;line-height:1;margin-top:1px}
-.spec-k.dot{background:transparent;border:2px solid var(--line-day);width:10px;height:10px;margin:7px 7px 0}
-
-/* Scroll-driven film */
-.story{position:relative;height:620vh;background:#000}
-.story-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:#000}
-.story-pin video{width:100%;height:100%;object-fit:cover}
-.story-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 22%,transparent 80%,rgba(0,0,0,.35) 100%)}
-.story-ui{position:absolute;top:78px;left:var(--gutter-l,24px);right:var(--gutter-r,24px);display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
-.story-kicker{font:600 .75rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.story-time{font:700 1.1rem/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--amber);background:rgba(0,0,0,.45);padding:.4em .65em;border-radius:6px;transition:color .4s}
-.story-time.day{color:#9fe0d6}
-.story-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
-.story-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--teal))}
-.story-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:#fff;font:600 .78rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;transition:opacity .4s}
-.story-hint b{width:2px;height:28px;background:linear-gradient(#fff,transparent);animation:hint 1.6s ease-in-out infinite}
-@keyframes hint{0%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.3);transform-origin:bottom}}
-.story-hint.gone{opacity:0}
-@media (max-aspect-ratio:1/1){.story-pin video{object-fit:contain;height:auto}}
-@media (prefers-reduced-motion:reduce){.story{height:auto}.story-pin{position:relative;height:auto;aspect-ratio:16/9}.story-hint,.story-bar{display:none}}
-.screen-logo{position:absolute;left:50%;top:71.4%;transform:translate(-50%,-50%);background:#eceeec;color:#2a3233;font:700 .5rem/1 var(--f-body);padding:1px 5px;border-radius:1px;box-shadow:0 0 3px 2px #eceeec}
-
-/* ===== 3D kiosk experience (scroll-driven stage) ===== */
-.b3{height:1000vh;padding:0;position:relative;background:var(--b3bg,#0f1414)}
-.b3-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 60% at 50% 58%,var(--b3hi,#1d3533) 0%,var(--b3bg,#0f1414) 70%);color:#fff}
-#b3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.b3-fallback{display:none}
-.b3-ui{position:absolute;inset:0;padding:calc(64px + 3vh) clamp(16px,3.4vw,56px) clamp(22px,4vh,44px);pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto}
-.b3-head{grid-column:1;grid-row:1;display:grid;gap:12px;align-content:start}
-.b3-kick{font:600 .7rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.b3-title{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-stretch:normal;letter-spacing:-.01em;font-size:clamp(2.1rem,3.6vw,3.4rem);line-height:1;color:#fff}
-.b3-steps{grid-column:1;grid-row:2;align-self:center;list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid rgba(255,255,255,.22);display:grid;gap:12px;pointer-events:auto}
-.b3-steps li{font:500 .82rem/1.2 var(--f-body);color:rgba(255,255,255,.45);display:flex;gap:10px;cursor:pointer;position:relative;transition:color .35s}
-.b3-steps li b{font:600 .7rem/1.5 var(--f-mono);letter-spacing:.08em}
-.b3-steps li.on{color:#fff}
-.b3-steps li.on::before{content:"";position:absolute;left:-15.5px;top:-2px;bottom:-2px;width:2px;background:#fff}
-.b3-chs{grid-column:2;grid-row:1 / span 2;position:relative;justify-self:end;width:min(340px,30vw)}
-.b3-ch{position:absolute;right:0;top:0;width:100%;opacity:0;visibility:hidden;will-change:opacity,transform}
-.b3-lead{font-size:.98rem;line-height:1.5;color:rgba(255,255,255,.86)}
-.b3-ch dl{margin:0;display:none}
-.b3-big{grid-column:2;grid-row:3;justify-self:end;align-self:end;text-align:right;display:grid;gap:4px}
-.b3-big span{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(3.4rem,7vw,6.2rem);line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.b3-big small{font:600 .66rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.b3-specs{grid-column:1;grid-row:3;align-self:end}
-.b3-spec-list{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 22px;font-size:.8rem;max-width:420px}
-.b3-spec-list dt{font:600 .66rem/1.6 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.b3-spec-list dd{margin:0;color:rgba(255,255,255,.86)}
-.b3-specs{pointer-events:auto}
-.b3-spec-cta{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.b3-cta{position:absolute;right:clamp(16px,3.4vw,56px);bottom:calc(clamp(22px,4vh,44px) + clamp(3.4rem,7vw,6.2rem) + 34px);pointer-events:auto;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;visibility:hidden}
-.b3-cta.on{opacity:1;transform:none;visibility:visible}
-.b3-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:600 .66rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);transition:opacity .4s}
-.b3-labels{position:absolute;inset:0;pointer-events:none}
-.b3-label{position:absolute;left:0;top:0;white-space:nowrap;font:600 .72rem/1 var(--f-mono);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.35);padding:.55em .85em;border-radius:99px;opacity:0;transition:opacity .4s;margin:-13px 0 0 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.b3-label::before{content:"";position:absolute;left:-20px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
-.b3-label.on{opacity:1}
-.b3-label.l::before{left:auto;right:-20px}
-@media (max-width:900px){
-  .b3-ui{grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto;padding:calc(56px + 14px) 16px 92px}
-  .b3-head{grid-column:1 / span 2}
-  .b3-title{font-size:1.6rem}
-  .b3-kick{display:none}
-  .b3-steps{display:none}
-  .b3-chs{grid-column:1 / span 2;grid-row:3;width:auto;justify-self:stretch;min-height:7.5em}
-  .b3-ch{top:auto;bottom:0}
-  .b3-lead{font-size:.92rem;background:rgba(0,0,0,.32);padding:12px 14px;border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .b3-specs{display:none}
-  .b3-big{grid-column:2;grid-row:1;align-self:start;margin-top:4px}
-  .b3-big span{font-size:2.2rem}
-  .b3-big small{display:none}
-  .b3-head{grid-column:1}
-  .b3-cta{display:none}
-  .b3-hint{display:none}
-  .b3-label{font-size:.6rem}
-}
-/* Without WebGL or with reduced motion: a readable static version */
-.no3d .b3{height:auto}
-.no3d .b3-stage{position:relative;height:auto;padding:100px 16px 80px}
-.no3d #b3-canvas,.no3d .b3-labels,.no3d .b3-hint,.no3d .b3-big,.no3d .b3-steps{display:none}
-.no3d .b3-fallback{display:block;max-width:320px;border-radius:18px;margin:28px auto}
-.no3d .b3-ui{position:static;display:grid;grid-template-columns:1fr;max-width:var(--wrap);margin:0 auto;padding:0;gap:24px}
-.no3d .b3-chs{position:static;width:auto;grid-column:1;grid-row:auto;display:grid;gap:18px}
-.no3d .b3-ch{position:static;opacity:1;visibility:visible;transform:none}
-.no3d .b3-cta{position:static;opacity:1;visibility:visible;transform:none;justify-self:start}
-#offre{padding-top:28px;padding-bottom:100px}#calcul{padding-top:85px}
-.trust{padding:0!important;min-height:0!important;background:var(--ink);color:#fff;border-block:1px solid rgba(255,255,255,.06)}
-.trust-in{display:flex;align-items:center;justify-content:center;gap:28px 48px;padding-block:22px;flex-wrap:wrap;text-align:center}
-.trust-k{font:700 .74rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#7fd3c8}
-.trust ul{display:flex;justify-content:center;gap:40px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.trust li{display:grid;gap:2px}
-.trust li b{font:800 1.15rem/1 var(--f-display);font-stretch:85%}
-.trust li span{font-size:.8rem;color:#9fb3b1}
-.trust a{color:#fff;font-weight:600;font-size:.92rem;text-underline-offset:4px}
-.b-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(30,91,90,.1);color:var(--teal)}
-.b-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.benefit{border-top:3px solid var(--teal);transition:transform .25s,box-shadow .25s}
-.benefit:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(15,26,26,.35)}
-@media (max-width:700px){.trust-in{gap:16px;flex-direction:column;align-items:center}.trust ul{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:14px 24px}.trust li b{font-size:1rem}}
-.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
-.calc-in{display:grid;gap:14px;background:#fff;border:1px solid var(--line-day);border-radius:18px;padding:clamp(20px,3vw,32px)}
-.calc-f{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:end}
-.calc-l{font-weight:600;font-size:.95rem;color:var(--ink)}
-.calc-v{font:700 1rem/1 var(--f-mono);color:var(--teal);white-space:nowrap}
-.calc-f input{grid-column:1/-1;width:100%;accent-color:var(--teal);height:28px}
-.calc-out{position:sticky;top:90px;background:linear-gradient(150deg,var(--ink),#173b3a);color:#fff;border-radius:18px;padding:clamp(24px,3vw,36px);display:grid;gap:10px}
-.calc-k{font:700 .78rem/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#7fd3c8}
-.calc-out>b{font:800 clamp(2.6rem,5vw,3.6rem)/1 var(--f-display);font-stretch:85%;color:#c7ee5f;font-variant-numeric:tabular-nums}
-.calc-per{color:#c8d6d4;margin-top:-4px}
-.calc-row{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:.95rem;color:#c8d6d4}
-.calc-row strong{color:#fff;font-variant-numeric:tabular-nums}
-.calc-pay{margin:6px 0 0;padding:12px 14px;border-radius:10px;background:rgba(199,238,95,.12);color:#e9f8c4;font-size:.95rem}
-.calc-btn{background:#c7ee5f;color:var(--ink);justify-content:center;margin-top:6px}
-.calc-note{font-size:.78rem;color:#9fb3b1;margin:0}
-@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-out{position:static}}
-.pay-logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.pay-logos img{width:72px;height:auto;border-radius:8px;border:1px solid var(--line-day);background:#fff}
-.offer-pay{display:grid;gap:2px}
-.offer-pay>span{font:700 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#9fb3b1}
-.offer-pay .pay-logos{margin-top:8px}
-.offer-pay .pay-logos img{width:60px;border:0}
-@media (min-width:1024px){
-  body{font-size:18.5px}
-  .lead{font-size:1.32rem}
-  .b3-lead{font-size:1.32rem;line-height:1.45;max-width:30ch}
-  .b3-steps{gap:16px}
-  .b3-steps li{font-size:1rem}
-  .b3-steps li b{font-size:.8rem}
-  .b3-spec-list{font-size:.98rem;max-width:480px}
-  .b3-spec-list dt{font-size:.74rem}
-  .benefit p,.why-item p,.chain p,details p{font-size:1.08rem}
-  .benefit h3,.why-item h3{font-size:1.5rem}
-  summary{font-size:1.12rem}
-  .calc-l{font-size:1.05rem}
-  .offer p{font-size:1.1rem}
-  .hero .sub{font-size:1.35rem}
-  .hero .note{font-size:.98rem}
-  .trust li b{font-size:1.3rem}
-  .trust li span{font-size:.9rem}
-}
-.paybar{padding:44px 0 !important;min-height:0 !important;background:var(--day);text-align:center;overflow:hidden}
-.paybar-k{margin:0 0 20px;font:700 .78rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.paybar-v{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.paybar-t{display:flex;gap:28px;width:max-content;list-style:none;margin:0;padding:0;animation:payScroll 26s linear infinite}
-.paybar-v:hover .paybar-t{animation-play-state:paused}
-.paybar-t li{flex:none}
-.paybar-t img{display:block;width:150px;height:auto;border-radius:12px;border:1px solid var(--line-day);background:#fff;box-shadow:0 8px 20px -14px rgba(15,26,26,.35)}
-@keyframes payScroll{to{transform:translateX(calc(-50% - 14px))}}
-@media (max-width:700px){.paybar-t img{width:110px}.paybar-t{gap:16px}@keyframes payScroll{to{transform:translateX(calc(-50% - 8px))}}}
-@media (prefers-reduced-motion:reduce){.paybar-t{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.paybar-t li[aria-hidden]{display:none}}
-.offer{display:grid;grid-template-columns:1.1fr .9fr;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--ink) 0%,#173b3a 100%);color:#fff;box-shadow:0 30px 60px -30px rgba(15,26,26,.55)}
-.offer-copy{padding:clamp(28px,5vw,56px);display:grid;gap:18px;align-content:center}
-.offer-k{color:#7fd3c8;font:700 .8rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;font-size:.9rem}
-.offer h2{color:#fff;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05}
-.offer p{color:#c8d6d4;max-width:46ch}
-.offer-price{background:#c7ee5f;color:var(--ink);border-radius:14px;padding:18px 24px;justify-self:start}
-.offer-price b{display:block;font:800 clamp(2rem,4vw,2.8rem)/1 var(--f-display,inherit)}
-.offer-price span{display:block;margin-top:6px;font-size:.98rem}
-.offer-price s{opacity:.75}
-.offer-left{display:flex;align-items:center;gap:10px;font-weight:600;color:#fff}
-.offer-left i{width:10px;height:10px;border-radius:50%;background:#c7ee5f;box-shadow:0 0 0 4px rgba(199,238,95,.25)}
-.offer .btn-primary{justify-self:start;background:#c7ee5f;color:var(--ink)}
-.offer-small{font-size:.85rem;color:#9fb0c4!important}
-.offer-flag{display:inline-block;background:#c7ee5f;color:var(--ink);padding:.35em .7em;border-radius:6px;margin-right:.6em}
-.offer{position:relative;outline:2px solid rgba(199,238,95,.0);animation:offerGlow 3.2s ease-in-out infinite}
-@keyframes offerGlow{0%,100%{box-shadow:0 30px 60px -30px rgba(15,26,26,.55),0 0 0 0 rgba(199,238,95,0)}50%{box-shadow:0 30px 60px -30px rgba(15,26,26,.55),0 0 0 6px rgba(199,238,95,.35)}}
-.offer-price{padding:22px 28px!important;box-shadow:0 14px 30px -14px rgba(199,238,95,.6)}
-.offer-price b{font-size:clamp(2.6rem,5.4vw,3.8rem)!important;letter-spacing:-.02em}
-.offer-price em{display:inline-block;margin-top:10px;font:700 .95rem/1 var(--f-body);font-style:normal;background:var(--ink);color:#c7ee5f;padding:.5em .8em;border-radius:6px}
-.offer-badge{position:absolute;z-index:2;top:22px;left:22px;width:132px;height:132px;border-radius:50%;background:#c7ee5f;color:var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 16px 34px -12px rgba(0,0,0,.5);animation:badgePop 2.4s ease-in-out infinite}
-.offer-badge b{font:800 2.3rem/1 var(--f-display);font-stretch:85%}
-.offer-badge small{font:700 .68rem/1.2 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
-@keyframes badgePop{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(-10deg) scale(1.07)}}
-.head-promo{display:inline-flex;align-items:center;gap:.3em;padding:.55em .9em;border-radius:999px;background:#c7ee5f;color:var(--ink);font:700 .85rem/1 var(--f-body);text-decoration:none;white-space:nowrap}
-.sticky-promo{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:.8rem;color:var(--ink);text-decoration:none;margin-bottom:8px}
-.sticky-promo b{background:#c7ee5f;padding:.15em .45em;border-radius:4px;margin-right:.3em}
-@media (max-width:1100px){.head-promo span{display:none}}
-@media (max-width:600px){.head-promo{display:none}.offer-badge{width:104px;height:104px;top:14px;left:14px}.offer-badge b{font-size:1.8rem}}
-@media (prefers-reduced-motion:reduce){.offer,.offer-badge{animation:none}}
-.offer-media{position:relative;min-height:360px}
-.offer-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.promo-pill{width:fit-content;max-width:100%;display:inline-flex;align-items:center;gap:.6em;margin-bottom:18px;padding:.5em 1em;border-radius:999px;background:#c7ee5f;color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none}
-@media (max-width:520px){.pp-l{display:none}}
-@media (max-width:900px){#offre{padding-top:0;padding-bottom:45px}#calcul{padding-top:44px}.offer{grid-template-columns:1fr}.offer-media{min-height:300px;order:-1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media video{display:none}.hero-media{background:url(img/borne-seule.jpg) center/cover}.btn{transition:none}}
 </style>
-
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-<div class="scrollbar" aria-hidden="true"><i id="scrollbar"></i></div>
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="logo" href="#hero" aria-label="O'javana, retour en haut"><span class="logo-mark" aria-hidden="true">j</span>o'javana</a>
-    <div class="head-r">
-      <a class="head-promo" href="#offre">−55 % <span>· 50 premières commandes</span></a>
-      <span class="clock" id="clock" aria-label="Heure du service">12:00</span>
-      <a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
-    </div>
-  </div>
+
+<a class="promo" href="#offre">Offre de lancement · <strong>caisse + borne + terminal à −55 %</strong> · 50 premières commandes →</a>
+
+<header>
+<div class="wrap">
+<a class="logo" href="#top"><i>j</i><b>o'javana</b></a>
+<div class="actions">
+<span class="hclock" aria-hidden="true">12:00</span>
+<a class="btn sm" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+</div>
+</div>
 </header>
 
 <main>
-  <!-- 1. HERO -->
-  <section class="hero" id="hero" data-t="0">
-    <div class="hero-media" id="hero-media"><video autoplay muted loop playsinline preload="auto" poster="img/hero-krousty.jpg" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video></div>
-    <div class="wrap">
-      <div class="hero-copy" id="hero-copy">
-        <a class="promo-pill" href="#offre"><span class="pp-l">Offre de lancement · </span>50 premières commandes à −55 % →</a>
-        <span class="time">12:00</span>
-        <h1 id="h1">L'heure de pointe, sans la file.</h1>
-        <p class="sub">La borne de commande O'javana prend les commandes et les paiements pendant que votre équipe prépare et accueille.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
-          <a class="btn btn-ghost" href="#film" id="film"><span class="play" aria-hidden="true"></span>Voir le film (1 min)</a>
-        </div>
-        <p class="note">Un appel de 15 minutes pour comprendre votre besoin, puis une démo gratuite sur votre carte.</p>
-      </div>
-    </div>
-  </section>
+<!-- 1. HERO -->
+<section id="top" class="night hero">
+<div class="wrap">
+<div class="split">
+<div style="flex-basis:520px">
+<p class="clock amber">12:00 · POUR FAST-FOODS, SNACKS ET CAFÉS SUISSES</p>
+<h1>L'heure de pointe, <em>sans la file.</em></h1>
+<p class="sub">La borne de commande O'javana prend les commandes et les paiements pendant que votre équipe prépare et accueille.</p>
+<div class="actions">
+<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+<button class="btn ghost" type="button" id="open-film">▶ Voir le film (1 min)</button>
+</div>
+<p class="note">Un appel de 15 minutes pour comprendre votre besoin, puis une démo gratuite sur votre carte.</p>
+</div>
+<div class="hero-media" style="flex-basis:420px"><video autoplay muted loop playsinline preload="auto" poster="img/hero-krousty.jpg" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video></div>
+</div>
+<div class="proof">
+<span class="c">Déjà en service chez</span>
+<span><strong>Pizza'Fun</strong> <span class="c">Neuchâtel</span></span>
+<span><strong>Big Boss Snack Bar</strong> <span class="c">La Neuveville</span></span>
+<span><strong>Curtis</strong> <span class="c">Courtelary</span></span>
+<span><strong>Krousty</strong> <span class="c">Lausanne</span></span>
+<a href="#installations">Voir les installations →</a>
+</div>
+<div class="facts">
+<div><strong>TWINT et cartes</strong><span>Visa, Mastercard, PostFinance</span></div>
+<div><strong>Équipe à Boudry (NE)</strong><span>FR · DE · EN · IT</span></div>
+<div><strong>Installée en 48 h à 5 jours</strong><span>Votre carte programmée par nos soins</span></div>
+<div><strong>Un seul système</strong><span>Borne + caisse O'javana</span></div>
+</div>
+</div>
+</section>
 
-  <!-- PREUVE -->
-  <section class="trust" aria-label="Restaurants équipés">
-    <div class="wrap trust-in">
-      <span class="trust-k">Déjà en service chez</span>
-      <ul>
-        <li><b>Pizza'Fun</b><span>Neuchâtel</span></li>
-        <li><b>Big Boss Snack Bar</b><span>La Neuveville</span></li>
-        <li><b>Curtis</b><span>Courtelary</span></li>
-        <li><b>Krousty</b><span>Lausanne</span></li>
-      </ul>
-      <a href="#resultats">Voir les installations →</a>
-    </div>
-  </section>
+<!-- 2. LE COÛT DES FILES -->
+<section class="night">
+<div class="wrap">
+<p class="clock amber">12:15</p>
+<h2 style="max-width:820px">Chaque midi, votre comptoir décide de votre <em class="amber">chiffre d'affaires.</em></h2>
+<p class="lead">Quand une seule personne prend les commandes, encaisse et répond au téléphone, votre restaurant ne peut pas servir plus vite qu'elle.</p>
+<div class="grid">
+<article class="card"><p class="tag">La file qui fait fuir</p><p>Ils entrent, voient la file, regardent l'heure. Et ressortent sans rien dire.</p></article>
+<article class="card"><p class="tag">L'erreur qui coûte deux fois</p><p>Une commande mal comprise, c'est un produit refait, un client déçu et du temps perdu en plein service.</p></article>
+<article class="card"><p class="tag">Le supplément oublié</p><p>En plein rush, personne n'a le temps de proposer la boisson, le menu ou le dessert.</p></article>
+</div>
+<p class="question">Combien de clients sont repartis de chez vous ce midi&nbsp;?</p>
+</div>
+</section>
 
-  <!-- 3. LA BORNE EN 3D, PILOTÉE PAR LE SCROLL -->
-  <section class="b3" id="solution" data-t="20" aria-label="La borne O'javana en 3D, étape par étape">
-    <div class="b3-stage" id="b3-stage">
-      <canvas id="b3-canvas" aria-hidden="true"></canvas>
-      <img class="b3-fallback" src="img/borne-seule.jpg" alt="Borne O'javana blanche sur pied, écran allumé" loading="lazy">
-      <div class="b3-ui">
-        <div class="b3-head">
-          <span class="b3-kick">O'javana · Borne 23,8″ · Service de midi</span>
-          <h2 class="b3-title">De la file au ticket,<br>en cinq gestes.</h2>
-        </div>
-        <ol class="b3-steps" aria-label="Étapes">
-          <li data-k="1"><b>01</b>Ils choisissent</li>
-          <li data-k="2"><b>02</b>Ils personnalisent</li>
-          <li data-k="3"><b>03</b>La borne propose</li>
-          <li data-k="4"><b>04</b>Ils paient</li>
-          <li data-k="5"><b>05</b>Votre cuisine reçoit</li>
-        </ol>
-        <div class="b3-chs">
-          <div class="b3-ch" data-k="0"><p class="b3-lead">Et si votre restaurant fonctionnait autrement&nbsp;? Avec la borne O'javana, vos clients commandent et paient eux-mêmes, en quelques gestes. Votre comptoir n'est plus le goulot d'étranglement.</p>
-            <dl><dt>Modèle</dt><dd>Un seul, 23,8″, sur pied ou sur comptoir</dd><dt>Caisse</dt><dd>Fonctionne avec la caisse O'javana</dd></dl></div>
-          <div class="b3-ch" data-k="1"><p class="b3-lead">Vos produits en grand, en photo, classés comme sur votre carte.</p>
-            <dl><dt>Écran</dt><dd>Tactile 23,8″, anti-reflet</dd><dt>Langues</dt><dd>Plusieurs langues au choix</dd><dt>Carte</dt><dd>Vos produits et vos prix</dd></dl></div>
-          <div class="b3-ch" data-k="2"><p class="b3-lead">Sans oignons, sauce à part, taille XL. Ils le disent eux-mêmes, il n'y a plus rien à interpréter.</p>
-            <dl><dt>Options</dt><dd>Retirer, ajouter, changer la taille</dd><dt>Cuisine</dt><dd>La demande arrive telle quelle</dd></dl></div>
-          <div class="b3-ch" data-k="3"><p class="b3-lead">Une boisson, des frites, un dessert. À chaque commande, sans oublier, sans insister.</p>
-            <dl><dt>Suggestions</dt><dd>Boisson, accompagnement, dessert</dd><dt>Menus</dt><dd>Proposés automatiquement</dd></dl></div>
-          <div class="b3-ch" data-k="4"><p class="b3-lead">Ils paient sur le terminal de paiement noir, fixé à côté de l'écran.</p>
-            <dl><dt>Mobile</dt><dd>TWINT</dd><dt>Cartes</dt><dd>Visa, Mastercard, PostFinance</dd></dl></div>
-          <div class="b3-ch" data-k="5"><p class="b3-lead">Le ticket sort avec le numéro de commande. En cuisine, la commande arrive exactement comme le client l'a voulue.</p>
-            <dl><dt>Ticket</dt><dd>Imprimé avec le numéro de commande</dd><dt>Envoi</dt><dd>Direct en cuisine, sans ressaisie</dd></dl></div>
-          <div class="b3-ch" data-k="6"><p class="b3-lead">Conçue pour tenir le rythme de vos midis : un écran, un lecteur de carte de fidélité, une imprimante de tickets, un terminal de paiement et un pied stable.</p>
-            <dl><dt>Pose</dt><dd>Sur pied ou sur comptoir</dd><dt>Installation</dt><dd>48 heures à 5 jours</dd></dl></div>
-          <div class="b3-ch" data-k="7"><p class="b3-lead">Une borne, un seul système. Parlons-en 15 minutes au téléphone, puis testez-la avec votre propre carte.</p>
-            <dl><dt>Appel</dt><dd>15 minutes, gratuit et sans engagement</dd><dt>Réserver</dt><dd><a class="b3-spec-cta" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Choisir l'heure de mon appel →</a></dd></dl></div>
-        </div>
-        <div class="b3-specs"><dl class="b3-spec-list" id="b3-spec"></dl></div>
-        <div class="b3-big"><span id="b3-clock">12:20</span><small>Heure du service</small></div>
-        <a class="b3-cta btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
-        <div class="b3-hint" aria-hidden="true">Faites défiler</div>
-      </div>
-      <div class="b3-labels" aria-hidden="true">
-        <span class="b3-label">Écran tactile 23,8″</span>
-        <span class="b3-label">Lecteur de carte de fidélité</span>
-        <span class="b3-label">Imprimante de tickets</span>
-        <span class="b3-label">Pied et socle</span>
-        <span class="b3-label">Terminal de paiement</span>
-      </div>
-    </div>
-  </section>
+<!-- 3. COMMENT ÇA MARCHE -->
+<section>
+<div class="wrap split">
+<img class="product" src="img/borne-seule.jpg" alt="Borne O'javana 23,8 pouces sur pied" loading="lazy" style="flex:1 1 360px">
+<div style="flex-basis:520px">
+<p class="clock">12:20 · COMMENT ÇA MARCHE</p>
+<h2>De la file au ticket, <em>en cinq gestes.</em></h2>
+<p class="lead" style="margin-bottom:28px">Avec la borne O'javana, vos clients commandent et paient eux-mêmes. Votre comptoir n'est plus le goulot d'étranglement.</p>
+<ol class="steps">
+<li><b>01</b><div><h3>Ils choisissent</h3><p>Vos produits en grand, en photo, classés comme sur votre carte.</p></div></li>
+<li><b>02</b><div><h3>Ils personnalisent</h3><p>Sans oignons, sauce à part, taille XL. Il n'y a plus rien à interpréter.</p></div></li>
+<li><b>03</b><div><h3>La borne propose</h3><p>Une boisson, des frites, un dessert. À chaque commande, sans oublier, sans insister.</p></div></li>
+<li><b>04</b><div><h3>Ils paient</h3><p>Sur le terminal de paiement noir, fixé à côté de l'écran.</p></div></li>
+<li><b>05</b><div><h3>Votre cuisine reçoit</h3><p>Le ticket sort avec le numéro de commande, la commande arrive en cuisine sans ressaisie.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
 
-  <!-- 5. AVANTAGES -->
-  <section class="day alt" id="avantages" data-t="30">
-    <div class="wrap">
-      <div class="s-head rv">
-        <span class="time">12:30</span>
-        <h2>Votre équipe ne court plus après la caisse.</h2>
-      </div>
-      <div class="benefits">
-        <article class="benefit rv"><span class="b-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg></span><span class="who">Pour vous</span><h3>Un service que vous maîtrisez</h3><p>Plus de commandes prises pendant l'heure de pointe, un supplément proposé à chaque client, un service que vous maîtrisez à nouveau.</p></article>
-        <article class="benefit rv"><span class="b-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.4M18 14.4c1.8.9 3 2.9 3 5.6"/></svg></span><span class="who">Pour votre équipe</span><h3>Moins de pression au comptoir</h3><p>Plus de temps pour préparer, servir et accueillir. Les commandes arrivent directement en cuisine, sans ressaisie.</p></article>
-        <article class="benefit rv"><span class="b-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4M9 7h6M9 10.5h4"/></svg></span><span class="who">Pour vos clients</span><h3>Commander à leur rythme</h3><p>Ils commandent à leur rythme, dans leur langue, sans faire la queue pour passer commande.</p></article>
-      </div>
-      <div class="center-cta"><a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a></div>
-    </div>
-  </section>
+<!-- 4. AVANTAGES -->
+<section class="white">
+<div class="wrap">
+<p class="clock">12:30</p>
+<h2 style="margin-bottom:40px">Votre équipe ne court plus <em>après la caisse.</em></h2>
+<div class="grid">
+<div class="card"><p class="tag">Pour vous</p><h3>Un service que vous maîtrisez</h3><p>Plus de commandes prises pendant l'heure de pointe, un supplément proposé à chaque client.</p></div>
+<div class="card"><p class="tag">Pour votre équipe</p><h3>Moins de pression au comptoir</h3><p>Plus de temps pour préparer, servir et accueillir. Les commandes arrivent directement en cuisine.</p></div>
+<div class="card"><p class="tag">Pour vos clients</p><h3>Commander à leur rythme</h3><p>Ils commandent à leur rythme, dans leur langue, sans faire la queue pour passer commande.</p></div>
+</div>
+<div class="chips">
+<span><strong>Écran</strong> · tactile 23,8″ anti-reflet</span>
+<span><strong>Pose</strong> · sur pied ou sur comptoir</span>
+<span><strong>Langues</strong> · plusieurs au choix</span>
+<span><strong>Lecteur</strong> · carte de fidélité</span>
+<span><strong>Ticket</strong> · avec numéro de commande</span>
+<span><strong>Paiement</strong> · TWINT, Visa, Mastercard, PostFinance</span>
+<span><strong>Caisse</strong> · fonctionne avec la caisse O'javana</span>
+<span><strong>Installation</strong> · 48 h à 5 jours</span>
+</div>
+</div>
+</section>
 
-  <!-- OFFRE -->
-  <section class="day" id="offre">
-    <div class="wrap">
-      <div class="offer rv">
-        <div class="offer-copy">
-          <span class="offer-k"><span class="offer-flag">Offre de lancement</span> <span style="white-space:nowrap">Tout-en-un</span></span>
-          <h2>Caisse + borne + terminal.</h2>
-          <p>Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
-          <div class="offer-price"><b>CHF 1’999.–</b><span>au lieu de <s>CHF 4’400.–</s></span><em>Vous économisez CHF 2’401.–</em></div>
-          <div class="offer-left"><i aria-hidden="true"></i>Réservé aux 50 premières commandes</div>
-          <a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
-          <p class="offer-small">Offre valable pour les 50 premières commandes. On vous explique tout pendant l'appel.</p>
-        </div>
-        <div class="offer-media"><span class="offer-badge" aria-hidden="true"><b>−55 %</b><small>50 premières<br>commandes</small></span><img src="img/produit-curtis.jpg" alt="Borne O'javana installée chez Curtis à Courtelary" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
+<!-- 5. OFFRE -->
+<section id="offre">
+<div class="wrap offer">
+<div>
+<p class="clock amber">12:35 · OFFRE DE LANCEMENT</p>
+<h2 style="margin-bottom:12px">Caisse + borne + terminal.</h2>
+<p class="lead" style="margin-bottom:28px">Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
+<p class="price"><b>CHF 1'999.–</b><span>au lieu de <s>CHF 4'400.–</s></span></p>
+<p class="pills"><span class="save">Vous économisez CHF 2'401.–</span><span>Réservé aux 50 premières commandes</span></p>
+<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+<p class="small-n">Programmation de votre carte et installation sur place : CHF 380, une seule fois. On vous explique tout pendant l'appel.</p>
+</div>
+<img src="img/produit-curtis.jpg" alt="Borne O'javana installée chez Curtis à Courtelary" loading="lazy">
+</div>
+</section>
 
-  <!-- CALCUL -->
-  <section class="day" id="calcul">
-    <div class="wrap">
-      <div class="s-head rv">
-        <span class="time">12:35</span>
-        <h2>Combien la borne peut vous rapporter ?</h2>
-        <p class="lead">Faites le calcul avec les chiffres de votre restaurant. Déplacez les curseurs.</p>
-      </div>
-      <div class="calc rv">
-        <div class="calc-in"><label class="calc-f"><span class="calc-l">Commandes par jour</span><span class="calc-v"><output id="c-cmd-o">80</output> </span><input type="range" id="c-cmd" min="10" max="400" step="5" value="80"></label><label class="calc-f"><span class="calc-l">Ticket moyen</span><span class="calc-v"><output id="c-tk-o">18</output> CHF</span><input type="range" id="c-tk" min="8" max="60" step="1" value="18"></label><label class="calc-f"><span class="calc-l">Jours d'ouverture par mois</span><span class="calc-v"><output id="c-jr-o">26</output> jours</span><input type="range" id="c-jr" min="10" max="31" step="1" value="26"></label><label class="calc-f"><span class="calc-l">Commandes en plus par jour, grâce à moins de clients qui repartent</span><span class="calc-v"><output id="c-plus-o">5</output> </span><input type="range" id="c-plus" min="0" max="60" step="1" value="5"></label><label class="calc-f"><span class="calc-l">Clients qui acceptent un supplément proposé par la borne</span><span class="calc-v"><output id="c-pct-o">10</output> %</span><input type="range" id="c-pct" min="0" max="50" step="1" value="10"></label><label class="calc-f"><span class="calc-l">Prix moyen du supplément</span><span class="calc-v"><output id="c-sup-o">4</output> CHF</span><input type="range" id="c-sup" min="1" max="15" step="0.5" value="4"></label></div>
-        <div class="calc-out" aria-live="polite">
-          <span class="calc-k">Chiffre d'affaires supplémentaire</span>
-          <b id="c-mois">CHF 0.–</b><span class="calc-per">par mois</span>
-          <div class="calc-row"><span>Par an</span><strong id="c-an">CHF 0.–</strong></div>
-          <div class="calc-row"><span>Commandes en plus</span><strong id="c-a">CHF 0.–</strong></div>
-          <div class="calc-row"><span>Suppléments vendus</span><strong id="c-b">CHF 0.–</strong></div>
-          <p class="calc-pay" id="c-pay"></p>
-          <a class="btn calc-btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Vérifier ce calcul avec nous</a>
-          <p class="calc-note">Simulation basée uniquement sur les chiffres que vous entrez. Les valeurs de départ sont des exemples, pas des résultats mesurés. Ce n'est pas une garantie.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- 6. CALCULATEUR -->
+<section class="white">
+<div class="wrap split" style="align-items:flex-start">
+<div style="flex-basis:520px">
+<p class="clock">12:35 · VOTRE CALCUL</p>
+<h2 style="font-size:clamp(32px,4vw,46px)">Combien la borne peut vous rapporter&nbsp;?</h2>
+<p class="lead" style="margin-bottom:28px;font-size:17px">Faites le calcul avec les chiffres de votre restaurant. Déplacez les curseurs.</p>
+<form class="sliders" id="roi" onsubmit="return false">
+<label><span class="row"><span>Commandes par jour</span><output data-for="orders"></output></span><input type="range" name="orders" min="10" max="400" step="5" value="80" data-unit=""></label>
+<label><span class="row"><span>Ticket moyen</span><output data-for="ticket"></output></span><input type="range" name="ticket" min="5" max="60" step="1" value="18" data-unit=" CHF"></label>
+<label><span class="row"><span>Jours d'ouverture par mois</span><output data-for="days"></output></span><input type="range" name="days" min="10" max="31" step="1" value="26" data-unit=" jours"></label>
+<label><span class="row"><span>Commandes en plus par jour, grâce à moins de clients qui repartent</span><output data-for="extra"></output></span><input type="range" name="extra" min="0" max="50" step="1" value="5" data-unit=""></label>
+<label><span class="row"><span>Clients qui acceptent un supplément proposé par la borne</span><output data-for="pct"></output></span><input type="range" name="pct" min="0" max="50" step="1" value="10" data-unit=" %"></label>
+<label><span class="row"><span>Prix moyen du supplément</span><output data-for="supp"></output></span><input type="range" name="supp" min="1" max="15" step="0.5" value="4" data-unit=" CHF"></label>
+</form>
+</div>
+<div class="roi" style="flex-basis:380px" aria-live="polite">
+<p style="margin:0;font-size:15px;color:var(--mute-n)">Chiffre d'affaires supplémentaire</p>
+<p class="big" id="r-month">CHF 0.–</p>
+<p style="margin:0;color:var(--mute-n)">par mois</p>
+<div class="sub3">
+<div><span>Par an</span><strong id="r-year">CHF 0.–</strong></div>
+<div><span>Commandes en plus</span><strong id="r-orders">CHF 0.–</strong></div>
+<div><span>Suppléments</span><strong id="r-extras">CHF 0.–</strong></div>
+</div>
+<p style="margin:24px 0 0"><a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Vérifier ce calcul avec nous →</a></p>
+<p style="margin:16px 0 0;font-size:13px;color:var(--mute-n)">Simulation basée uniquement sur les chiffres que vous entrez. Les valeurs de départ sont des exemples, pas des résultats mesurés. Ce n'est pas une garantie.</p>
+</div>
+</div>
+<div class="wrap pay">
+<span style="font-size:15px;color:var(--mute)">Paiements acceptés sur la borne</span>
+<img src="img/pay-twint.png" alt="TWINT" loading="lazy">
+<img src="img/pay-visa.png" alt="Visa" loading="lazy">
+<img src="img/pay-mastercard.png" alt="Mastercard" loading="lazy">
+<img src="img/pay-postfinance.png" alt="PostFinance" loading="lazy">
+</div>
+</section>
 
-  <!-- PAIEMENTS -->
-  <section class="paybar" aria-label="Moyens de paiement acceptés">
-    <p class="paybar-k">Paiements acceptés sur la borne</p>
-    <div class="paybar-v"><ul class="paybar-t"><li><img src="img/pay-twint.png" alt="TWINT" width="120" height="80" loading="lazy"></li><li><img src="img/pay-visa.png" alt="Visa" width="120" height="80" loading="lazy"></li><li><img src="img/pay-mastercard.png" alt="Mastercard" width="120" height="80" loading="lazy"></li><li><img src="img/pay-postfinance.png" alt="PostFinance" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-twint.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-visa.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-mastercard.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-postfinance.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-twint.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-visa.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-mastercard.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-postfinance.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-twint.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-visa.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-mastercard.png" alt="" width="120" height="80" loading="lazy"></li><li aria-hidden="true"><img src="img/pay-postfinance.png" alt="" width="120" height="80" loading="lazy"></li></ul></div>
-  </section>
+<!-- 7. INSTALLATIONS -->
+<section id="installations">
+<div class="wrap">
+<p class="clock">12:45 · ILS NOUS FONT CONFIANCE</p>
+<h2>Ce n'est pas un film. <em>C'est déjà leur quotidien.</em></h2>
+<p class="lead">Des restaurants de Suisse romande ont déjà changé leur heure de pointe avec la borne O'javana.</p>
+<div class="grid gallery" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+<figure><img src="img/pizzafun.jpg" alt="Borne O'javana chez Pizza'Fun à Neuchâtel" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
+<figure><img src="img/bigboss.jpg" alt="Borne O'javana chez Big Boss Snack Bar à La Neuveville" loading="lazy"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
+<figure><img src="img/curtis.jpg" alt="Borne O'javana chez Curtis à Courtelary" loading="lazy"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
+<figure><img src="img/krousty.jpg" alt="Deux bornes O'javana chez Krousty à Lausanne" loading="lazy"><figcaption>Krousty<span>Lausanne</span></figcaption></figure>
+</div>
+<p style="margin:32px 0 0"><a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je veux la même chez moi</a></p>
+</div>
+</section>
 
-  <!-- 7. RÉSULTATS -->
-  <section class="day alt" id="resultats" data-t="45">
-   <div class="hs-scroll" id="hs-scroll"><div class="hs-sticky">
-    <div class="wrap">
-      <div class="results-head">
-        <div class="s-head rv" style="margin-bottom:0">
-          <span class="time">12:45</span>
-          <h2>Ce n'est pas un film. C'est déjà leur quotidien.</h2>
-          <p class="lead">Des restaurants de Suisse romande ont déjà changé leur heure de pointe avec la borne O'javana.</p>
-          <p class="real-note">Photos réelles d'installations O'javana</p>
-        </div>
-        <a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je veux la même chez moi</a>
-      </div>
-    </div>
-      <div class="reel" id="reel" tabindex="0" aria-label="Photos des restaurants équipés">
-        <figure class="client"><img src="img/pizzafun.jpg" alt="Borne O'javana chez Pizza'Fun à Neuchâtel" loading="lazy"><figcaption><strong>Pizza'Fun</strong><span>Neuchâtel</span></figcaption></figure>
-        <figure class="client"><img src="img/bigboss.jpg" alt="Borne O'javana avec tablette chez Big Boss Snack Bar" loading="lazy"><figcaption><strong>Big Boss Snack Bar</strong><span>La Neuveville</span></figcaption></figure>
-        <figure class="client"><img src="img/curtis.jpg" alt="Borne O'javana installée chez Curtis" loading="lazy"><figcaption><strong>Curtis</strong><span>Courtelary</span></figcaption></figure>
-        <figure class="client"><img src="img/krousty.jpg" alt="Deux bornes O'javana chez Krousty" loading="lazy" style="object-position:20% 50%"><figcaption><strong>Krousty</strong><span>Lausanne</span></figcaption></figure>
-      </div>
-   </div></div>
-  </section>
+<!-- 8. SUPPORT -->
+<section class="night">
+<div class="wrap">
+<p class="clock">12:50 · LE SUPPORT CHANGE TOUT</p>
+<h2 style="margin-bottom:40px">Une équipe suisse, <em>à côté de chez vous.</em></h2>
+<div class="grid">
+<div class="card"><h3>Basés à Neuchâtel</h3><p>Notre équipe est à Boudry. Une vraie personne vous répond en français, en allemand, en anglais ou en italien.</p></div>
+<div class="card"><h3>Un seul système</h3><p>La borne fait partie de la caisse O'javana. Un seul interlocuteur, une seule carte à gérer, aucune double saisie.</p></div>
+<div class="card"><h3>Installée en 48 h à 5 jours</h3><p>On programme votre carte et on installe la borne chez vous.</p></div>
+</div>
+<div class="network">
+<p><strong>Plusieurs établissements ?</strong> <span>Menus centralisés, tableau de bord multi-sites et un interlocuteur dédié.</span></p>
+<a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Parler de mon réseau →</a>
+</div>
+</div>
+</section>
 
-  <!-- 8. POURQUOI -->
-  <section class="day" id="pourquoi" data-t="50">
-    <div class="wrap">
-      <div class="s-head rv">
-        <span class="time">12:50</span>
-        <h2>Une équipe suisse, à côté de chez vous.</h2>
-      </div>
-      <div class="why">
-        <div class="why-item rv"><h3>Basés à Neuchâtel</h3><p>Notre équipe est à Boudry. Quand vous nous contactez, une vraie personne vous répond en français, en allemand, en anglais ou en italien.</p></div>
-        <div class="why-item rv"><h3>Un seul système</h3><p>La borne fait partie de la caisse O'javana. Un seul interlocuteur, une seule carte à gérer, aucune double saisie.</p></div>
-        <div class="why-item rv"><h3>Installée en 48 h à 5 jours</h3><p>On programme votre carte et on installe la borne chez vous.</p></div>
-      </div>
-      <div class="chain rv">
-        <div><h3 style="color:#fff">Plusieurs établissements ?</h3><p style="margin-top:8px">Menus centralisés, tableau de bord multi-sites et un interlocuteur dédié. Parlons de votre réseau.</p></div>
-        <a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Parler de mon réseau →</a>
-      </div>
-    </div>
-  </section>
+<!-- 9. RÉSERVATION -->
+<section id="demo">
+<div class="wrap split" style="align-items:flex-start">
+<div>
+<p class="clock">13:00 · PRÊT À DÉMARRER ?</p>
+<h2 style="margin-bottom:24px">Parlons de votre restaurant. <em>15 minutes au téléphone.</em></h2>
+<ul class="check">
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Un appel de 15 minutes, à l'heure que vous choisissez.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On écoute votre besoin : votre carte, votre espace, vos heures de pointe.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On fixe ensemble votre démo gratuite, sur votre propre carte.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e5b5a" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuit et sans engagement.</li>
+</ul>
+</div>
+<div class="book">
+<h3>Choisissez l'heure de votre appel.</h3>
+<ol>
+<li><b>1</b>Ouvrez notre agenda et choisissez un créneau de 15 minutes.</li>
+<li><b>2</b>Indiquez votre nom, votre numéro de téléphone et votre restaurant.</li>
+<li><b>3</b>On vous appelle à l'heure choisie et on fixe votre démo gratuite.</li>
+</ol>
+<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je réserve mon appel</a>
+<p class="badges"><span>✓ Gratuit</span><span>✓ Sans engagement</span><span>✓ 15 minutes</span></p>
+<p class="legal">La réservation s'ouvre dans Google Agenda. Vos données servent uniquement à organiser votre appel et votre démonstration. <a href="confidentialite.html">Confidentialité</a></p>
+</div>
+</div>
+</section>
 
-  <!-- 9. DÉMO -->
-  <section class="day alt" id="demo" data-t="60">
-    <div class="wrap demo">
-      <div class="rv">
-        <div class="big-clock" aria-hidden="true">13:00</div>
-        <h2 style="margin-top:18px">Parlons de votre restaurant. 15 minutes au téléphone.</h2>
-        <ul class="gets">
-          <li>Un appel de 15 minutes, à l'heure que vous choisissez.</li>
-          <li>On écoute votre besoin : votre carte, votre espace, vos heures de pointe.</li>
-          <li>On fixe ensemble votre démo gratuite, sur votre propre carte.</li>
-          <li>Gratuit et sans engagement.</li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="book">
-          <span class="time">Votre appel</span>
-          <p class="big">Choisissez l'heure de votre appel.</p>
-          <ol class="book-steps">
-            <li><b>1</b>Ouvrez notre agenda et choisissez un créneau de 15 minutes.</li>
-            <li><b>2</b>Indiquez votre nom, votre numéro de téléphone et votre restaurant.</li>
-            <li><b>3</b>On vous appelle à l'heure choisie et on fixe votre démo gratuite.</li>
-          </ol>
-          <a class="btn btn-primary book-btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je réserve mon appel</a>
-          <div class="reassure"><span>✓ Gratuit</span><span>✓ Sans engagement</span><span>✓ 15 minutes</span></div>
-          <p class="privacy">La réservation s'ouvre dans Google Agenda. Vos données servent uniquement à organiser votre appel et votre démonstration. <a href="confidentialite.html">Confidentialité</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. FAQ -->
-  <section class="day" id="faq">
-    <div class="wrap">
-      <div class="s-head rv" style="margin-inline:auto;text-align:center;justify-items:center"><h2>Vos questions, nos réponses.</h2></div>
-      <div class="faq">
-        <details open><summary>Est-ce compliqué à utiliser ?</summary><p>Non. Vos clients choisissent avec de grandes images et quelques touches, comme sur un smartphone. Et pour votre équipe, l'interface suit la même logique que la caisse O'javana.</p></details>
-        <details><summary>Est-ce adapté à mon restaurant ?</summary><p>La borne est pensée pour les fast-foods, snacks, kebabs, burgers, pizzerias et cafés qui ont des heures de pointe. Elle existe sur pied ou sur comptoir. La démo sert justement à vérifier qu'elle convient à votre espace et à votre carte.</p></details>
-        <details><summary>Comment les commandes arrivent-elles en cuisine ?</summary><p>Directement, dès que le client a payé. Elles s'affichent sur un écran de cuisine (en option) ou sortent sur l'imprimante de la cuisine, sans ressaisie.</p></details>
-        <details><summary>Quels moyens de paiement sont acceptés ?</summary><p>TWINT, Visa, Mastercard et PostFinance, sur le terminal de paiement fixé à la borne.</p><div class="pay-logos"><img src="img/pay-twint.png" alt="TWINT" width="96" height="64" loading="lazy"><img src="img/pay-visa.png" alt="Visa" width="96" height="64" loading="lazy"><img src="img/pay-mastercard.png" alt="Mastercard" width="96" height="64" loading="lazy"><img src="img/pay-postfinance.png" alt="PostFinance" width="96" height="64" loading="lazy"></div></details>
-        <details><summary>Combien coûte la borne ?</summary><p><b>Offre de lancement :</b> caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
-        <details><summary>Est-elle compatible avec mon système de caisse ?</summary><p>La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
-        <details><summary>Combien de temps faut-il pour l'installation ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
-      </div>
-      <div class="faq-cta"><p style="font-weight:600">Une autre question ? Posez-la pendant l'appel.</p><a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a></div>
-    </div>
-  </section>
+<!-- 10. FAQ -->
+<section class="white">
+<div class="faq">
+<h2 style="font-size:clamp(32px,4vw,46px);margin-bottom:28px">Vos questions, nos réponses.</h2>
+<details open><summary>Est-ce compliqué à utiliser ?</summary><p>Non. Vos clients choisissent avec de grandes images et quelques touches, comme sur un smartphone. Et pour votre équipe, l'interface suit la même logique que la caisse O'javana.</p></details>
+<details><summary>Est-ce adapté à mon restaurant ?</summary><p>La borne est pensée pour les fast-foods, snacks, kebabs, burgers, pizzerias et cafés qui ont des heures de pointe. Elle existe sur pied ou sur comptoir. La démo sert justement à vérifier qu'elle convient à votre espace et à votre carte.</p></details>
+<details><summary>Comment les commandes arrivent-elles en cuisine ?</summary><p>Directement, dès que le client a payé. Elles s'affichent sur un écran de cuisine (en option) ou sortent sur l'imprimante de la cuisine, sans ressaisie.</p></details>
+<details><summary>Quels moyens de paiement sont acceptés ?</summary><p>TWINT, Visa, Mastercard et PostFinance, sur le terminal de paiement fixé à la borne.</p></details>
+<details><summary>Combien coûte la borne ?</summary><p>Offre de lancement : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
+<details><summary>Est-elle compatible avec mon système de caisse ?</summary><p>La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
+<details><summary>Combien de temps faut-il pour l'installation ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
+<p style="margin:28px 0 0;font-size:18px">Une autre question ? Posez-la pendant l'appel. <a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener" style="font-weight:700">Réserver mon appel gratuit →</a></p>
+</div>
+</section>
 </main>
-<div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-label="Film O'javana : 12:00" hidden><button class="x" type="button" aria-label="Fermer le film">×</button><video controls playsinline preload="none" poster="video/film-poster.jpg"><source src="video/film.mp4" type="video/mp4"></video></div>
 
 <footer>
-  <div class="wrap">
-    <div style="display:grid;gap:10px"><span class="logo"><span class="logo-mark" aria-hidden="true">j</span>o'javana</span><span>Rue des Saars 115, 2000 Neuchâtel · Showroom à Boudry</span></div>
-    <div style="display:flex;gap:18px;align-items:flex-end"><a href="mentions-legales.html" style="color:inherit">Mentions légales</a><a href="confidentialite.html" style="color:inherit">Confidentialité</a></div>
-  </div>
+<div class="wrap">
+<span><strong style="color:var(--ink-n)">o'javana</strong> · Rue des Saars 115, 2000 Neuchâtel · Showroom à Boudry</span>
+<span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
+</div>
 </footer>
 
-<div class="sticky-cta" id="sticky"><a class="sticky-promo" href="#offre"><b>−55 %</b> Caisse + borne + terminal à CHF 1’999.–</a><a class="btn btn-primary" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a></div>
+<div class="bar">
+<div class="wrap">
+<span class="txt"><strong>−55 %</strong> · Caisse + borne + terminal à CHF 1'999.–</span>
+<a class="btn sm" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit</a>
+</div>
+</div>
+
+<dialog class="film" id="film" aria-label="Film O'javana : 12:00">
+<button type="button" id="close-film" aria-label="Fermer le film">×</button>
+<video controls playsinline preload="none" poster="video/film-poster.jpg"><source src="video/film.mp4" type="video/mp4"></video>
+</dialog>
 
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Hero title word-by-word
-  var h1=document.getElementById('h1');
-  if(h1 && !reduce){
-    var words=h1.textContent.split(' ');
-    h1.innerHTML=words.map(function(w,i){return '<span class="w" style="animation-delay:'+(0.15+i*0.08)+'s">'+w+'</span>';}).join(' ');
+  // Film
+  var d=document.getElementById('film'),v=d.querySelector('video');
+  document.getElementById('open-film').addEventListener('click',function(){d.showModal();v.play().catch(function(){});});
+  function close(){v.pause();d.close();}
+  document.getElementById('close-film').addEventListener('click',close);
+  d.addEventListener('click',function(e){if(e.target===d)close();});
+  d.addEventListener('close',function(){v.pause();});
+  // FAQ : une question ouverte à la fois
+  var ds=document.querySelectorAll('.faq details');
+  ds.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)ds.forEach(function(y){if(y!==x)y.open=false;});});});
+  // Calculateur
+  var f=document.getElementById('roi');
+  function chf(n){return 'CHF '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"'")+'.–';}
+  function calc(){
+    var g=function(k){return Number(f.elements[k].value);};
+    f.querySelectorAll('input').forEach(function(i){f.querySelector('output[data-for="'+i.name+'"]').textContent=i.value+i.dataset.unit;});
+    var a=g('extra')*g('ticket')*g('days'), b=g('orders')*g('pct')/100*g('supp')*g('days');
+    document.getElementById('r-month').textContent=chf(a+b);
+    document.getElementById('r-year').textContent=chf((a+b)*12);
+    document.getElementById('r-orders').textContent=chf(a);
+    document.getElementById('r-extras').textContent=chf(b);
   }
-
-  // Scroll clock 12:00 → 13:00 + header day mode + sticky CTA
-  var clock=document.getElementById('clock'), top=document.getElementById('top'), sticky=document.getElementById('sticky');
-  var marks=[].slice.call(document.querySelectorAll('[data-t]'));
-  var sol=document.getElementById('solution'), demo=document.getElementById('demo'), hero=document.getElementById('hero');
-  function pad(n){return (n<10?'0':'')+n}
-  function onScroll(){
-    var y=window.scrollY+window.innerHeight*0.45, t=0;
-    for(var i=0;i<marks.length;i++){
-      var a=marks[i], b=marks[i+1];
-      var ay=a.offsetTop, by=b?b.offsetTop:ay+a.offsetHeight;
-      if(y>=ay){ var ta=+a.dataset.t, tb=b?+b.dataset.t:ta; t=ta+(tb-ta)*Math.min(1,(y-ay)/Math.max(1,by-ay)); }
-    }
-    t=Math.min(60,Math.round(t));
-    clock.textContent = t>=60 ? '13:00' : '12:'+pad(t);
-    var dayStart = sol.offsetTop + sol.offsetHeight;
-    top.classList.toggle('is-day', window.scrollY+60 > dayStart);
-    var dr=demo.getBoundingClientRect();
-    var inDemo = dr.top < window.innerHeight*0.8 && dr.bottom > 0;
-    sticky.classList.toggle('show', window.scrollY > hero.offsetHeight*0.6 && !inDemo);
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  onScroll();
-
-
-  // Scroll-driven film: scroll position sets the video frame
-  (function(){
-    var sec=document.getElementById('histoire'), v=document.getElementById('story-v');
-    var bar=document.getElementById('story-bar'), st=document.getElementById('story-time'), hint=document.getElementById('story-hint');
-    if(!sec||!v) return;
-    if(reduce){ v.controls=true; return; }
-    var target=0, cur=0, dur=0, primed=false;
-    function prime(){ if(primed) return; primed=true; var p=v.play(); if(p&&p.then) p.then(function(){v.pause();}).catch(function(){}); else v.pause(); }
-    v.addEventListener('loadedmetadata',function(){dur=v.duration||0;});
-    function prog(){ var r=sec.getBoundingClientRect(), span=sec.offsetHeight-window.innerHeight; return Math.min(1,Math.max(0,-r.top/Math.max(1,span))); }
-    function update(){
-      var pr=prog(); target=pr*(dur||62.4);
-      bar.style.width=(pr*100).toFixed(2)+'%';
-      var m=Math.min(59,Math.floor(pr*60)); st.textContent='12:'+(m<10?'0':'')+m; st.classList.toggle('day',pr>0.5);
-      hint.classList.toggle('gone',pr>0.03);
-      var r=sec.getBoundingClientRect(); document.getElementById('clock').style.visibility=(r.top<60&&r.bottom>60)?'hidden':'';
-    }
-    function loop(){
-      if(!dur && v.duration && isFinite(v.duration)){ dur=v.duration; update(); }
-      if(dur){ cur+= (target-cur)*0.18; if(Math.abs(target-cur)<0.01) cur=target;
-        if(Math.abs(v.currentTime-cur)>0.04 && !v.seeking){ try{ v.currentTime=cur; }catch(e){} } }
-      requestAnimationFrame(loop);
-    }
-    window.addEventListener('scroll',function(){prime();update();},{passive:true});
-    window.addEventListener('touchstart',prime,{passive:true,once:true});
-    window.addEventListener('resize',update);
-    update(); requestAnimationFrame(loop);
-  })();
-  // Reveal on scroll, staggered within each group
-  var rvs=[].slice.call(document.querySelectorAll('.rv'));
-  rvs.forEach(function(el){ var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv')}); el.style.setProperty('--i',Math.max(0,sib.indexOf(el))%4); });
-  if('IntersectionObserver' in window && !reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });},{rootMargin:'0px 0px -12% 0px',threshold:0.01});
-    rvs.forEach(function(el){io.observe(el)});
-  } else rvs.forEach(function(el){el.classList.add('in')});
-
-  // Product illustrations for the kiosk mockup (inline SVG, no external files)
-  var bun='<path d="M10 26c0-10 10-16 22-16s22 6 22 16z" fill="#e0a24a"/><g fill="#fff6e0"><ellipse cx="24" cy="17" rx="1.6" ry="1"/><ellipse cx="32" cy="14" rx="1.6" ry="1"/><ellipse cx="40" cy="17" rx="1.6" ry="1"/><ellipse cx="30" cy="20" rx="1.6" ry="1"/></g>';
-  var bot='<rect x="11" y="40" width="42" height="7" rx="3.5" fill="#d8953f"/>';
-  function burger(mid){return '<svg viewBox="0 0 64 52" aria-hidden="true">'+bun+mid+bot+'</svg>';}
-  var lettuce='<path d="M9 28q4 4 8 0t8 0 8 0 8 0 8 0 8 0v3H9z" fill="#5fae4e"/>';
-  var tomato='<rect x="12" y="30" width="40" height="3.5" rx="1.7" fill="#d9483b"/>';
-  var ICON={
-    Classic:burger(lettuce+tomato+'<rect x="10" y="33.5" width="44" height="7" rx="3.5" fill="#6b3b22"/>'),
-    Cheese:burger(lettuce+'<path d="M10 31h44l-6 6-5-3-6 5-5-4-6 5-5-4-6 4z" fill="#f4c430"/><rect x="10" y="34" width="44" height="6.5" rx="3.2" fill="#6b3b22"/>'),
-    Chicken:burger(lettuce+'<rect x="9" y="31" width="46" height="9" rx="4.5" fill="#d98a2b"/><g fill="#b86c1c"><circle cx="18" cy="35" r="1.2"/><circle cx="27" cy="34" r="1.2"/><circle cx="37" cy="36" r="1.2"/><circle cx="46" cy="34" r="1.2"/></g>'),
-    Veggie:burger(lettuce+tomato+'<rect x="10" y="33.5" width="44" height="7" rx="3.5" fill="#7c9a3d"/><g fill="#5f7b2a"><circle cx="20" cy="37" r="1.3"/><circle cx="31" cy="36" r="1.3"/><circle cx="43" cy="37.5" r="1.3"/></g>'),
-    Kebab:'<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40c4-22 44-22 48 0z" fill="#ecd3a0"/><path d="M14 36c6-12 30-12 36 0" fill="#8a4b2a"/><path d="M16 33l6-6M24 31l5-7M33 30l3-7M41 31l2-6" stroke="#b56a3c" stroke-width="2.5" stroke-linecap="round"/><path d="M15 36q5-3 9 0t9 0 9 0 7 0" stroke="#5fae4e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 40h48v4c-14 4-34 4-48 0z" fill="#e2c288"/></svg>',
-    Wrap:'<svg viewBox="0 0 64 52" aria-hidden="true"><g transform="rotate(-18 32 26)"><rect x="8" y="17" width="44" height="18" rx="9" fill="#efd9a6"/><ellipse cx="50" cy="26" rx="6" ry="9" fill="#e7c98a"/><ellipse cx="50" cy="26" rx="4" ry="6.5" fill="#5fae4e"/><circle cx="49" cy="24" r="1.8" fill="#d9483b"/><circle cx="51.5" cy="28" r="1.6" fill="#c9743c"/><path d="M18 18v16M28 17v18M38 17v18" stroke="#dcc08a" stroke-width="1.2"/></g></svg>',
-    Frites:'<svg viewBox="0 0 64 52" aria-hidden="true"><g fill="#f2c14e"><rect x="20" y="6" width="4" height="22" rx="1"/><rect x="26" y="3" width="4" height="25" rx="1"/><rect x="32" y="5" width="4" height="23" rx="1"/><rect x="38" y="7" width="4" height="21" rx="1"/><rect x="23" y="9" width="4" height="19" rx="1" transform="rotate(-8 25 18)"/><rect x="35" y="9" width="4" height="19" rx="1" transform="rotate(8 37 18)"/></g><path d="M16 22h32l-4 26H20z" fill="#d6362e"/><path d="M20 30h24" stroke="#fff" stroke-width="2" opacity=".6"/></svg>',
-    Boisson:'<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M34 2l4 10" stroke="#1e5b5a" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12h24l-3 36H23z" fill="#e9eef0"/><path d="M21 20h22l-2.3 28H23.3z" fill="#7a3b1e"/><rect x="18" y="10" width="28" height="4" rx="2" fill="#cfd8db"/><g fill="#fff" opacity=".7"><circle cx="28" cy="27" r="1.2"/><circle cx="35" cy="33" r="1"/><circle cx="30" cy="39" r="1.2"/></g></svg>',
-    Dessert:'<svg viewBox="0 0 64 52" aria-hidden="true"><circle cx="32" cy="27" r="19" fill="#c98b4e"/><g fill="#4a2a17"><circle cx="24" cy="20" r="2.6"/><circle cx="36" cy="17" r="2.2"/><circle cx="41" cy="28" r="2.6"/><circle cx="27" cy="33" r="2.4"/><circle cx="34" cy="38" r="2"/><circle cx="21" cy="28" r="1.8"/></g></svg>',
-    Sauce:'<svg viewBox="0 0 64 52" aria-hidden="true"><ellipse cx="32" cy="38" rx="20" ry="7" fill="#cfd8db"/><path d="M12 30h40v8c0 4-9 7-20 7s-20-3-20-7z" fill="#e9eef0"/><ellipse cx="32" cy="30" rx="20" ry="7" fill="#f4f6f7"/><ellipse cx="32" cy="30" rx="16" ry="5" fill="#d6362e"/><path d="M26 29q6-3 12 0" stroke="#f08c80" stroke-width="1.5" fill="none"/></svg>'
-  };
-  window.OJ_ICON=ICON;
-  // ===== Scroll engine: one rAF per frame drives every scroll effect =====
-  var sbar=document.getElementById('scrollbar');
-  var heroMedia=document.getElementById('hero-media'), heroCopy=document.getElementById('hero-copy');
-  var painImgs=[].slice.call(document.querySelectorAll('.pain-vid img'));
-
-  var hsScroll=document.getElementById('hs-scroll'), reel=document.getElementById('reel');
-  function clamp(x){return x<0?0:x>1?1:x}
-  function ease(x){return 1-Math.pow(1-x,3)}
-  function pinP(el,offset){ var r=el.getBoundingClientRect(), span=el.offsetHeight-(window.innerHeight-(offset||0)); return clamp((-(r.top-(offset||0)))/Math.max(1,span)); }
-  function sizeReel(){ if(reduce) return; var extra=Math.max(0,reel.scrollWidth-window.innerWidth); hsScroll.style.height=(window.innerHeight+extra)+'px'; hsScroll.dataset.extra=extra; }
-  var ticking=false;
-  function frame(){
-    ticking=false;
-    var vh=window.innerHeight, doc=document.documentElement;
-    sbar.style.transform='scaleX('+(window.scrollY/Math.max(1,doc.scrollHeight-vh)).toFixed(4)+')';
-    if(reduce) return;
-    // hero
-    var hp=clamp(window.scrollY/Math.max(1,hero.offsetHeight));
-    heroMedia.style.transform='scale('+(1+hp*.18).toFixed(4)+') translateY('+(hp*60).toFixed(1)+'px)';
-    heroCopy.style.transform='translateY('+(-hp*120).toFixed(1)+'px)'; heroCopy.style.opacity=(1-hp*1.4).toFixed(3);
-    // pain images drift
-    painImgs.forEach(function(im){ var r=im.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return; var t=(r.top+r.height/2-vh/2)/vh; im.style.setProperty('--py',(t*-50).toFixed(1)); });
-    // client reel
-    var extra=+hsScroll.dataset.extra||0; if(extra){ var rp=pinP(hsScroll); reel.style.transform='translateX('+(-rp*extra).toFixed(1)+'px)'; }
-  }
-  function req(){ if(!ticking){ticking=true;requestAnimationFrame(frame);} }
-  window.addEventListener('scroll',req,{passive:true});
-  window.addEventListener('resize',function(){sizeReel();req();});
-  window.addEventListener('load',function(){sizeReel();req();});
-  [].forEach.call(reel.querySelectorAll('img'),function(im){im.loading='eager';im.addEventListener('load',function(){sizeReel();req();})});
-  sizeReel(); req();
-
-  // Film link (prototype)
-  var modal=document.getElementById('film-modal'), fv=modal.querySelector('video');
-  function closeFilm(){fv.pause();modal.hidden=true;document.getElementById('film').focus();}
-  document.getElementById('film').addEventListener('click',function(e){
-    e.preventDefault(); modal.hidden=false; fv.currentTime=0; var p=fv.play(); if(p&&p.catch)p.catch(function(){}); modal.querySelector('.x').focus();
-  });
-  modal.querySelector('.x').addEventListener('click',closeFilm);
-  modal.addEventListener('click',function(e){if(e.target===modal)closeFilm();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeFilm();});
-
-})();
-</script>
-<script type="module" src="js/borne3d.js"></script>
-<script>
-(function(){
-  var ids=['c-cmd','c-tk','c-jr','c-plus','c-pct','c-sup'],el={};
-  ids.forEach(function(i){el[i]=document.getElementById(i)});
-  if(!el['c-cmd'])return;
-  function chf(n){return 'CHF '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"’")+'.–'}
-  function v(i){return parseFloat(el[i].value)}
-  function up(){
-    ids.forEach(function(i){document.getElementById(i+'-o').textContent=el[i].value});
-    var a=v('c-plus')*v('c-tk')*v('c-jr');
-    var b=v('c-cmd')*(v('c-pct')/100)*v('c-sup')*v('c-jr');
-    var m=a+b;
-    document.getElementById('c-mois').textContent=chf(m);
-    document.getElementById('c-an').textContent=chf(m*12);
-    document.getElementById('c-a').textContent=chf(a);
-    document.getElementById('c-b').textContent=chf(b);
-    var pay=document.getElementById('c-pay');
-    if(m>0){var mo=1999/m;pay.textContent='L’offre à CHF 1’999.– représente '+(mo<1?'moins d’un mois':'environ '+(Math.round(mo*10)/10).toString().replace('.',',')+' mois')+' de ce chiffre d’affaires supplémentaire.';pay.style.display=''}else pay.style.display='none';
-  }
-  ids.forEach(function(i){el[i].addEventListener('input',up)});up();
-})();
-</script>
-<script>
-(function(){
-  var URL='https://calendar.app.google/1kMfaZzH8Siqfxij8';
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="https://calendar.app.google/"]');
-    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
-    var w=Math.min(560,screen.availWidth-40),h=Math.min(820,screen.availHeight-60);
-    var x=(screen.availLeft||0)+Math.round((screen.availWidth-w)/2),y=(screen.availTop||0)+Math.round((screen.availHeight-h)/2);
-    var win=window.open(a.href||URL,'ojavana-rdv','popup=yes,width='+w+',height='+h+',left='+x+',top='+y);
-    if(win){e.preventDefault();try{win.opener=null;win.focus()}catch(_){}}
-  });
+  f.addEventListener('input',calc);calc();
 })();
 </script>
 </body>
