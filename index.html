@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille. Réservez un appel de 15 minutes pour parler de votre besoin et fixer votre démo gratuite.">
+<meta name="description" content="La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille. Réservez votre démo gratuite de 45 minutes, directement dans votre restaurant.">
 <link rel="icon" href="/kioskpos/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
@@ -22,7 +22,6 @@
   --r-xl:32px;--r-l:24px;--r-m:16px;
   --font:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
   --spring:cubic-bezier(.2,.9,.25,1);
-  --cal:"https://calendar.app.google/1kMfaZzH8Siqfxij8";
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -279,7 +278,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </div>
 <div class="end">
 <span class="hclock" aria-hidden="true">12:00</span>
-<a class="btn sm" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver un appel</a>
+<a class="btn sm" href="/reserver">Réserver une démo</a>
 </div>
 </nav>
 
@@ -295,10 +294,10 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <h1 class="r" style="--d:.1s">L'heure de pointe, <em>sans la file.</em></h1>
 <p class="sub r" style="--d:.15s">La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille.</p>
 <div class="actions r" style="--d:.2s">
-<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
+<a class="btn" href="/reserver">Réserver ma démo gratuite →</a>
 <button class="btn ghost" type="button" id="open-film">▶ Voir le film (1 min)</button>
 </div>
-<p class="note r" style="--d:.25s">Un appel de 15 minutes pour comprendre votre besoin, puis une démo gratuite sur votre carte.</p>
+<p class="note r" style="--d:.25s">On vient chez vous avec la borne : 45 minutes, sur votre propre carte, sans engagement.</p>
 </div>
 <div class="media r" style="--d:.15s"><video autoplay muted loop playsinline preload="auto" poster="/img/hero-krousty.jpg" aria-hidden="true"><source src="/video/hero.mp4" type="video/mp4"></video><span class="tag">En service chez Krousty, Lausanne</span></div>
 </div>
@@ -408,8 +407,8 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <p class="lead">Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
 <p class="price"><b>CHF 1'999.–</b><span>au lieu de <s>CHF 4'400.–</s></span></p>
 <p class="pills"><span class="save">Vous économisez CHF 2'401.–</span><span>Réservé aux 50 premières commandes</span></p>
-<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Réserver mon appel gratuit →</a>
-<p class="small">Programmation de votre carte et installation sur place : CHF 380, une seule fois. On vous explique tout pendant l'appel.</p>
+<a class="btn" href="/reserver">Réserver ma démo gratuite →</a>
+<p class="small">Programmation de votre carte et installation sur place : CHF 380, une seule fois. On vous explique tout pendant la démo.</p>
 </div>
 <img src="/img/produit-curtis.jpg" alt="Borne de commande installée chez Curtis à Courtelary" loading="lazy">
 </div>
@@ -441,7 +440,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div><span>Commandes en plus</span><strong id="r-orders">CHF 0.–</strong></div>
 <div><span>Suppléments</span><strong id="r-extras">CHF 0.–</strong></div>
 </div>
-<p style="margin-top:24px"><a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Vérifier ce calcul avec nous →</a></p>
+<p style="margin-top:24px"><a href="/reserver">Vérifier ce calcul pendant la démo →</a></p>
 <p class="fine">Simulation basée uniquement sur les chiffres que vous entrez. Les valeurs de départ sont des exemples, pas des résultats mesurés. Ce n'est pas une garantie.</p>
 </div>
 </div>
@@ -473,7 +472,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <figure><img src="/img/krousty.jpg" alt="Deux bornes de commande chez Krousty à Lausanne" loading="lazy"><figcaption>Krousty<span>Lausanne</span></figcaption></figure>
 <figure><img src="/img/gigatacos.jpg" alt="Borne de commande chez Giga Tacos à Lausanne" loading="lazy"><figcaption>Giga Tacos<span>Lausanne</span></figcaption></figure>
 </div>
-<p class="r" style="margin-top:32px"><a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je veux la même chez moi</a></p>
+<p class="r" style="margin-top:32px"><a class="btn" href="/reserver">Je veux la même chez moi</a></p>
 </div>
 </section>
 
@@ -492,7 +491,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </div>
 <div class="network r">
 <p><strong>Plusieurs établissements ?</strong> Menus centralisés, tableau de bord multi-sites et un interlocuteur dédié.</p>
-<a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Parler de mon réseau →</a>
+<a href="/reserver">Parler de mon réseau →</a>
 </div>
 </div>
 </section>
@@ -503,24 +502,24 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div class="wrap book-grid">
 <div class="r">
 <p class="eyebrow clock"><b>13:00</b> Prêt à démarrer ?</p>
-<h2>Parlons de votre restaurant. <em>15 minutes au téléphone.</em></h2>
+<h2>On vient chez vous. <em>45 minutes de démo.</em></h2>
 <ul class="check">
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Un appel de 15 minutes, à l'heure que vous choisissez.</li>
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On écoute votre besoin : votre carte, votre espace, vos heures de pointe.</li>
-<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On fixe ensemble votre démo gratuite, sur votre propre carte.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Une démo de 45 minutes dans votre restaurant, à l'heure que vous choisissez.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On regarde votre espace, votre carte et vos heures de pointe.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vous testez la borne comme vos clients le feront.</li>
 <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuit et sans engagement.</li>
 </ul>
 </div>
 <div class="book r" style="--d:.08s">
-<h3>Choisissez l'heure de votre appel.</h3>
+<h3>Réservez en 2 minutes.</h3>
 <ol>
-<li><b>1</b>Ouvrez notre agenda et choisissez un créneau de 15 minutes.</li>
-<li><b>2</b>Indiquez votre nom, votre numéro de téléphone et votre restaurant.</li>
-<li><b>3</b>On vous appelle à l'heure choisie et on fixe votre démo gratuite.</li>
+<li><b>1</b>Indiquez votre établissement et vos coordonnées.</li>
+<li><b>2</b>Choisissez le jour et l'heure qui vous arrangent.</li>
+<li><b>3</b>Vous recevez la confirmation par e-mail, et on vient chez vous.</li>
 </ol>
-<a class="btn" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Je réserve mon appel</a>
-<p class="badges"><span>✓ Gratuit</span><span>✓ Sans engagement</span><span>✓ 15 minutes</span></p>
-<p class="legal">La réservation s'ouvre dans Google Agenda. Vos données servent uniquement à organiser votre appel et votre démonstration. <a href="/kioskpos/confidentialite">Confidentialité</a></p>
+<a class="btn" href="/reserver">Je réserve ma démo</a>
+<p class="badges"><span>✓ Gratuit</span><span>✓ Sans engagement</span><span>✓ Chez vous</span></p>
+<p class="legal">Vos données servent uniquement à organiser votre démonstration. <a href="/kioskpos/confidentialite">Confidentialité</a></p>
 </div>
 </div>
 </section>
@@ -536,7 +535,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <details class="r"><summary>Combien coûte la borne ?</summary><p>Offre de lancement : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
 <details class="r"><summary>Est-elle compatible avec mon système de caisse ?</summary><p>La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
 <details class="r"><summary>Combien de temps faut-il pour l'installation ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
-<p class="more r">Une autre question ? Posez-la pendant l'appel. <a href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener" style="font-weight:700">Réserver mon appel gratuit →</a></p>
+<p class="more r">Une autre question ? Posez-la pendant la démo. <a href="/reserver" style="font-weight:700">Réserver ma démo gratuite →</a></p>
 </div>
 </section>
 </main>
@@ -550,7 +549,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 
 <div class="bar" id="bar" aria-hidden="true">
 <span class="txt"><strong>−55 %</strong> · Caisse + borne + terminal à CHF 1'999.–</span>
-<a class="btn sm" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener" tabindex="-1">Réserver un appel</a>
+<a class="btn sm" href="/reserver" tabindex="-1">Réserver une démo</a>
 </div>
 
 <dialog class="film" id="film" aria-label="Film : 12:00">

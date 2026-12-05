@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Réservez votre démo gratuite de la borne de commande KioskPOS, directement dans votre restaurant.">
+<link rel="icon" href="/kioskpos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
+<meta name="theme-color" content="#211634">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<title>Réserver une démo · KioskPOS</title>
+<style>
+:root{--plum:#211634;--plum-2:#2c1f45;--butter:#FFEEBD;--card:#FFFDF6;--violet:#7556FF;--violet-l:#A895FF;--link:#5a3fd9;--ink:#211634;--ink-2:#4a3d63;--on-dark:#FFF7DE;--on-dark-2:#cfc3e6;--line:rgba(33,22,52,.14);--err:#b42318;--ok:#1f7a3f;--font:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;--spring:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--butter);color:var(--ink);font:400 1.0625rem/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.nav{position:sticky;top:12px;z-index:10;width:min(1000px,calc(100% - 24px));margin:12px auto 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(33,22,52,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--on-dark)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--on-dark)}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--violet);display:flex;align-items:center;justify-content:center;font:normal 800 18px var(--font);color:#fff}
+.logo b{font-weight:400;font-size:1.0625rem;letter-spacing:-.02em}.logo b span{font-weight:800;color:var(--violet-l)}
+.nav .back{margin-left:auto;padding:8px 14px;border-radius:999px;color:var(--on-dark-2);text-decoration:none;font-size:.9375rem}
+.nav .back:hover{background:rgba(255,247,222,.08);color:var(--on-dark)}
+main{width:min(1000px,calc(100% - 24px));margin:32px auto 64px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+h1{margin:0;font-size:clamp(2rem,5vw,3.25rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;font-weight:300;opacity:.72}
+.intro{margin:12px 0 0;color:var(--ink-2);max-width:560px}
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(33,22,52,.07);font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.steps li b{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:rgba(33,22,52,.12);font-size:.75rem}
+.steps li[aria-current="step"]{background:var(--plum);color:var(--on-dark)}
+.steps li[aria-current="step"] b{background:var(--violet);color:#fff}
+.steps li.done b{background:var(--violet);color:#fff}
+.panel{background:var(--card);border-radius:28px;padding:36px;box-shadow:inset 0 0 0 1px var(--line);animation:in .5s var(--spring)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.9375rem}
+label.f small{font-weight:400;color:var(--ink-2)}
+input,select,textarea{font:inherit;color:var(--ink);width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--violet)}
+.f.bad input,.f.bad select{box-shadow:inset 0 0 0 2px var(--err)}
+.msg{min-height:1.2em;font-size:.875rem;font-weight:500;color:var(--err)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:10px;padding:0}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types label{position:relative}
+.types input{position:absolute;opacity:0;inset:0;min-height:0;pointer-events:none}
+.types span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.9375rem;cursor:pointer;transition:background .2s,box-shadow .2s,transform .4s var(--spring)}
+.types input:checked+span{background:var(--plum);color:var(--on-dark);box-shadow:none}
+.types input:focus-visible+span{outline:3px solid var(--violet-l);outline-offset:2px}
+.types label:active span{transform:scale(.96);transition:transform .1s ease-out}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--violet);color:#fff;font:700 1.0625rem/1 var(--font);cursor:pointer;text-decoration:none;transition:transform .45s var(--spring),background .2s,opacity .2s;box-shadow:0 8px 24px -8px rgba(117,86,255,.6)}
+.btn:hover{background:#8468ff;color:#fff}
+.btn:active{transform:scale(.97);transition:transform .1s ease-out}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(33,22,52,.05)}
+.note{font-size:.875rem;color:var(--ink-2)}
+/* Calendar */
+.cal{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.week{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.week strong{font-size:1.0625rem}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:1.125rem;cursor:pointer;color:var(--ink);transition:transform .45s var(--spring)}
+.icon:active{transform:scale(.92);transition:transform .1s ease-out}
+.icon[disabled]{opacity:.35;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.day{display:grid;gap:2px;justify-items:center;padding:12px 4px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);cursor:pointer;transition:background .2s,transform .4s var(--spring)}
+.day small{font-size:.75rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.day b{font-size:1.375rem;letter-spacing:-.02em}
+.day i{font-style:normal;font-size:.75rem;color:var(--link);font-weight:600}
+.day:active{transform:scale(.95);transition:transform .1s ease-out}
+.day[aria-pressed="true"]{background:var(--plum);color:var(--on-dark);box-shadow:none}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] i{color:var(--on-dark-2)}
+.day[disabled]{opacity:.4;cursor:not-allowed;background:transparent}
+.times h3{margin:0 0 12px;font-size:1rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot{min-height:48px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:700 1rem var(--font);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,transform .4s var(--spring)}
+.slot:hover{box-shadow:inset 0 0 0 2px var(--violet)}
+.slot:active{transform:scale(.95);transition:transform .1s ease-out}
+.slot[aria-pressed="true"]{background:var(--violet);color:#fff;box-shadow:none}
+.empty{padding:20px;border-radius:16px;background:rgba(33,22,52,.05);color:var(--ink-2);font-size:.9375rem}
+.skeleton{height:48px;border-radius:12px;background:linear-gradient(90deg,rgba(33,22,52,.06),rgba(33,22,52,.12),rgba(33,22,52,.06));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.recap{margin-top:24px;padding:20px 24px;border-radius:20px;background:var(--plum);color:var(--on-dark);display:grid;gap:6px}
+.recap .k{font-size:.8125rem;color:var(--on-dark-2);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.recap .t{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.recap .s{font-size:.875rem;color:var(--on-dark-2)}
+.alert{margin-top:16px;padding:14px 18px;border-radius:14px;background:#fde8e6;color:var(--err);font-weight:600;font-size:.9375rem}
+/* Done */
+.done{text-align:center;padding:56px 24px}
+.check{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;animation:pop .6s var(--spring)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.done h2{margin:0 0 10px;font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.03em}
+.done p{color:var(--ink-2);max-width:480px;margin:0 auto 8px}
+.done .when{display:inline-block;margin:16px 0 24px;padding:12px 20px;border-radius:999px;background:var(--plum);color:var(--on-dark);font-weight:700}
+@media (max-width:760px){
+  .grid,.cal{grid-template-columns:1fr}
+  .panel{padding:24px 18px;border-radius:24px}
+  .steps li span{display:none}
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--plum);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Navigation">
+<a class="logo" href="/" aria-label="KioskPOS, accueil"><i>K</i><b>Kiosk<span>POS</span></b></a>
+<a class="back" href="/">← Retour au site</a>
+</nav>
+
+<main>
+<div class="top">
+<div>
+<h1>Réservez votre démo <em>gratuite.</em></h1>
+<p class="intro">On vient chez vous avec la borne et on vous la montre sur votre propre carte. La démo dure 45 minutes, sans engagement.</p>
+</div>
+<ol class="steps" aria-label="Étapes">
+<li id="st1" aria-current="step"><b>1</b><span>Vos infos</span></li>
+<li id="st2"><b>2</b><span>Date et heure</span></li>
+<li id="st3"><b>3</b><span>Confirmé</span></li>
+</ol>
+</div>
+
+<!-- ÉTAPE 1 -->
+<form class="panel" id="step1" novalidate>
+<fieldset class="full" id="f-type" style="margin-bottom:22px">
+<legend>Type d'établissement</legend>
+<div class="types">
+<label><input type="radio" name="type" value="Fast-food" required><span>Fast-food</span></label>
+<label><input type="radio" name="type" value="Snack / kebab"><span>Snack / kebab</span></label>
+<label><input type="radio" name="type" value="Burger"><span>Burger</span></label>
+<label><input type="radio" name="type" value="Pizzeria"><span>Pizzeria</span></label>
+<label><input type="radio" name="type" value="Café / boulangerie"><span>Café / boulangerie</span></label>
+<label><input type="radio" name="type" value="Restaurant"><span>Restaurant</span></label>
+<label><input type="radio" name="type" value="Autre"><span>Autre</span></label>
+</div>
+<p class="msg" data-for="type"></p>
+</fieldset>
+<div class="grid">
+<label class="f full">Nom de l'établissement<input name="restaurant" autocomplete="organization" required maxlength="100"><span class="msg" data-for="restaurant"></span></label>
+<label class="f">Prénom<input name="prenom" autocomplete="given-name" required maxlength="60"><span class="msg" data-for="prenom"></span></label>
+<label class="f">Nom<input name="nom" autocomplete="family-name" required maxlength="60"><span class="msg" data-for="nom"></span></label>
+<label class="f">Téléphone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="079 123 45 67" required maxlength="20"><span class="msg" data-for="phone"></span></label>
+<label class="f">E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><span class="msg" data-for="email"></span></label>
+<label class="f full">Adresse de l'établissement <small>C'est là que nous venons pour la démo.</small><input name="address" autocomplete="street-address" placeholder="Rue et numéro, NPA localité" required maxlength="160"><span class="msg" data-for="address"></span></label>
+<label class="f full">Un mot pour nous ? <small>Facultatif</small><textarea name="message" maxlength="600" placeholder="Votre caisse actuelle, vos horaires, vos questions…"></textarea></label>
+<label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
+</div>
+<div class="actions">
+<p class="note">Vos données servent uniquement à organiser la démo. <a href="/kioskpos/confidentialite">Confidentialité</a></p>
+<button class="btn" type="submit">Choisir la date →</button>
+</div>
+</form>
+
+<!-- ÉTAPE 2 -->
+<section class="panel" id="step2" hidden aria-labelledby="t2">
+<h2 id="t2" class="hp">Date et heure</h2>
+<div class="cal">
+<div>
+<div class="week"><button class="icon" type="button" id="prev" aria-label="Semaine précédente">←</button><strong id="wk" aria-live="polite"></strong><button class="icon" type="button" id="next" aria-label="Semaine suivante">→</button></div>
+<div class="days" id="days" role="group" aria-label="Jours"></div>
+<p class="note" style="margin-top:12px">Démos du lundi au samedi. Les heures indiquées sont celles du début de la démo chez vous.</p>
+</div>
+<div class="times">
+<h3 id="dayTitle">Choisissez un jour</h3>
+<div class="slots" id="slots" role="group" aria-label="Heures disponibles"></div>
+</div>
+</div>
+<div class="recap" id="recap" hidden><span class="k">Votre démo</span><span class="t" id="recapT"></span><span class="s" id="recapS"></span></div>
+<div class="alert" id="err2" role="alert" hidden></div>
+<div class="actions">
+<button class="btn ghost" type="button" id="back">← Modifier mes infos</button>
+<button class="btn" type="button" id="confirm" disabled>Confirmer la démo</button>
+</div>
+</section>
+
+<!-- ÉTAPE 3 -->
+<section class="panel done" id="step3" hidden aria-live="polite">
+<div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2>C'est réservé.</h2>
+<p>Merci <span id="dName"></span>. Nous venons chez <span id="dResto"></span> :</p>
+<span class="when" id="dWhen"></span>
+<p>Un e-mail de confirmation est envoyé à <strong id="dMail"></strong>. Pour changer l'heure, répondez simplement à cet e-mail ou écrivez à <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>.</p>
+<p style="margin-top:24px"><a class="btn ghost" href="/">Retour au site</a></p>
+</section>
+</main>
+
+<script>
+(function(){
+  var DAYS=['dim','lun','mar','mer','jeu','ven','sam'];
+  var MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var f1=document.getElementById('step1'),s2=document.getElementById('step2'),s3=document.getElementById('step3');
+  var data={},sel={date:null,time:null},cache={},weekStart=null,last=null,autoNext=true;
+
+  function iso(d){return d.toISOString().slice(0,10);}
+  function parse(s){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]));}
+  function add(s,n){var d=parse(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
+  function monday(s){var d=parse(s),w=d.getUTCDay();return add(s,w===0?1:1-w);}
+  function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich'}).format(new Date());}
+  function frLong(s){var d=parse(s);return ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getUTCDay()]+' '+d.getUTCDate()+' '+MONTHS[d.getUTCMonth()];}
+  function step(n){
+    [f1,s2,s3].forEach(function(el,i){el.hidden=i!==n-1;});
+    ['st1','st2','st3'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function setMsg(name,text){
+    var m=document.querySelector('.msg[data-for="'+name+'"]');if(m)m.textContent=text||'';
+    var inp=f1.elements[name];var wrap=inp&&inp.closest&&inp.closest('.f');if(wrap)wrap.classList.toggle('bad',!!text);
+  }
+  // --- Étape 1 : validation sur place ---
+  var rules={
+    restaurant:function(v){return v.length>=2||'Indiquez le nom de l\'établissement.';},
+    prenom:function(v){return v.length>=2||'Indiquez votre prénom.';},
+    nom:function(v){return v.length>=2||'Indiquez votre nom.';},
+    phone:function(v){return /^[+0-9 ().\/-]{8,20}$/.test(v)||'Numéro de téléphone invalide.';},
+    email:function(v){return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v)||'Adresse e-mail invalide.';},
+    address:function(v){return v.length>=6||'Indiquez la rue, le NPA et la localité.';}
+  };
+  Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
+  f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
+  f1.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true,first=null;
+    var type=f1.querySelector('input[name=type]:checked');
+    if(!type){setMsg('type','Choisissez un type d\'établissement.');ok=false;first=first||f1.querySelector('input[name=type]');}
+    Object.keys(rules).forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
+    if(!ok){first.focus();return;}
+    data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
+    step(2);if(!weekStart){weekStart=monday(today());loadWeek();}
+  });
+  // --- Étape 2 : calendrier ---
+  var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots'),err=document.getElementById('err2'),confirmBtn=document.getElementById('confirm');
+  function showErr(t){err.textContent=t||'';err.hidden=!t;}
+  function renderDays(slots){
+    daysEl.innerHTML='';
+    var a=parse(weekStart),b=parse(add(weekStart,5));
+    document.getElementById('wk').textContent=a.getUTCDate()+(a.getUTCMonth()!==b.getUTCMonth()?' '+MONTHS[a.getUTCMonth()]:'')+' – '+b.getUTCDate()+' '+MONTHS[b.getUTCMonth()];
+    for(var i=0;i<6;i++){
+      var d=add(weekStart,i),dt=parse(d),n=slots?(slots[d]||[]).length:0;
+      var btn=document.createElement('button');btn.type='button';btn.className='day';btn.dataset.date=d;
+      btn.setAttribute('aria-pressed',sel.date===d?'true':'false');
+      btn.disabled=!!slots&&!n;
+      btn.setAttribute('aria-label',frLong(d)+(slots?(n?', '+n+' créneau'+(n>1?'x':'')+' libre'+(n>1?'s':''):', complet'):''));
+      btn.innerHTML='<small>'+DAYS[dt.getUTCDay()]+'</small><b>'+dt.getUTCDate()+'</b><i>'+(slots?(n?n+' libre'+(n>1?'s':''):'—'):'…')+'</i>';
+      btn.addEventListener('click',pickDay);daysEl.appendChild(btn);
+    }
+    document.getElementById('prev').disabled=weekStart<=monday(today());
+    document.getElementById('next').disabled=!!last&&add(weekStart,7)>last;
+  }
+  function loadWeek(){
+    showErr('');renderDays(null);
+    if(cache[weekStart]){after(cache[weekStart]);return;}
+    var ws=weekStart;
+    fetch('/api/slots?from='+ws+'&days=6').then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossible de lire les disponibilités.');e.status=r.status;throw e;}return j;});})
+      .then(function(j){cache[ws]=j.slots;last=j.last||last;if(ws===weekStart)after(j.slots);})
+      .catch(function(e){renderDays({});
+        if(e.status===503||e.status===404){fallback();return;}
+        showErr(e.message+' Écrivez-nous à info@kioskpos.ch, nous vous rappelons.');});
+  }
+  function after(slots){
+    var any=Object.keys(slots).some(function(d){return slots[d].length;});
+    if(!any&&autoNext){autoNext=false;weekStart=add(weekStart,7);loadWeek();return;}
+    autoNext=false;
+    renderDays(slots);
+    if(!sel.date||!slots[sel.date]){var first=Object.keys(slots).sort().filter(function(d){return slots[d].length;})[0];if(first){sel.date=first;sel.time=null;renderDays(slots);}}
+    renderSlots();
+  }
+  // Tant que la connexion à Google Agenda n'est pas activée : réservation par l'agenda Google public
+  function fallback(){
+    s2.querySelector('.cal').hidden=true;document.getElementById('recap').hidden=true;confirmBtn.hidden=true;
+    err.hidden=false;err.style.background='rgba(117,86,255,.1)';err.style.color='var(--ink)';
+    err.innerHTML='La prise de rendez-vous directe arrive très bientôt. En attendant, choisissez un créneau dans notre agenda : nous vous rappelons pour fixer la démo. <br><a class="btn" style="margin-top:14px" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Ouvrir notre agenda →</a>';
+  }
+  function pickDay(){sel.date=this.dataset.date;sel.time=null;renderDays(cache[weekStart]);renderSlots();}
+  function renderSlots(){
+    var list=(cache[weekStart]||{})[sel.date]||[];
+    slotsEl.innerHTML='';
+    document.getElementById('dayTitle').textContent=sel.date&&cache[weekStart]&&cache[weekStart][sel.date]?frLong(sel.date):'Choisissez un jour';
+    if(!cache[weekStart]){for(var k=0;k<6;k++){var s=document.createElement('div');s.className='skeleton';slotsEl.appendChild(s);}}
+    else if(!list.length){var e=document.createElement('p');e.className='empty';e.textContent=Object.keys(cache[weekStart]).some(function(d){return cache[weekStart][d].length;})?'Choisissez un jour avec des créneaux libres.':'Plus de créneau libre cette semaine. Regardez la semaine suivante.';slotsEl.appendChild(e);}
+    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t.replace(':','h');b.setAttribute('aria-pressed',sel.time===t?'true':'false');b.addEventListener('click',function(){sel.time=t;renderSlots();});slotsEl.appendChild(b);});
+    var ready=!!(sel.date&&sel.time);confirmBtn.disabled=!ready;
+    var recap=document.getElementById('recap');recap.hidden=!ready;
+    if(ready){document.getElementById('recapT').textContent=frLong(sel.date)+' à '+sel.time.replace(':','h');document.getElementById('recapS').textContent='45 minutes chez '+data.restaurant+', '+data.address;}
+  }
+  document.getElementById('prev').addEventListener('click',function(){weekStart=add(weekStart,-7);sel.date=null;sel.time=null;loadWeek();});
+  document.getElementById('next').addEventListener('click',function(){weekStart=add(weekStart,7);sel.date=null;sel.time=null;loadWeek();});
+  document.getElementById('back').addEventListener('click',function(){step(1);});
+  confirmBtn.addEventListener('click',function(){
+    if(!sel.date||!sel.time)return;
+    confirmBtn.disabled=true;confirmBtn.textContent='Réservation…';showErr('');
+    var body=Object.assign({},data,{date:sel.date,time:sel.time});
+    fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {r:r,j:j};});})
+      .then(function(x){
+        if(x.r.ok){
+          document.getElementById('dName').textContent=data.prenom;document.getElementById('dResto').textContent=data.restaurant;
+          document.getElementById('dWhen').textContent=x.j.when||frLong(sel.date)+' à '+sel.time;document.getElementById('dMail').textContent=data.email;
+          step(3);return;
+        }
+        if(x.r.status===409){delete cache[weekStart];sel.time=null;loadWeek();}
+        if(x.r.status===422&&x.j.fields){step(1);Object.keys(x.j.fields).forEach(function(k){setMsg(k,x.j.fields[k]);});}
+        showErr(x.j.error||'La réservation a échoué.');
+      })
+      .catch(function(){showErr('Connexion impossible. Vérifiez votre réseau et réessayez.');})
+      .then(function(){confirmBtn.textContent='Confirmer la démo';confirmBtn.disabled=!(sel.date&&sel.time);});
+  });
+})();
+</script>
+</body>
+</html>
