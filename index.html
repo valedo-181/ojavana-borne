@@ -172,11 +172,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .network p{color:var(--on-dark-2)}.network strong{color:var(--on-dark)}
 .network a{color:var(--violet-l);font-weight:700}.network a:hover{color:var(--on-dark)}
 /* Booking */
-.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+#demo{scroll-margin-top:72px}
+.book iframe{display:block;width:100%;height:760px;border:0;background:transparent;color-scheme:normal;transition:height .35s cubic-bezier(.2,.9,.25,1)}
 .check{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px}
 .check li{display:flex;gap:12px;align-items:flex-start}
 .check svg{flex:none;margin-top:2px}
-.book{padding:40px;border-radius:var(--r-l);background:var(--plum);color:var(--on-dark)}
+.book{min-width:0}
 .book h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:24px}
 .book ol{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:16px}
 .book ol li{display:flex;gap:14px;color:var(--on-dark-2)}
@@ -242,7 +244,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
   .nav{gap:8px}
   .logo b{display:none}
   .hclock{font-size:.875rem;min-width:50px}
-  .card,.sliders,.result,.book{padding:24px}
+  .card,.sliders,.result{padding:24px}
   .bar{padding-left:16px}.bar .txt{font-size:.8125rem}
   .steps li{grid-template-columns:44px 1fr;padding:18px}
   .hide-s{display:none}
@@ -278,7 +280,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </div>
 <div class="end">
 <span class="hclock" aria-hidden="true">12:00</span>
-<a class="btn sm" href="/reserver">Réserver une démo</a>
+<a class="btn sm" href="#demo">Réserver une démo</a>
 </div>
 </nav>
 
@@ -294,7 +296,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <h1 class="r" style="--d:.1s">L'heure de pointe, <em>sans la file.</em></h1>
 <p class="sub r" style="--d:.15s">La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille.</p>
 <div class="actions r" style="--d:.2s">
-<a class="btn" href="/reserver">Réserver ma démo gratuite →</a>
+<a class="btn" href="#demo">Réserver ma démo gratuite →</a>
 <button class="btn ghost" type="button" id="open-film">▶ Voir le film (1 min)</button>
 </div>
 <p class="note r" style="--d:.25s">On vient chez vous avec la borne : 45 minutes, sur votre propre carte, sans engagement.</p>
@@ -407,7 +409,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <p class="lead">Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
 <p class="price"><b>CHF 1'999.–</b><span>au lieu de <s>CHF 4'400.–</s></span></p>
 <p class="pills"><span class="save">Vous économisez CHF 2'401.–</span><span>Réservé aux 50 premières commandes</span></p>
-<a class="btn" href="/reserver">Réserver ma démo gratuite →</a>
+<a class="btn" href="#demo">Réserver ma démo gratuite →</a>
 <p class="small">Programmation de votre carte et installation sur place : CHF 380, une seule fois. On vous explique tout pendant la démo.</p>
 </div>
 <img src="/img/produit-curtis.jpg" alt="Borne de commande installée chez Curtis à Courtelary" loading="lazy">
@@ -440,7 +442,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div><span>Commandes en plus</span><strong id="r-orders">CHF 0.–</strong></div>
 <div><span>Suppléments</span><strong id="r-extras">CHF 0.–</strong></div>
 </div>
-<p style="margin-top:24px"><a href="/reserver">Vérifier ce calcul pendant la démo →</a></p>
+<p style="margin-top:24px"><a href="#demo">Vérifier ce calcul pendant la démo →</a></p>
 <p class="fine">Simulation basée uniquement sur les chiffres que vous entrez. Les valeurs de départ sont des exemples, pas des résultats mesurés. Ce n'est pas une garantie.</p>
 </div>
 </div>
@@ -472,7 +474,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <figure><img src="/img/krousty.jpg" alt="Deux bornes de commande chez Krousty à Lausanne" loading="lazy"><figcaption>Krousty<span>Lausanne</span></figcaption></figure>
 <figure><img src="/img/gigatacos.jpg" alt="Borne de commande chez Giga Tacos à Lausanne" loading="lazy"><figcaption>Giga Tacos<span>Lausanne</span></figcaption></figure>
 </div>
-<p class="r" style="margin-top:32px"><a class="btn" href="/reserver">Je veux la même chez moi</a></p>
+<p class="r" style="margin-top:32px"><a class="btn" href="#demo">Je veux la même chez moi</a></p>
 </div>
 </section>
 
@@ -491,7 +493,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </div>
 <div class="network r">
 <p><strong>Plusieurs établissements ?</strong> Menus centralisés, tableau de bord multi-sites et un interlocuteur dédié.</p>
-<a href="/reserver">Parler de mon réseau →</a>
+<a href="#demo">Parler de mon réseau →</a>
 </div>
 </div>
 </section>
@@ -511,15 +513,8 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </ul>
 </div>
 <div class="book r" style="--d:.08s">
-<h3>Réservez en 2 minutes.</h3>
-<ol>
-<li><b>1</b>Indiquez votre établissement et vos coordonnées.</li>
-<li><b>2</b>Choisissez le jour et l'heure qui vous arrangent.</li>
-<li><b>3</b>Vous recevez la confirmation par e-mail, et on vient chez vous.</li>
-</ol>
-<a class="btn" href="/reserver">Je réserve ma démo</a>
-<p class="badges"><span>✓ Gratuit</span><span>✓ Sans engagement</span><span>✓ Chez vous</span></p>
-<p class="legal">Vos données servent uniquement à organiser votre démonstration. <a href="/kioskpos/confidentialite">Confidentialité</a></p>
+<iframe id="bookFrame" src="/reserver?embed=1" title="Réserver une démo : formulaire et calendrier" loading="lazy"></iframe>
+<noscript><a class="btn" href="/reserver">Je réserve ma démo</a></noscript>
 </div>
 </div>
 </section>
@@ -535,7 +530,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <details class="r"><summary>Combien coûte la borne ?</summary><p>Offre de lancement : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
 <details class="r"><summary>Est-elle compatible avec mon système de caisse ?</summary><p>La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
 <details class="r"><summary>Combien de temps faut-il pour l'installation ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
-<p class="more r">Une autre question ? Posez-la pendant la démo. <a href="/reserver" style="font-weight:700">Réserver ma démo gratuite →</a></p>
+<p class="more r">Une autre question ? Posez-la pendant la démo. <a href="#demo" style="font-weight:700">Réserver ma démo gratuite →</a></p>
 </div>
 </section>
 </main>
@@ -549,7 +544,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 
 <div class="bar" id="bar" aria-hidden="true">
 <span class="txt"><strong>−55 %</strong> · Caisse + borne + terminal à CHF 1'999.–</span>
-<a class="btn sm" href="/reserver" tabindex="-1">Réserver une démo</a>
+<a class="btn sm" href="#demo" tabindex="-1">Réserver une démo</a>
 </div>
 
 <dialog class="film" id="film" aria-label="Film : 12:00">
@@ -629,6 +624,12 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(tick);}},{passive:true});
   window.addEventListener('resize',tick);tick();
 })();
+
+// Formulaire de réservation intégré : hauteur auto + remonte en haut à chaque étape
+(function(){var f=document.getElementById('bookFrame');if(!f)return;
+addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.kp)return;
+if(e.data.kp==='h'&&e.data.h>200)f.style.height=Math.ceil(e.data.h)+'px';
+if(e.data.kp==='step'){var t=f.getBoundingClientRect().top;if(t<80||t>innerHeight*.5)scrollTo({top:scrollY+t-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});})();
 </script>
 </body>
 </html>

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.className+=" embed";</script>
 <title>Voyez la borne tourner chez vous · KioskPOS</title>
 <style>
 :root{--plum:#211634;--plum-2:#2c1f45;--butter:#FFEEBD;--card:#FFFDF6;--violet:#7556FF;--violet-l:#A895FF;--link:#5a3fd9;--ink:#211634;--ink-2:#4a3d63;--on-dark:#FFF7DE;--on-dark-2:#cfc3e6;--line:rgba(33,22,52,.14);--err:#b42318;--ok:#1f7a3f;--font:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;--spring:cubic-bezier(.2,.9,.25,1)}
@@ -108,6 +109,12 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 .done h2{margin:0 0 10px;font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.03em}
 .done p{color:var(--ink-2);max-width:480px;margin:0 auto 8px}
 .done .when{display:inline-block;margin:16px 0 24px;padding:12px 20px;border-radius:999px;background:var(--plum);color:var(--on-dark);font-weight:700}
+/* Intégré dans la page d'accueil (iframe ?embed=1) */
+.embed body{background:transparent}
+.embed .nav,.embed .top>div:first-child,.embed .done .btn.ghost{display:none}
+.embed main{width:100%;margin:0;padding:0 2px 32px}
+.embed .top{justify-content:flex-start;margin-bottom:14px}
+.embed .panel{box-shadow:0 1px 0 rgba(33,22,52,.04),0 24px 48px -24px rgba(33,22,52,.25),inset 0 0 0 1px var(--line)}
 @media (max-width:760px){
   .cal{grid-template-columns:1fr}
   .grid>.f:not(.half),.grid>.full{grid-column:1/-1}
@@ -115,6 +122,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   .steps li span{display:none}
   .days{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media (min-width:480px){.embed .steps li span{display:inline}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--plum);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
@@ -204,6 +212,13 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 
 <script>
 (function(){
+  var EMBED=document.documentElement.classList.contains('embed')&&parent!==window;
+  if(EMBED){
+    document.querySelectorAll('a[href^="/"]').forEach(function(a){a.target='_top';});
+    var sendH=function(){parent.postMessage({kp:'h',h:document.querySelector('main').offsetHeight},location.origin);};
+    if('ResizeObserver' in window)new ResizeObserver(sendH).observe(document.querySelector('main'));
+    addEventListener('load',sendH);sendH();
+  }
   var DAYS=['dim','lun','mar','mer','jeu','ven','sam'];
   var MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var f1=document.getElementById('step1'),s2=document.getElementById('step2'),s3=document.getElementById('step3');
@@ -218,7 +233,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   function step(n){
     [f1,s2,s3].forEach(function(el,i){el.hidden=i!==n-1;});
     ['st1','st2','st3'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
-    window.scrollTo({top:0,behavior:'smooth'});
+    if(EMBED)parent.postMessage({kp:'step',n:n},location.origin);else window.scrollTo({top:0,behavior:'smooth'});
   }
   function setMsg(name,text){
     var m=document.querySelector('.msg[data-for="'+name+'"]');if(m)m.textContent=text||'';
