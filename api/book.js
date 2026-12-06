@@ -1,6 +1,6 @@
-// POST /api/book  →  réserve une démo : 45 min trajet + 45 min démo + 45 min retour dans Google Agenda,
+// POST /api/book  →  réserve une démo : trajet aller (calculé) + 45 min démo + trajet retour dans Google Agenda,
 // puis envoie un e-mail de confirmation au client et une alerte à KioskPOS (si Resend est configuré).
-const { CONFIG, TYPES, TZ, DATE_RE, localDateTime, freeSlots, gcal, send, readJson, esc } = require('./_lib');
+const { CONFIG, TYPES, TZ, DATE_RE, localDateTime, freeSlots, travelTime, gcal, send, readJson, esc } = require('./_lib');
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
@@ -57,25 +57,31 @@ module.exports = async (req, res) => {
   if (Object.keys(errors).length) return send(res, 422, { error: 'Vérifiez le formulaire.', fields: errors });
 
   try {
-    // Le créneau est-il toujours libre ?
-    const free = await freeSlots([f.date]);
+    // Temps de trajet jusqu'au client, puis : le créneau est-il toujours libre ?
+    const trip = await travelTime(f.address);
+    if (trip.tooFar) return send(res, 422, { error: 'Cette adresse est trop loin pour une démo sur place.', fields: { address: 'Trop loin pour une démo sur place.' } });
+    const travel = trip.minutes;
+    const free = await freeSlots([f.date], travel);
     if (!(free[f.date] || []).includes(f.time)) return send(res, 409, { error: 'Ce créneau vient d\'être pris. Choisissez-en un autre.' });
 
     const [h, m] = f.time.split(':').map(Number);
-    const demoStart = h * 60 + m, goStart = demoStart - CONFIG.travel, demoEnd = demoStart + CONFIG.demo, backEnd = demoEnd + CONFIG.travel;
+    const demoStart = h * 60 + m, goStart = demoStart - travel, demoEnd = demoStart + CONFIG.demo, backEnd = demoEnd + travel;
     const who = `${f.prenom} ${f.nom}`;
     const details = [
       `Établissement : ${f.restaurant} (${f.type})`, `Adresse : ${f.address}`, `Contact : ${who}`,
-      `Téléphone : ${f.phone}`, `E-mail : ${f.email}`, f.message ? `Message : ${f.message}` : '', '', 'Réservé sur kioskpos.ch',
-    ].filter((x, i) => x || i > 5).join('\n');
+      `Téléphone : ${f.phone}`, `E-mail : ${f.email}`, f.message ? `Message : ${f.message}` : '',
+      trip.source === 'défaut' ? `Trajet : ${travel} min (adresse non trouvée, durée par défaut, à vérifier)` : `Trajet : ${travel} min bloquées (${trip.km} km depuis Boudry, ${trip.source})`,
+      `Itinéraire : https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(CONFIG.base)}&destination=${encodeURIComponent(f.address)}&travelmode=driving`,
+      '', 'Réservé sur kioskpos.ch',
+    ].filter((x, i) => x || i > 7).join('\n');
     const ev = (start, end, summary, color, extra) => gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events', {
       method: 'POST',
       body: JSON.stringify({ summary, location: f.address, description: details, colorId: color, start: { dateTime: localDateTime(f.date, start), timeZone: TZ }, end: { dateTime: localDateTime(f.date, end), timeZone: TZ }, ...extra }),
     });
     const demo = await ev(demoStart, demoEnd, `Démo KioskPOS · ${f.restaurant}`, '9', { reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] } });
     await Promise.all([
-      ev(goStart, demoStart, `Trajet aller · ${f.restaurant}`, '8', { reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 15 }] } }),
-      ev(demoEnd, backEnd, `Trajet retour · ${f.restaurant}`, '8', { reminders: { useDefault: false } }),
+      ev(goStart, demoStart, `Trajet aller (${travel} min) · ${f.restaurant}`, '8', { reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 15 }] } }),
+      ev(demoEnd, backEnd, `Trajet retour (${travel} min) · ${f.restaurant}`, '8', { reminders: { useDefault: false } }),
     ]);
 
     const when = `${frDate(f.date)} à ${f.time.replace(':', 'h')}`;
