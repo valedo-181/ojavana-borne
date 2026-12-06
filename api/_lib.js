@@ -8,14 +8,18 @@ const CONFIG = {
   holidayCalendarId: 'fr.ch#holiday@group.v.calendar.google.com',
   dayStart: 9 * 60,        // 09:00 : début du trajet aller au plus tôt
   dayEnd: 18 * 60,         // 18:00 : fin du trajet retour au plus tard
-  travel: 45,              // trajet aller et retour
+  travel: 45,              // trajet par défaut si l'adresse du client est introuvable
+  base: process.env.BASE_ADDRESS || 'Rue Louis-Favre 12, 2017 Boudry, Suisse', // départ et retour
+  travelMargin: 10,        // minutes ajoutées au trajet (parking, imprévus)
+  travelMin: 15,           // trajet minimum bloqué
+  travelMax: 100,          // au-delà : trop loin pour une démo sur place
   demo: 45,                // démo chez le client
   step: 30,                // un créneau toutes les 30 minutes
   openDays: [1, 2, 3, 4, 5, 6], // lundi à samedi (0 = dimanche)
   minLeadHours: 18,        // pas de réservation à moins de 18 h
   maxDaysAhead: 30,
 };
-const BLOCK = CONFIG.travel + CONFIG.demo + CONFIG.travel; // 135 min
+const BLOCK = CONFIG.travel + CONFIG.demo + CONFIG.travel; // 135 min (trajet par défaut)
 
 const TYPES = ['Fast-food', 'Snack / kebab', 'Burger', 'Pizzeria', 'Café / boulangerie', 'Restaurant', 'Autre'];
 
@@ -91,21 +95,93 @@ async function holidays(fromDate, toDate) {
   } catch (e) { return new Set(); }
 }
 
-// Créneaux libres pour une liste de jours : { "2026-12-08": ["09:45", ...] } (heure de début de la démo)
-async function freeSlots(dates) {
+// --- Temps de trajet ---------------------------------------------------------
+// Google Maps (Routes API) si GOOGLE_MAPS_API_KEY est défini, sinon OpenStreetMap (gratuit, sans clé).
+// Résultat : { minutes, km, source } ; minutes = trajet arrondi aux 5 min, marge comprise.
+const travelCache = new Map();
+const geoCache = new Map();
+const UA = { 'User-Agent': 'KioskPOS-reservation/1.0 (info@kioskpos.ch)', 'Accept-Language': 'fr' };
+function normAddr(a) { return String(a || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+async function withTimeout(url, opts = {}, ms = 6000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(url, { ...opts, signal: c.signal }); } finally { clearTimeout(t); }
+}
+async function googleRoute(from, to) {
+  const r = await withTimeout('https://routes.googleapis.com/directions/v2:computeRoutes', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': process.env.GOOGLE_MAPS_API_KEY, 'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters' },
+    body: JSON.stringify({ origin: { address: from }, destination: { address: to }, travelMode: 'DRIVE', routingPreference: 'TRAFFIC_UNAWARE', regionCode: 'CH', languageCode: 'fr' }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('Google Maps : ' + r.status + ' ' + JSON.stringify(j));
+  const route = j.routes && j.routes[0];
+  if (!route || !route.duration) return null; // adresse introuvable
+  return { seconds: parseInt(route.duration, 10), meters: route.distanceMeters || 0 };
+}
+async function geocode(address) {
+  const key = normAddr(address);
+  if (geoCache.has(key)) return geoCache.get(key);
+  const tries = [address];
+  const npa = String(address).match(/\b\d{4}\b.*$/); // repli : NPA + localité
+  if (npa && npa[0] !== address) tries.push(npa[0]);
+  let hit = null;
+  for (const q of tries) {
+    const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'json', limit: '1', countrycodes: 'ch,fr' });
+    const r = await withTimeout(u, { headers: UA });
+    const j = r.ok ? await r.json() : [];
+    if (j[0]) { hit = { lat: +j[0].lat, lon: +j[0].lon }; break; }
+  }
+  geoCache.set(key, hit);
+  return hit;
+}
+async function osmRoute(from, to) {
+  const [a, b] = await Promise.all([geocode(from), geocode(to)]);
+  if (!a || !b) return null;
+  const r = await withTimeout(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`, { headers: UA });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.routes || !j.routes[0]) throw new Error('OSRM : ' + r.status);
+  return { seconds: j.routes[0].duration, meters: j.routes[0].distance };
+}
+function toBlock(seconds) {
+  const raw = seconds / 60 * 1.1 + CONFIG.travelMargin; // +10 % pour la circulation
+  return Math.max(CONFIG.travelMin, Math.ceil(raw / 5) * 5);
+}
+async function travelTime(address) {
+  const key = normAddr(address);
+  if (!key) return { minutes: CONFIG.travel, km: null, source: 'défaut' };
+  if (travelCache.has(key)) return travelCache.get(key);
+  let out;
+  try {
+    const useGoogle = !!process.env.GOOGLE_MAPS_API_KEY;
+    const r = useGoogle ? await googleRoute(CONFIG.base, address) : await osmRoute(CONFIG.base, address);
+    out = r ? { minutes: toBlock(r.seconds), km: Math.round(r.meters / 100) / 10, source: useGoogle ? 'Google Maps' : 'OpenStreetMap' }
+            : { minutes: CONFIG.travel, km: null, source: 'défaut', notFound: true };
+  } catch (e) {
+    console.error('Trajet', e.message);
+    return { minutes: CONFIG.travel, km: null, source: 'défaut' }; // panne : pas mis en cache
+  }
+  if (out.minutes > CONFIG.travelMax) out.tooFar = true;
+  travelCache.set(key, out);
+  return out;
+}
+
+// Créneaux libres pour une liste de jours : { "2026-12-08": ["10:00", ...] } (heure de début de la démo)
+// travel = minutes de trajet aller (et autant pour le retour).
+async function freeSlots(dates, travel = CONFIG.travel) {
   const sorted = dates.slice().sort();
   const from = zurich(sorted[0], 0), to = zurich(addDays(sorted[sorted.length - 1], 1), 0);
   const [busy, hol] = await Promise.all([busyBetween(from, to), holidays(sorted[0], sorted[sorted.length - 1])]);
   const minStart = Date.now() + CONFIG.minLeadHours * 3600000;
   const out = {};
+  const first = Math.ceil((CONFIG.dayStart + travel) / CONFIG.step) * CONFIG.step; // démos à l'heure ou à la demie
   for (const d of sorted) {
     out[d] = [];
     if (!CONFIG.openDays.includes(weekday(d)) || hol.has(d)) continue;
-    for (let s = CONFIG.dayStart; s + BLOCK <= CONFIG.dayEnd; s += CONFIG.step) {
-      const a = zurich(d, s).getTime(), b = zurich(d, s + BLOCK).getTime();
+    for (let t = first; t + CONFIG.demo + travel <= CONFIG.dayEnd; t += CONFIG.step) {
+      const a = zurich(d, t - travel).getTime(), b = zurich(d, t + CONFIG.demo + travel).getTime();
       if (a < minStart) continue;
       if (busy.some(([x, y]) => x < b && y > a)) continue;
-      out[d].push(hhmm(s + CONFIG.travel));
+      out[d].push(hhmm(t));
     }
   }
   return out;
@@ -127,4 +203,4 @@ async function readJson(req) {
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-module.exports = { CONFIG, BLOCK, TYPES, TZ, DATE_RE, zurich, hhmm, localDateTime, todayZurich, addDays, weekday, gcal, busyBetween, freeSlots, send, readJson, esc };
+module.exports = { CONFIG, BLOCK, travelTime, TYPES, TZ, DATE_RE, zurich, hhmm, localDateTime, todayZurich, addDays, weekday, gcal, busyBetween, freeSlots, send, readJson, esc };

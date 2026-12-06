@@ -207,7 +207,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   var DAYS=['dim','lun','mar','mer','jeu','ven','sam'];
   var MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var f1=document.getElementById('step1'),s2=document.getElementById('step2'),s3=document.getElementById('step3');
-  var data={},sel={date:null,time:null},cache={},weekStart=null,last=null,autoNext=true;
+  var data={},sel={date:null,time:null},cache={},weekStart=null,last=null,autoNext=true,addr=null;
 
   function iso(d){return d.toISOString().slice(0,10);}
   function parse(s){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]));}
@@ -251,6 +251,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     Object.keys(rules).forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
     if(!ok){first.focus();return;}
     data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
+    if(addr!==data.address){addr=data.address;cache={};weekStart=null;autoNext=true;sel={date:null,time:null};}// les créneaux dépendent du trajet
     step(2);if(!weekStart){weekStart=monday(today());loadWeek();}
   });
   // --- Étape 2 : calendrier ---
@@ -276,9 +277,10 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     showErr('');renderDays(null);
     if(cache[weekStart]){after(cache[weekStart]);return;}
     var ws=weekStart;
-    fetch('/api/slots?from='+ws+'&days=6').then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossible de lire les disponibilités.');e.status=r.status;throw e;}return j;});})
+    fetch('/api/slots?from='+ws+'&days=6&address='+encodeURIComponent(data.address||'')).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossible de lire les disponibilités.');e.status=r.status;throw e;}return j;});})
       .then(function(j){cache[ws]=j.slots;last=j.last||last;if(ws===weekStart)after(j.slots);})
       .catch(function(e){renderDays({});
+        if(e.status===422){addr=null;step(1);setMsg('address',e.message);return;}
         if(e.status===503||e.status===404){fallback();return;}
         showErr(e.message+' Écrivez-nous à info@kioskpos.ch, nous vous rappelons.');});
   }
