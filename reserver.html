@@ -37,27 +37,34 @@ h1 em{font-style:normal;font-weight:300;opacity:.72}
 .panel{background:var(--card);border-radius:28px;padding:36px;box-shadow:inset 0 0 0 1px var(--line);animation:in .5s var(--spring)}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 [hidden]{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .full{grid-column:1/-1}
-label.f{display:grid;gap:6px;font-weight:600;font-size:.9375rem}
-label.f small{font-weight:400;color:var(--ink-2)}
-input,select,textarea{font:inherit;color:var(--ink);width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
-textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--violet)}
-.f.bad input,.f.bad select{box-shadow:inset 0 0 0 2px var(--err)}
-.msg{min-height:1.2em;font-size:.875rem;font-weight:500;color:var(--err)}
+.f{position:relative;display:grid;gap:6px}
+.fl{position:relative}
+.fl input,.fl textarea{font:inherit;font-size:1.0625rem;color:var(--ink);width:100%;height:56px;padding:24px 18px 8px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fl textarea{height:auto;min-height:112px;padding-top:28px;resize:vertical;line-height:1.45}
+.fl label{position:absolute;left:18px;top:17px;font-size:1.0625rem;color:var(--ink-2);pointer-events:none;transform-origin:left top;transition:transform .35s var(--spring),color .2s;white-space:nowrap;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{transform:translateY(-10px) scale(.75);color:var(--link);font-weight:600}
+.fl input:not(:focus):not(:placeholder-shown)+label,.fl textarea:not(:focus):not(:placeholder-shown)+label{color:var(--ink-2)}
+.fl input:focus,.fl textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--violet)}
+.fl input::placeholder,.fl textarea::placeholder{color:transparent}
+.fl input:focus::placeholder,.fl textarea:focus::placeholder{color:rgba(74,61,99,.55)}
+.f.bad .fl input{box-shadow:inset 0 0 0 2px var(--err)}
+.f.bad .fl label{color:var(--err)}
+.hint{font-size:.8125rem;color:var(--ink-2);padding-left:18px}
+.msg{min-height:0;padding-left:18px;font-size:.875rem;font-weight:500;color:var(--err)}
 fieldset{border:0;margin:0;padding:0}
-legend{font-weight:600;font-size:.9375rem;margin-bottom:10px;padding:0}
+legend{font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px;padding:0}
 .types{display:flex;flex-wrap:wrap;gap:8px}
 .types label{position:relative}
 .types input{position:absolute;opacity:0;inset:0;min-height:0;pointer-events:none}
-.types span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.9375rem;cursor:pointer;transition:background .2s,box-shadow .2s,transform .4s var(--spring)}
+.types span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.9375rem;cursor:pointer;transition:background .2s,box-shadow .2s,transform .4s var(--spring)}
 .types input:checked+span{background:var(--plum);color:var(--on-dark);box-shadow:none}
 .types input:focus-visible+span{outline:3px solid var(--violet-l);outline-offset:2px}
 .types label:active span{transform:scale(.96);transition:transform .1s ease-out}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--violet);color:#fff;font:700 1.0625rem/1 var(--font);cursor:pointer;text-decoration:none;transition:transform .45s var(--spring),background .2s,opacity .2s;box-shadow:0 8px 24px -8px rgba(117,86,255,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--violet);color:#fff;font:700 1.0625rem/1 var(--font);cursor:pointer;text-decoration:none;transition:transform .45s var(--spring),background .2s,opacity .2s;box-shadow:0 8px 24px -8px rgba(117,86,255,.6)}
 .btn:hover{background:#8468ff;color:#fff}
 .btn:active{transform:scale(.97);transition:transform .1s ease-out}
 .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
@@ -102,7 +109,8 @@ legend{font-weight:600;font-size:.9375rem;margin-bottom:10px;padding:0}
 .done p{color:var(--ink-2);max-width:480px;margin:0 auto 8px}
 .done .when{display:inline-block;margin:16px 0 24px;padding:12px 20px;border-radius:999px;background:var(--plum);color:var(--on-dark);font-weight:700}
 @media (max-width:760px){
-  .grid,.cal{grid-template-columns:1fr}
+  .cal{grid-template-columns:1fr}
+  .grid>.f:not(.half),.grid>.full{grid-column:1/-1}
   .panel{padding:24px 18px;border-radius:24px}
   .steps li span{display:none}
   .days{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -146,13 +154,13 @@ legend{font-weight:600;font-size:.9375rem;margin-bottom:10px;padding:0}
 <p class="msg" data-for="type"></p>
 </fieldset>
 <div class="grid">
-<label class="f full">Nom de l'établissement<input name="restaurant" autocomplete="organization" required maxlength="100"><span class="msg" data-for="restaurant"></span></label>
-<label class="f">Prénom<input name="prenom" autocomplete="given-name" required maxlength="60"><span class="msg" data-for="prenom"></span></label>
-<label class="f">Nom<input name="nom" autocomplete="family-name" required maxlength="60"><span class="msg" data-for="nom"></span></label>
-<label class="f">Téléphone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="079 123 45 67" required maxlength="20"><span class="msg" data-for="phone"></span></label>
-<label class="f">E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><span class="msg" data-for="email"></span></label>
-<label class="f full">Adresse de l'établissement <small>C'est là que nous venons pour la démo.</small><input name="address" autocomplete="street-address" placeholder="Rue et numéro, NPA localité" required maxlength="160"><span class="msg" data-for="address"></span></label>
-<label class="f full">Un mot pour nous ? <small>Facultatif</small><textarea name="message" maxlength="600" placeholder="Votre caisse actuelle, vos horaires, vos questions…"></textarea></label>
+<div class="f full"><div class="fl"><input id="i-restaurant" name="restaurant" placeholder="Nom de l'établissement" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required maxlength="100"><label for="i-restaurant">Nom de l'établissement</label></div><span class="msg" data-for="restaurant" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-prenom" name="prenom" placeholder="Prénom" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required maxlength="60"><label for="i-prenom">Prénom</label></div><span class="msg" data-for="prenom" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-nom" name="nom" placeholder="Nom" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required maxlength="60"><label for="i-nom">Nom</label></div><span class="msg" data-for="nom" aria-live="polite"></span></div>
+<div class="f"><div class="fl"><input id="i-phone" name="phone" placeholder="079 123 45 67" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="20"><label for="i-phone">Téléphone</label></div><span class="msg" data-for="phone" aria-live="polite"></span></div>
+<div class="f"><div class="fl"><input id="i-email" name="email" placeholder="nom@restaurant.ch" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required maxlength="120"><label for="i-email">E-mail</label></div><span class="msg" data-for="email" aria-live="polite"></span></div>
+<div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1, 2000 Neuchâtel" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required maxlength="160" aria-describedby="h-address"><label for="i-address">Adresse de l'établissement</label></div><span class="hint" id="h-address">Rue, NPA et localité. C'est là que nous venons pour la démo.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
+<div class="f full"><div class="fl"><textarea id="i-message" name="message" maxlength="600" placeholder="Votre caisse actuelle, vos horaires, vos questions…" enterkeyhint="done"></textarea><label for="i-message">Un mot pour nous (facultatif)</label></div></div>
 <label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
 </div>
 <div class="actions">
@@ -214,7 +222,7 @@ legend{font-weight:600;font-size:.9375rem;margin-bottom:10px;padding:0}
   }
   function setMsg(name,text){
     var m=document.querySelector('.msg[data-for="'+name+'"]');if(m)m.textContent=text||'';
-    var inp=f1.elements[name];var wrap=inp&&inp.closest&&inp.closest('.f');if(wrap)wrap.classList.toggle('bad',!!text);
+    var inp=f1.elements[name];var wrap=inp&&inp.closest&&inp.closest('.f');if(inp&&inp.setAttribute){if(text)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid');}if(wrap)wrap.classList.toggle('bad',!!text);
   }
   // --- Étape 1 : validation sur place ---
   var rules={
@@ -227,6 +235,15 @@ legend{font-weight:600;font-size:.9375rem;margin-bottom:10px;padding:0}
   };
   Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
   f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
+  var order=['restaurant','prenom','nom','phone','email','address'];
+  f1.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.isComposing)return;
+    var i=order.indexOf(e.target.name);if(i<0)return;
+    e.preventDefault();
+    var r=rules[e.target.name](e.target.value.trim());setMsg(e.target.name,r===true?'':r);
+    if(i<order.length-1)f1.elements[order[i+1]].focus();else f1.requestSubmit?f1.requestSubmit():f1.dispatchEvent(new Event('submit',{cancelable:true}));
+  });
+  f1.elements.address.setAttribute('enterkeyhint','go');
   f1.addEventListener('submit',function(e){
     e.preventDefault();var ok=true,first=null;
     var type=f1.querySelector('input[name=type]:checked');
