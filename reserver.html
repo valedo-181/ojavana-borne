@@ -55,6 +55,7 @@ h1 em{font-style:normal;font-weight:300;opacity:.72}
 .hint{font-size:.8125rem;color:var(--ink-2);padding-left:18px}
 .msg{min-height:0;padding-left:18px;font-size:.875rem;font-weight:500;color:var(--err)}
 fieldset{border:0;margin:0;padding:0}
+.legend2{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px}
 legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px;padding:0}
 .types{display:flex;flex-wrap:wrap;gap:8px}
 .types label{position:relative}
@@ -141,13 +142,15 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 </div>
 <ol class="steps" aria-label="Étapes">
 <li id="st1" aria-current="step"><b>1</b><span>Votre restaurant</span></li>
-<li id="st2"><b>2</b><span>Votre heure</span></li>
-<li id="st3"><b>3</b><span>Confirmé</span></li>
+<li id="st2"><b>2</b><span>Vos coordonnées</span></li>
+<li id="st3"><b>3</b><span>Votre heure</span></li>
+<li id="st4"><b>4</b><span>Confirmé</span></li>
 </ol>
 </div>
 
 <!-- ÉTAPE 1 -->
 <form class="panel" id="step1" novalidate>
+<div id="p1a">
 <fieldset class="full" id="f-type" style="margin-bottom:22px">
 <legend>Qu'est-ce que vous servez ?</legend>
 <div class="types">
@@ -164,6 +167,15 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 <div class="grid">
 <div class="f full"><div class="fl"><input id="i-restaurant" name="restaurant" placeholder="Pizza Napoli" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required maxlength="100"><label for="i-restaurant">Le nom de votre restaurant</label></div><span class="msg" data-for="restaurant" aria-live="polite"></span></div>
 <div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1, 2000 Neuchâtel" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required maxlength="160" aria-describedby="h-address"><label for="i-address">Son adresse</label></div><span class="hint" id="h-address">C'est là qu'on vient vous montrer la borne.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
+</div>
+<div class="actions">
+<p class="note">Étape 1 sur 4 · moins d'une minute en tout.</p>
+<button class="btn" type="button" id="next1">Continuer →</button>
+</div>
+</div>
+<div id="p1b" hidden>
+<p class="legend2">Qui devons-nous appeler pour confirmer ?</p>
+<div class="grid">
 <div class="f half"><div class="fl"><input id="i-prenom" name="prenom" placeholder="Prénom" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required maxlength="60"><label for="i-prenom">Votre prénom</label></div><span class="msg" data-for="prenom" aria-live="polite"></span></div>
 <div class="f half"><div class="fl"><input id="i-nom" name="nom" placeholder="Nom" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required maxlength="60"><label for="i-nom">Votre nom</label></div><span class="msg" data-for="nom" aria-live="polite"></span></div>
 <div class="f"><div class="fl"><input id="i-phone" name="phone" placeholder="079 123 45 67" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="20"><label for="i-phone">Votre portable</label></div><span class="msg" data-for="phone" aria-live="polite"></span></div>
@@ -172,8 +184,10 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 <label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
 </div>
 <div class="actions">
-<p class="note">Vos données servent uniquement à organiser la démo. <a href="/kioskpos/confidentialite">Confidentialité</a></p>
+<button class="btn ghost" type="button" id="back1">← Retour</button>
 <button class="btn" type="submit">Voir mes créneaux →</button>
+</div>
+<p class="note" style="margin-top:14px">Vos données servent uniquement à organiser la démo. <a href="/kioskpos/confidentialite">Confidentialité</a></p>
 </div>
 </form>
 
@@ -230,9 +244,10 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   function monday(s){var d=parse(s),w=d.getUTCDay();return add(s,w===0?1:1-w);}
   function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich'}).format(new Date());}
   function frLong(s){var d=parse(s);return ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getUTCDay()]+' '+d.getUTCDate()+' '+MONTHS[d.getUTCMonth()];}
+  var pA=document.getElementById('p1a'),pB=document.getElementById('p1b'),A_FIELDS=['type','restaurant','address'];
   function step(n){
-    [f1,s2,s3].forEach(function(el,i){el.hidden=i!==n-1;});
-    ['st1','st2','st3'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+    f1.hidden=n>2;pA.hidden=n!==1;pB.hidden=n!==2;s2.hidden=n!==3;s3.hidden=n!==4;
+    ['st1','st2','st3','st4'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
     if(EMBED)parent.postMessage({kp:'step',n:n},location.origin);else window.scrollTo({top:0,behavior:'smooth'});
   }
   function setMsg(name,text){
@@ -251,11 +266,18 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
   f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
   var order=['restaurant','address','prenom','nom','phone','email'];
+  function checkA(){var ok=true,first=null;var type=f1.querySelector('input[name=type]:checked');
+    if(!type){setMsg('type','Touchez ce que vous servez.');ok=false;first=f1.querySelector('input[name=type]');}
+    ['restaurant','address'].forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
+    if(!ok)first.focus();return ok;}
+  document.getElementById('next1').addEventListener('click',function(){if(checkA()){step(2);setTimeout(function(){f1.elements.prenom.focus({preventScroll:true});},50);}});
+  document.getElementById('back1').addEventListener('click',function(){step(1);});
   f1.addEventListener('keydown',function(e){
     if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.isComposing)return;
     var i=order.indexOf(e.target.name);if(i<0)return;
     e.preventDefault();
     var r=rules[e.target.name](e.target.value.trim());setMsg(e.target.name,r===true?'':r);
+    if(e.target.name==='address'){document.getElementById('next1').click();return;}
     if(i<order.length-1)f1.elements[order[i+1]].focus();else f1.requestSubmit?f1.requestSubmit():f1.dispatchEvent(new Event('submit',{cancelable:true}));
   });
   f1.elements.email.setAttribute('enterkeyhint','go');
@@ -264,10 +286,10 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     var type=f1.querySelector('input[name=type]:checked');
     if(!type){setMsg('type','Touchez ce que vous servez.');ok=false;first=first||f1.querySelector('input[name=type]');}
     Object.keys(rules).forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
-    if(!ok){first.focus();return;}
+    if(!ok){if(first&&A_FIELDS.indexOf(first.name)>=0)step(1);else step(2);first.focus();return;}
     data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
     if(addr!==data.address){addr=data.address;cache={};weekStart=null;autoNext=true;sel={date:null,time:null};}// les créneaux dépendent du trajet
-    step(2);if(!weekStart){weekStart=monday(today());loadWeek();}
+    step(3);if(!weekStart){weekStart=monday(today());loadWeek();}
   });
   // --- Étape 2 : calendrier ---
   var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots'),err=document.getElementById('err2'),confirmBtn=document.getElementById('confirm');
@@ -327,7 +349,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   }
   document.getElementById('prev').addEventListener('click',function(){weekStart=add(weekStart,-7);sel.date=null;sel.time=null;loadWeek();});
   document.getElementById('next').addEventListener('click',function(){weekStart=add(weekStart,7);sel.date=null;sel.time=null;loadWeek();});
-  document.getElementById('back').addEventListener('click',function(){step(1);});
+  document.getElementById('back').addEventListener('click',function(){step(2);});
   confirmBtn.addEventListener('click',function(){
     if(!sel.date||!sel.time)return;
     confirmBtn.disabled=true;confirmBtn.textContent='Réservation…';showErr('');
@@ -338,10 +360,10 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
         if(x.r.ok){
           document.getElementById('dName').textContent=data.prenom;document.getElementById('dResto').textContent=data.restaurant;
           document.getElementById('dWhen').textContent=x.j.when||frLong(sel.date)+' à '+sel.time;document.getElementById('dMail').textContent=data.email;
-          step(3);return;
+          step(4);return;
         }
         if(x.r.status===409){delete cache[weekStart];sel.time=null;loadWeek();}
-        if(x.r.status===422&&x.j.fields){step(1);Object.keys(x.j.fields).forEach(function(k){setMsg(k,x.j.fields[k]);});}
+        if(x.r.status===422&&x.j.fields){step(Object.keys(x.j.fields).some(function(k){return A_FIELDS.indexOf(k)>=0;})?1:2);Object.keys(x.j.fields).forEach(function(k){setMsg(k,x.j.fields[k]);});}
         showErr(x.j.error||'La réservation a échoué.');
       })
       .catch(function(){showErr('Connexion impossible. Vérifiez votre réseau et réessayez.');})
