@@ -291,8 +291,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 /* ===== Variante : réservation en split screen ===== */
 #demo.split{padding:0}
 .split .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;min-height:100svh}
-.split-l{position:relative;color:var(--on-dark);background:var(--plum) url(/img/produit-curtis.jpg) center/cover;display:flex}
-.split-l::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,22,52,.92) 0%,rgba(33,22,52,.78) 45%,rgba(33,22,52,.45) 100%)}
+.split-l{position:relative;color:var(--on-dark);background:var(--plum);display:flex}
 .split-in{position:sticky;top:0;align-self:flex-start;z-index:1;padding:120px clamp(24px,5vw,72px) 64px;max-width:640px;margin-left:auto;min-height:100svh;display:flex;flex-direction:column}
 .split-l .eyebrow{align-self:flex-start;background:rgba(255,247,222,.1);color:var(--on-dark-2)}.split-l .eyebrow b{color:var(--on-dark)}
 .split-l h2 em{color:var(--violet-l);opacity:1;font-weight:400}
@@ -546,7 +545,6 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vous testez la borne comme vos clients le feront.</li>
 <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuit et sans engagement.</li>
 </ul>
-<p class="split-cap">Borne KioskPOS en service chez Curtis, Courtelary</p>
 </div></div>
 <div class="book r" style="--d:.08s">
 <iframe id="bookFrame" src="/reserver?embed=1" title="Réserver une démo : formulaire et calendrier" loading="lazy"></iframe>
