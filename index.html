@@ -266,6 +266,26 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
   .eyebrow,.lead,.card p,.steps p{color:var(--ink)}
   .dark .lead,.dark .card p{color:var(--on-dark)}
 }
+
+/* ===== Variante : hero plein écran ===== */
+.hero-fb{margin:0;border-radius:0;position:relative;isolation:isolate}
+.hero-fb .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 40px}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--plum) url(/img/hero-krousty.jpg) center/cover}
+.hero-bg video{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:fbdrift 24s ease-in-out infinite alternate}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,22,52,.55) 0%,rgba(33,22,52,.25) 30%,rgba(33,22,52,.7) 68%,var(--plum) 100%),linear-gradient(90deg,rgba(33,22,52,.75) 0%,rgba(33,22,52,0) 65%)}
+@keyframes fbdrift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero-fb .hero>.wrap{width:100%}
+.hero-fb .hero-grid{display:block}
+.hero-fb .hero-grid>div{max-width:860px}
+.hero-fb h1{font-size:clamp(3rem,8.4vw,7.5rem);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero-fb .sub{color:#efe6ff;max-width:600px}
+.hero-fb .note{color:#e4dbf5}
+.fb-tag{position:absolute;right:24px;bottom:calc(40px + 64px + 50px);padding:8px 14px;border-radius:999px;background:rgba(33,22,52,.6);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);font-size:.875rem;font-weight:600;color:#fff}
+.hero-fb .marquee{margin-top:56px}
+.fb-scroll{position:absolute;left:50%;top:calc(100svh - 34px);transform:translateX(-50%);width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(255,247,222,.5)}
+@media (max-width:980px){.fb-tag{display:none}}
+@media (max-width:560px){.hero-fb .hero{padding:96px 0 28px}.hero-fb .hero-grid{max-width:none}}
+@media (prefers-reduced-motion:reduce){.hero-bg video{display:none}}
 </style>
 </head>
 <body>
@@ -286,8 +306,9 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 
 <main>
 <!-- 1. HERO -->
-<div class="panel dark" id="top">
+<div class="panel dark hero-fb" id="top">
 <section class="hero">
+<div class="hero-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/img/hero-krousty.jpg"><source src="/video/hero.mp4" type="video/mp4"></video></div>
 <div class="wrap">
 <div class="hero-grid">
 <div>
@@ -301,7 +322,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </div>
 <p class="note r" style="--d:.25s">On vient chez vous avec la borne : 45 minutes, sur votre propre carte, sans engagement.</p>
 </div>
-<div class="media r" style="--d:.15s"><video autoplay muted loop playsinline preload="auto" poster="/img/hero-krousty.jpg" aria-hidden="true"><source src="/video/hero.mp4" type="video/mp4"></video><span class="tag">En service chez Krousty, Lausanne</span></div>
+<span class="fb-tag r" style="--d:.3s">En service chez Krousty, Lausanne</span>
 </div>
 <div class="marquee" aria-label="Déjà en service et points forts"><div class="track">
 <span><strong>Pizza'Fun</strong> · Neuchâtel</span>

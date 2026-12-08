@@ -30,6 +30,11 @@
       "source": "/kioskpos/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/hero-plein-ecran",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
