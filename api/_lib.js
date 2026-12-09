@@ -12,7 +12,7 @@ const CONFIG = {
   base: process.env.BASE_ADDRESS || 'Rue Louis-Favre 12, 2017 Boudry, Suisse', // départ et retour
   travelMargin: 10,        // minutes ajoutées au trajet (parking, imprévus)
   travelMin: 15,           // trajet minimum bloqué
-  travelMax: 100,          // au-delà : trop loin pour une démo sur place
+  travelMax: 240,          // toute la Suisse : jusqu'à 4 h de trajet (aller + démo + retour tiennent entre 9 h et 18 h)
   demo: 45,                // démo chez le client
   step: 30,                // un créneau toutes les 30 minutes
   openDays: [1, 2, 3, 4, 5, 6], // lundi à samedi (0 = dimanche)
