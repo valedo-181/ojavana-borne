@@ -66,6 +66,10 @@ section{padding:112px 0}
 .nav .links{display:flex;gap:4px;margin-left:8px}
 .nav .links a{padding:8px 12px;border-radius:999px;color:var(--on-dark-2);text-decoration:none;font-size:.9375rem;font-weight:500;transition:background .2s,color .2s}
 .nav .links a:hover{background:rgba(255,247,222,.08);color:var(--on-dark)}
+.nav .links a{position:relative}
+.nav .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--violet-l);transform:scaleX(0);transform-origin:left center;transition:transform .45s var(--spring)}
+.nav .links a[aria-current="true"]{color:var(--on-dark)}
+.nav .links a[aria-current="true"]::after{transform:scaleX(1)}
 .nav .end{margin-left:auto;display:flex;align-items:center;gap:12px}
 .hclock{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums;min-width:58px;color:#fff;font-size:.9375rem}
 .hclock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet-l);box-shadow:0 0 0 3px rgba(168,149,255,.25)}
@@ -296,7 +300,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <a href="#fonctionnement">Fonctionnement</a>
 <a href="#offre">Offre</a>
 <a href="#installations">Clients</a>
-<a href="#faq">Questions</a>
+<a href="#faq">Vos questions</a>
 </div>
 <div class="end">
 <span class="hclock" aria-hidden="true">12:00</span>
@@ -651,6 +655,16 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.kp)return;
 if(e.data.kp==='h'&&e.data.h>200)f.style.height=Math.ceil(e.data.h)+'px';
 if(e.data.kp==='step'){var t=f.getBoundingClientRect().top;if(t<80||t>innerHeight*.5)scrollTo({top:scrollY+t-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});})();
+
+// Menu : souligne la rubrique en cours pendant le défilement
+(function(){var links=[].slice.call(document.querySelectorAll('.nav .links a'));if(!links.length)return;
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}),demo=document.getElementById('demo'),busy=false,cur=-1;
+function upd(){busy=false;var y=innerHeight*.35,k=-1;
+secs.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<=y)k=i;});
+if(demo){var r=demo.getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=-1;}
+if((innerHeight+scrollY)>=document.documentElement.scrollHeight-4)k=links.length-1;
+if(k===cur)return;cur=k;links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
