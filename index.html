@@ -290,6 +290,10 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 @media (max-width:980px){.fb-tag{display:none}}
 @media (max-width:560px){.hero-fb .hero{padding:96px 0 28px}.hero-fb .hero-grid{max-width:none}}
 @media (prefers-reduced-motion:reduce){.hero-bg video{display:none}}
+.eyebrow.xmas{position:relative;overflow:visible}
+.xhat{position:absolute;left:10px;top:-15px;width:30px;height:26px;transform:rotate(-18deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:xhat 3.2s ease-in-out infinite}
+@keyframes xhat{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.xhat{animation:none}}
 </style>
 </head>
 <body>
@@ -317,7 +321,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div class="wrap">
 <div class="hero-grid">
 <div>
-<a class="promo r" href="#offre"><b>−55 %</b>Offre de lancement<span class="hide-s"> · 50 premières commandes</span> →</a>
+<a class="promo r" href="#offre"><b>−55 %</b>Offre de Noël<span class="hide-s"> · 50 premières commandes</span> →</a>
 <p class="eyebrow clock r" style="--d:.05s"><b>12:00</b> Fast-foods, snacks et cafés suisses</p>
 <h1 class="r" style="--d:.1s">L'heure de pointe, <em>sans la file.</em></h1>
 <p class="sub r" style="--d:.15s">La borne de commande KioskPOS prend les commandes et les paiements pendant que votre équipe prépare et accueille.</p>
@@ -430,7 +434,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div class="panel dark r" id="offre">
 <div class="offer">
 <div class="txt">
-<p class="eyebrow clock"><b>12:35</b> Offre de lancement</p>
+<p class="eyebrow clock xmas"><svg class="xhat" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 26 C8 12 18 3 29 5 C33 6 35 10 34 14 C32 11 29 10 27 12 C24 15 25 22 26 26 Z" fill="#E0283B"/><path d="M8 20 C12 12 19 7 27 7" stroke="#fff" stroke-opacity=".18" stroke-width="2" fill="none"/><rect x="2" y="24" width="28" height="7" rx="3.5" fill="#FFF8E2"/><circle cx="34" cy="16" r="4.2" fill="#FFF8E2"/></svg><b>12:35</b> Offre de Noël</p>
 <h2>Caisse + borne + terminal.</h2>
 <p class="lead">Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
 <p class="price"><b>CHF 1'999.–</b><span>au lieu de <s>CHF 4'400.–</s></span></p>
@@ -553,7 +557,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <details class="r"><summary>Est-ce adapté à mon restaurant ?</summary><p>La borne est pensée pour les fast-foods, snacks, kebabs, burgers, pizzerias et cafés qui ont des heures de pointe. Elle existe sur pied ou sur comptoir. La démo sert justement à vérifier qu'elle convient à votre espace et à votre carte.</p></details>
 <details class="r"><summary>Comment les commandes arrivent-elles en cuisine ?</summary><p>Directement, dès que le client a payé. Elles s'affichent sur un écran de cuisine (en option) ou sortent sur l'imprimante de la cuisine, sans ressaisie.</p></details>
 <details class="r"><summary>Quels moyens de paiement sont acceptés ?</summary><p>TWINT, Visa, Mastercard et PostFinance, sur le terminal de paiement fixé à la borne.</p></details>
-<details class="r"><summary>Combien coûte la borne ?</summary><p>Offre de lancement : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
+<details class="r"><summary>Combien coûte la borne ?</summary><p>Offre de Noël : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois.</p></details>
 <details class="r"><summary>Est-elle compatible avec mon système de caisse ?</summary><p>La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
 <details class="r"><summary>Combien de temps faut-il pour l'installation ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
 <p class="more r">Une autre question ? Posez-la pendant la démo. <a href="#demo" style="font-weight:700">Réserver ma démo gratuite →</a></p>
