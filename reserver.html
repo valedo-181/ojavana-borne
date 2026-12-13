@@ -128,6 +128,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--plum);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<script src="/js/meta-pixel.js" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="Navigation">
@@ -290,6 +291,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     if(!ok){if(first&&A_FIELDS.indexOf(first.name)>=0)step(1);else step(2);first.focus();return;}
     data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
     if(addr!==data.address){addr=data.address;cache={};weekStart=null;autoNext=true;sel={date:null,time:null};}// les créneaux dépendent du trajet
+    window.kpTrack&&window.kpTrack('Lead');
     step(3);if(!weekStart){weekStart=monday(today());loadWeek();}
   });
   // --- Étape 2 : calendrier ---
@@ -361,6 +363,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
         if(x.r.ok){
           document.getElementById('dName').textContent=data.prenom;document.getElementById('dResto').textContent=data.restaurant;
           document.getElementById('dWhen').textContent=x.j.when||frLong(sel.date)+' à '+sel.time;document.getElementById('dMail').textContent=data.email;
+          window.kpTrack&&window.kpTrack('Schedule');
           step(4);return;
         }
         if(x.r.status===409){delete cache[weekStart];sel.time=null;loadWeek();}
