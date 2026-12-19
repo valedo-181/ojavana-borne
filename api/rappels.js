@@ -111,7 +111,7 @@ module.exports = async (req, res) => {
     for (const ev of j.items || []) {
       if (ev.status === 'cancelled' || !/^Démo KioskPOS/.test(ev.summary || '') || !ev.start || !ev.start.dateTime) continue;
       const priv = (ev.extendedProperties && ev.extendedProperties.private) || {};
-      if (priv.rappelMail) { done.push({ event: ev.id, skipped: 'déjà programmé' }); continue; }
+      if (priv.rappelMail || /Rappel e-mail programmé/.test(ev.description || '')) { done.push({ event: ev.id, skipped: 'déjà programmé' }); continue; }
       const email = field(ev.description, 'E-mail').toLowerCase();
       if (!EMAIL_RE.test(email)) { done.push({ event: ev.id, skipped: 'pas d\'e-mail' }); continue; }
       const start = new Date(ev.start.dateTime);
