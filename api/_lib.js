@@ -6,13 +6,13 @@ const TZ = 'Europe/Zurich';
 const CONFIG = {
   calendarId: process.env.CALENDAR_ID || 'helloconnector26@gmail.com',
   holidayCalendarId: 'fr.ch#holiday@group.v.calendar.google.com',
-  dayStart: 9 * 60,        // 09:00 : début du trajet aller au plus tôt
-  dayEnd: 18 * 60,         // 18:00 : fin du trajet retour au plus tard
+  dayStart: 8 * 60,        // 08:00 : début de la démo au plus tôt (le trajet aller peut partir avant)
+  dayEnd: 18 * 60,         // 18:00 : fin de la démo au plus tard (le trajet retour peut finir après)
   travel: 45,              // trajet par défaut si l'adresse du client est introuvable
   base: process.env.BASE_ADDRESS || 'Rue Louis-Favre 12, 2017 Boudry, Suisse', // départ et retour
   travelMargin: 10,        // minutes ajoutées au trajet (parking, imprévus)
   travelMin: 15,           // trajet minimum bloqué
-  travelMax: 240,          // toute la Suisse : jusqu'à 4 h de trajet (aller + démo + retour tiennent entre 9 h et 18 h)
+  travelMax: 240,          // toute la Suisse : jusqu'à 4 h de trajet (la démo elle-même tient entre 8 h et 18 h)
   demo: 45,                // démo chez le client
   step: 30,                // un créneau toutes les 30 minutes
   openDays: [1, 2, 3, 4, 5, 6], // lundi à samedi (0 = dimanche)
@@ -173,11 +173,11 @@ async function freeSlots(dates, travel = CONFIG.travel) {
   const [busy, hol] = await Promise.all([busyBetween(from, to), holidays(sorted[0], sorted[sorted.length - 1])]);
   const minStart = Date.now() + CONFIG.minLeadHours * 3600000;
   const out = {};
-  const first = Math.ceil((CONFIG.dayStart + travel) / CONFIG.step) * CONFIG.step; // démos à l'heure ou à la demie
+  const first = Math.ceil(CONFIG.dayStart / CONFIG.step) * CONFIG.step; // démos à l'heure ou à la demie
   for (const d of sorted) {
     out[d] = [];
     if (!CONFIG.openDays.includes(weekday(d)) || hol.has(d)) continue;
-    for (let t = first; t + CONFIG.demo + travel <= CONFIG.dayEnd; t += CONFIG.step) {
+    for (let t = first; t + CONFIG.demo <= CONFIG.dayEnd; t += CONFIG.step) {
       const a = zurich(d, t - travel).getTime(), b = zurich(d, t + CONFIG.demo + travel).getTime();
       if (a < minStart) continue;
       if (busy.some(([x, y]) => x < b && y > a)) continue;
