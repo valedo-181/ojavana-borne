@@ -1,23 +1,55 @@
-/* Origine des visiteurs KioskPOS : retient d'où vient la personne (reel, pub Meta, Google Ads…)
-   pour l'inscrire dans le rendez-vous de démo. Rien n'est envoyé ailleurs : c'est gardé dans ce navigateur, 30 jours. */
+/* Origine des visiteurs KioskPOS : retient d'où vient la personne (pub Meta, Google Ads, reel, flyer, carte…)
+   pour l'inscrire dans le rendez-vous de démo et dans l'e-mail « Nouvelle démo ».
+   Rien n'est envoyé ailleurs : c'est gardé dans ce navigateur 30 jours, puis joint à la réservation.
+   On garde la dernière visite qui a une origine connue (lien tagué, clic de pub, autre site) ;
+   une visite directe ne l'efface pas. */
 (function () {
   var KEY = 'kp_source', DAYS = 30;
   function read() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && Date.now() - s.t < DAYS * 864e5 ? s : null; } catch (e) { return null; } }
-  function save(s) { try { s.t = Date.now(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
-  var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').trim().toLowerCase().slice(0, 60); };
-  var src = g('utm_source'), med = g('utm_medium'), camp = g('utm_campaign');
-  var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
-  if (ref === location.hostname || /kioskpos\.(ch|vercel\.app)$/.test(ref)) ref = '';
-  var s = null;
-  if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || (src === 'google' && /cpc|ppc|paid|ads/.test(med))) s = { group: 'Google Ads', detail: camp };
-  else if (med === 'reel') s = { group: 'Reel', detail: camp || src };
-  else if (src === 'carte') s = { group: 'Carte de visite', detail: camp };
-  else if (/facebook|instagram|meta|fb|ig/.test(src)) s = { group: /cpc|paid|ads|pub/.test(med) ? 'Pub Meta' : 'Facebook / Instagram', detail: camp || src };
-  else if (q.get('fbclid')) s = { group: 'Pub Meta', detail: '' };
-  else if (src) s = { group: 'Autre lien', detail: [src, camp].filter(Boolean).join(' · ') };
-  else if (/(^|\.)google\./.test(ref)) s = { group: 'Google (recherche)', detail: '' };
-  else if (/facebook|instagram/.test(ref)) s = { group: 'Facebook / Instagram', detail: '' };
-  else if (ref) s = { group: 'Autre site', detail: ref };
-  if (s) save(s);
-  window.kpSource = function () { var r = read(); return r ? (r.group + (r.detail ? ' · ' + r.detail : '')) : 'Direct ou inconnu'; };
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  var q = new URLSearchParams(location.search);
+  var raw = function (k, n) { return (q.get(k) || '').trim().slice(0, n || 100); };
+  var g = function (k) { return raw(k).toLowerCase(); };
+  var src = g('utm_source'), med = g('utm_medium'), camp = raw('utm_campaign'), content = raw('utm_content'), term = raw('utm_term');
+  var gclid = raw('gclid') || raw('gbraid') || raw('wbraid'), fbclid = raw('fbclid');
+  var refUrl = '', ref = '';
+  try { if (document.referrer) { var u = new URL(document.referrer); ref = u.hostname; refUrl = (u.origin + u.pathname).slice(0, 200); } } catch (e) {}
+  if (ref === location.hostname || /(^|\.)kioskpos\.(ch|vercel\.app)$/.test(ref)) { ref = ''; refUrl = ''; }
+  // Page d'arrivée, sans les identifiants de clic (trop longs, rien d'utile à lire).
+  var lq = new URLSearchParams(location.search); ['fbclid', 'gclid', 'gbraid', 'wbraid', 'embed'].forEach(function (k) { lq.delete(k); });
+  var lqs = lq.toString(); try { lqs = decodeURIComponent(lqs.replace(/\+/g, ' ')); } catch (e) {}
+  var landing = (location.pathname + (lqs ? '?' + lqs : '')).slice(0, 200);
+
+  var group = '', detail = '';
+  var paid = /cpc|ppc|paid|ads?$|pub/.test(med);
+  if (gclid || (src === 'google' && paid)) { group = 'Google Ads'; detail = camp; }
+  else if (med === 'reel') { group = 'Reel'; detail = camp || src; }
+  else if (src === 'carte') { group = 'Carte de visite'; detail = camp; }
+  else if (src === 'flyer') { group = 'Flyer'; detail = camp; }
+  else if (/facebook|instagram|meta|^fb$|^ig$/.test(src)) { group = paid ? 'Pub Meta' : 'Facebook / Instagram'; detail = content || camp; }
+  else if (fbclid) { group = 'Facebook / Instagram (clic, pub ou post)'; }
+  else if (src) { group = 'Autre lien'; detail = [src, camp].filter(Boolean).join(' · '); }
+  else if (/(^|\.)google\./.test(ref)) { group = 'Google (recherche)'; }
+  else if (/(^|\.)bing\.|duckduckgo|(^|\.)search\.|ecosia|qwant/.test(ref)) { group = 'Moteur de recherche'; detail = ref; }
+  else if (/facebook|instagram|fb\.com|fb\.me/.test(ref)) { group = 'Facebook / Instagram'; }
+  else if (ref) { group = 'Autre site'; detail = ref; }
+
+  var now = Date.now(), cur = read();
+  if (group) {
+    save({ t: now, group: group, detail: detail, utm_source: src, utm_medium: med, utm_campaign: camp, utm_content: content, utm_term: term,
+      gclid: gclid ? 'oui' : '', fbclid: fbclid ? 'oui' : '', referrer: refUrl, landing: landing, first: cur ? cur.first : now });
+  } else if (!cur && !/[?&]embed=1\b/.test(location.search)) {
+    // Première visite sans origine connue : on note au moins la page d'arrivée.
+    save({ t: now, group: '', detail: '', landing: landing, first: now });
+  }
+
+  function label(r) { return r && r.group ? r.group + (r.detail ? ' · ' + r.detail : '') : 'Direct ou inconnu'; }
+  window.kpSource = function () { return label(read()); };
+  // Détail complet envoyé avec la réservation.
+  window.kpSourceData = function () {
+    var r = read() || {};
+    return { label: label(r), utm_source: r.utm_source || '', utm_medium: r.utm_medium || '', utm_campaign: r.utm_campaign || '',
+      utm_content: r.utm_content || '', utm_term: r.utm_term || '', gclid: r.gclid || '', fbclid: r.fbclid || '',
+      referrer: r.referrer || '', landing: r.landing || '', seen: r.t ? new Date(r.t).toISOString() : '', first: r.first ? new Date(r.first).toISOString() : '' };
+  };
 })();

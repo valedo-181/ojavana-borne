@@ -357,7 +357,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   confirmBtn.addEventListener('click',function(){
     if(!sel.date||!sel.time)return;
     confirmBtn.disabled=true;confirmBtn.textContent='Réservation…';showErr('');
-    var body=Object.assign({},data,{date:sel.date,time:sel.time,source:window.kpSource?window.kpSource():''});
+    var body=Object.assign({},data,{date:sel.date,time:sel.time,source:window.kpSource?window.kpSource():'',origine:window.kpSourceData?window.kpSourceData():null});
     fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {r:r,j:j};});})
       .then(function(x){
