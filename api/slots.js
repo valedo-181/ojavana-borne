@@ -1,5 +1,6 @@
 // GET /api/slots?from=2026-12-08&days=7&address=...  →  créneaux de démo libres, heure de Zurich,
-// en bloquant le temps de trajet réel jusqu'à l'adresse du client.
+// en bloquant le temps de trajet réel jusqu'à l'adresse du client, depuis le rendez-vous précédent du jour
+// (ou la maison) et jusqu'au rendez-vous suivant.
 const { CONFIG, DATE_RE, todayZurich, addDays, freeSlots, travelTime, send } = require('./_lib');
 
 module.exports = async (req, res) => {
@@ -17,7 +18,7 @@ module.exports = async (req, res) => {
     const trip = await travelTime(address);
     if (trip.tooFar) return send(res, 422, { error: 'Cette adresse est trop loin pour une démo sur place. Écrivez-nous à info@kioskpos.ch, on trouve une solution.', fields: { address: 'Trop loin pour une démo sur place.' } });
     if (!dates.length) return send(res, 200, { slots: {}, last });
-    const slots = await freeSlots(dates, trip.minutes);
+    const slots = await freeSlots(dates, address);
     send(res, 200, { slots, last, demo: CONFIG.demo });
   } catch (e) {
     console.error(e);
