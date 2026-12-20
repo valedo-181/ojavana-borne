@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
   const f = {
     type: clean(b.type, 40), restaurant: clean(b.restaurant, 100), prenom: clean(b.prenom, 60), nom: clean(b.nom, 60),
     phone: clean(b.phone, 20), email: clean(b.email, 120).toLowerCase(), address: clean(b.address, 160), message: clean(b.message, 600),
-    date: clean(b.date, 10), time: clean(b.time, 5),
+    date: clean(b.date, 10), time: clean(b.time, 5), source: clean(b.source, 120) || 'Direct ou inconnu',
   };
   const errors = {};
   if (!TYPES.includes(f.type)) errors.type = 'Choisissez un type d\'établissement.';
@@ -72,7 +72,7 @@ module.exports = async (req, res) => {
       `Téléphone : ${f.phone}`, `E-mail : ${f.email}`, f.message ? `Message : ${f.message}` : '',
       trip.source === 'défaut' ? `Trajet : ${travel} min (adresse non trouvée, durée par défaut, à vérifier)` : `Trajet : ${travel} min bloquées (${trip.km} km depuis Boudry, ${trip.source})`,
       `Itinéraire : https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(CONFIG.base)}&destination=${encodeURIComponent(f.address)}&travelmode=driving`,
-      '', 'Réservé sur kioskpos.ch',
+      '', 'Réservé sur kioskpos.ch', `Source : ${f.source}`,
     ].filter((x, i) => x || i > 7).join('\n');
     const ev = (start, end, summary, color, extra) => gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events', {
       method: 'POST',
