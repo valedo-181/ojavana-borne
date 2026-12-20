@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Valenzuela;Eduardo;;;
+FN:Eduardo Valenzuela
+ORG:KioskPOS
+TITLE:Conseiller KioskPOS
+TEL;TYPE=CELL,VOICE:+41795765891
+EMAIL;TYPE=WORK,INTERNET:info@kioskpos.ch
+URL:https://www.kioskpos.ch
+NOTE:Bornes de commande et caisses pour restaurants en Suisse.
+END:VCARD
