@@ -25,6 +25,13 @@ async function sendEmail(to, subject, html, replyTo) {
   return { ok: r.ok };
 }
 
+// Date ISO de la visite d'origine → « 20.12.2026 12:29 » (heure suisse).
+function fmtSeen(iso) {
+  const d = /^\d{4}-\d{2}-\d{2}T/.test(iso) ? new Date(iso) : null;
+  if (!d || isNaN(d)) return '';
+  return new Intl.DateTimeFormat('fr-CH', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(d).replace(',', '');
+}
+
 function mailLayout(title, body) {
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#FFEEBD;font-family:Arial,Helvetica,sans-serif;color:#211634">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFEEBD;padding:32px 12px"><tr><td align="center">
@@ -44,8 +51,17 @@ module.exports = async (req, res) => {
   const f = {
     type: clean(b.type, 40), restaurant: clean(b.restaurant, 100), prenom: clean(b.prenom, 60), nom: clean(b.nom, 60),
     phone: clean(b.phone, 20), email: clean(b.email, 120).toLowerCase(), address: clean(b.address, 160), message: clean(b.message, 600),
-    date: clean(b.date, 10), time: clean(b.time, 5),
+    date: clean(b.date, 10), time: clean(b.time, 5), source: clean(b.source, 120) || 'Direct ou inconnu',
   };
+  // Origine détaillée de la visite (js/source.js) : liens UTM, clic de pub, site précédent, page d'arrivée.
+  const o = b.origine && typeof b.origine === 'object' ? b.origine : {};
+  const originRows = [
+    ['utm_source', clean(o.utm_source, 100)], ['utm_medium', clean(o.utm_medium, 100)], ['utm_campaign', clean(o.utm_campaign, 100)],
+    ['utm_content', clean(o.utm_content, 100)], ['utm_term', clean(o.utm_term, 100)],
+    ['Clic Google Ads (gclid)', clean(o.gclid, 3)], ['Clic Facebook/Instagram (fbclid)', clean(o.fbclid, 3)],
+    ['Site précédent', clean(o.referrer, 200)], ['Page d\'arrivée', clean(o.landing, 200)],
+    ['Visite d\'origine', fmtSeen(clean(o.seen, 30))],
+  ].filter(([, v]) => v);
   const errors = {};
   if (!TYPES.includes(f.type)) errors.type = 'Choisissez un type d\'établissement.';
   if (f.restaurant.length < 2) errors.restaurant = 'Indiquez le nom de l\'établissement.';
@@ -77,7 +93,8 @@ module.exports = async (req, res) => {
       `Itinéraire aller : ${route(plan.fromPlace, f.address)}`,
       `Trajet ensuite : ${plan.outMin} min vers ${label(plan.to)}`,
       `Itinéraire ensuite : ${route(f.address, plan.toPlace)}`,
-      '', 'Réservé sur kioskpos.ch',
+      '', 'Réservé sur kioskpos.ch', `Source : ${f.source}`,
+      ...originRows.map(([k, v]) => `  ${k} : ${v}`),
     ].filter(x => x !== null).join('\n');
     const ev = (start, end, summary, color, extra) => gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events', {
       method: 'POST',
@@ -109,7 +126,9 @@ module.exports = async (req, res) => {
       process.env.NOTIFY_EMAIL ? sendEmail(process.env.NOTIFY_EMAIL, `Nouvelle démo : ${f.restaurant}, ${when}`, mailLayout('Nouvelle démo réservée',
         `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${rows}
 <tr><td style="padding:6px 12px 6px 0;color:#4a3d63">Contact</td><td style="padding:6px 0;font-weight:700">${esc(who)} · ${esc(f.phone)} · ${esc(f.email)}</td></tr>
-${f.message ? `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Message</td><td style="padding:6px 0">${esc(f.message)}</td></tr>` : ''}</table>`), f.email) : null,
+${f.message ? `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Message</td><td style="padding:6px 0">${esc(f.message)}</td></tr>` : ''}
+<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Source</td><td style="padding:6px 0;font-weight:700">${esc(f.source)}</td></tr>
+${originRows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d63;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-size:13px;word-break:break-all">${esc(v)}</td></tr>`).join('')}</table>`), f.email) : null,
     ]);
 
     send(res, 200, { ok: true, date: f.date, time: f.time, when, eventId: demo.id });
