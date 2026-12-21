@@ -3,10 +3,10 @@
    conversions (Google Ads > Objectifs > Conversions > Configuration de la balise).
    Tant que AW_ID est vide, ce fichier ne charge rien et n'envoie rien à Google. */
 (function () {
-  var AW_ID = '';           // ex. 'AW-123456789'
+  var AW_ID = 'AW-18648938262';  // compte Google Ads KioskPos 299-365-6917
   var LABELS = {
-    Schedule: '',           // conversion principale « Démo réservée »
-    Lead: ''                // conversion secondaire « Contact démarré »
+    Schedule: 'LpIDCKPP2dEdEJbuwLxF',  // conversion principale « Démo réservée »
+    Lead: 'XSWjCKbP2dEdEJbuwLxF'       // conversion secondaire « Contact démarré »
   };
   window.kpGoogle = function () {};
   if (!AW_ID) return;
