@@ -21,8 +21,8 @@
   var landing = (location.pathname + (lqs ? '?' + lqs : '')).slice(0, 200);
 
   var group = '', detail = '';
-  var paid = /cpc|ppc|paid|ads?$|pub/.test(med);
-  if (gclid || (src === 'google' && paid)) { group = 'Google Ads'; detail = camp; }
+  var paid = /cpc|ppc|paid|ads?$|pub|demandgen|display|video/.test(med);
+  if (gclid || (src === 'google' && paid)) { group = 'Google Ads'; detail = [camp, content].filter(Boolean).join(' · '); }
   else if (med === 'reel') { group = 'Reel'; detail = camp || src; }
   else if (src === 'carte') { group = 'Carte de visite'; detail = camp; }
   else if (src === 'flyer') { group = 'Flyer'; detail = camp; }
