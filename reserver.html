@@ -11,7 +11,8 @@
 <meta name="theme-color" content="#211634">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap"></noscript>
 <script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.className+=" embed";</script>
 <title>Voyez la borne tourner chez vous · KioskPOS</title>
 <style>
@@ -235,6 +236,13 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     if('ResizeObserver' in window)new ResizeObserver(sendH).observe(document.querySelector('main'));
     addEventListener('load',sendH);sendH();
   }
+  // Suivi des étapes (Meta) : chaque étape n'est comptée qu'une fois par visite.
+  var sent={};
+  function track(name,params,custom){if(sent[name])return;sent[name]=1;
+    var go=function(){if(!window.fbq)return;if(custom)fbq('trackCustom',name,params||{});else fbq('track',name,params||{});};
+    if(window.fbq)go();else addEventListener('DOMContentLoaded',go);}
+  var SRC={source:EMBED?'page':'reserver'};
+  track('FormulaireVu',SRC,true);
   var DAYS=['dim','lun','mar','mer','jeu','ven','sam'];
   var MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var f1=document.getElementById('step1'),s2=document.getElementById('step2'),s3=document.getElementById('step3');
@@ -267,12 +275,14 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   };
   Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
   f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
+  f1.addEventListener('focusin',function(){track('FormulaireCommence',SRC,true);});
+  f1.addEventListener('click',function(e){if(e.target.name==='type')track('FormulaireCommence',SRC,true);});
   var order=['restaurant','address','prenom','nom','phone','email'];
   function checkA(){var ok=true,first=null;var type=f1.querySelector('input[name=type]:checked');
     if(!type){setMsg('type','Touchez ce que vous servez.');ok=false;first=f1.querySelector('input[name=type]');}
     ['restaurant','address'].forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
     if(!ok)first.focus();return ok;}
-  document.getElementById('next1').addEventListener('click',function(){if(checkA()){step(2);setTimeout(function(){f1.elements.prenom.focus({preventScroll:true});},50);}});
+  document.getElementById('next1').addEventListener('click',function(){if(checkA()){track('Etape1Restaurant',{type:(f1.querySelector('input[name=type]:checked')||{}).value},true);step(2);setTimeout(function(){f1.elements.prenom.focus({preventScroll:true});},50);}});
   document.getElementById('back1').addEventListener('click',function(){step(1);});
   f1.addEventListener('keydown',function(e){
     if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.isComposing)return;
@@ -291,12 +301,12 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     if(!ok){if(first&&A_FIELDS.indexOf(first.name)>=0)step(1);else step(2);first.focus();return;}
     data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
     if(addr!==data.address){addr=data.address;cache={};weekStart=null;autoNext=true;sel={date:null,time:null};}// les créneaux dépendent du trajet
-    window.kpTrack&&window.kpTrack('Lead');
+    track('Lead',SRC);
     step(3);if(!weekStart){weekStart=monday(today());loadWeek();}
   });
   // --- Étape 2 : calendrier ---
   var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots'),err=document.getElementById('err2'),confirmBtn=document.getElementById('confirm');
-  function showErr(t){err.textContent=t||'';err.hidden=!t;}
+  function showErr(t){err.textContent=t||'';err.hidden=!t;if(t){sent.ErreurReservation=0;track('ErreurReservation',{message:String(t).slice(0,90)},true);}}
   function renderDays(slots){
     daysEl.innerHTML='';
     var a=parse(weekStart),b=parse(add(weekStart,5));
@@ -320,7 +330,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     fetch('/api/slots?from='+ws+'&days=6&address='+encodeURIComponent(data.address||'')).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossible de lire les disponibilités.');e.status=r.status;throw e;}return j;});})
       .then(function(j){cache[ws]=j.slots;last=j.last||last;if(ws===weekStart)after(j.slots);})
       .catch(function(e){renderDays({});
-        if(e.status===422){addr=null;step(1);setMsg('address',e.message);return;}
+        if(e.status===422){addr=null;step(1);setMsg('address',e.message);sent.AdresseRefusee=0;track('AdresseRefusee',{message:String(e.message).slice(0,90)},true);return;}
         if(e.status===503||e.status===404){fallback();return;}
         showErr(e.message+' Écrivez-nous à info@kioskpos.ch, nous vous rappelons.');});
   }
@@ -333,7 +343,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     renderSlots();
   }
   // Tant que la connexion à Google Agenda n'est pas activée : réservation par l'agenda Google public
-  function fallback(){
+  function fallback(){track('AgendaDeSecours',SRC,true);
     s2.querySelector('.cal').hidden=true;document.getElementById('recap').hidden=true;confirmBtn.hidden=true;
     err.hidden=false;err.style.background='rgba(117,86,255,.1)';err.style.color='var(--ink)';
     err.innerHTML='La prise de rendez-vous directe arrive très bientôt. En attendant, choisissez un créneau dans notre agenda : nous vous rappelons pour fixer la démo. <br><a class="btn" style="margin-top:14px" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Ouvrir notre agenda →</a>';
@@ -345,7 +355,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     document.getElementById('dayTitle').textContent=sel.date&&cache[weekStart]&&cache[weekStart][sel.date]?frLong(sel.date):'Choisissez un jour';
     if(!cache[weekStart]){for(var k=0;k<6;k++){var s=document.createElement('div');s.className='skeleton';slotsEl.appendChild(s);}}
     else if(!list.length){var e=document.createElement('p');e.className='empty';e.textContent=Object.keys(cache[weekStart]).some(function(d){return cache[weekStart][d].length;})?'Choisissez un jour avec des créneaux libres.':'Plus de créneau libre cette semaine. Regardez la semaine suivante.';slotsEl.appendChild(e);}
-    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t.replace(':','h');b.setAttribute('aria-pressed',sel.time===t?'true':'false');b.addEventListener('click',function(){sel.time=t;renderSlots();});slotsEl.appendChild(b);});
+    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t.replace(':','h');b.setAttribute('aria-pressed',sel.time===t?'true':'false');b.addEventListener('click',function(){sel.time=t;renderSlots();track('CreneauChoisi',SRC,true);});slotsEl.appendChild(b);});
     var ready=!!(sel.date&&sel.time);confirmBtn.disabled=!ready;
     var recap=document.getElementById('recap');recap.hidden=!ready;
     if(ready){document.getElementById('recapT').textContent=frLong(sel.date)+' à '+sel.time.replace(':','h');document.getElementById('recapS').textContent='45 minutes chez '+data.restaurant+', '+data.address;}
@@ -363,7 +373,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
         if(x.r.ok){
           document.getElementById('dName').textContent=data.prenom;document.getElementById('dResto').textContent=data.restaurant;
           document.getElementById('dWhen').textContent=x.j.when||frLong(sel.date)+' à '+sel.time;document.getElementById('dMail').textContent=data.email;
-          window.kpTrack&&window.kpTrack('Schedule');
+          track('Schedule',SRC);
           step(4);return;
         }
         if(x.r.status===409){delete cache[weekStart];sel.time=null;loadWeek();}

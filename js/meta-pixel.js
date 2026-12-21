@@ -14,9 +14,9 @@
   fbq('track', 'PageView');
   // Événements standard : Lead (coordonnées saisies), Schedule (démo réservée).
   window.kpTrack = function (name, params) { fbq('track', name, params || {}); };
-  // Clic sur un bouton « Réserver » qui mène à la page de réservation ou à l'agenda.
+  // Clic sur un bouton « Réserver » qui mène au formulaire (#demo), à la page de réservation ou à l'agenda.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="reserver"], a[href*="calendar.app.google"]');
+    var a = e.target.closest && e.target.closest('a[href*="reserver"], a[href*="calendar.app.google"], a[href="#demo"]');
     if (a) fbq('trackCustom', 'ClicReserver');
   }, true);
 })();

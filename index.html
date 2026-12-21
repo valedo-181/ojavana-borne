@@ -19,7 +19,10 @@
 <meta name="theme-color" content="#211634">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap"></noscript>
+<link rel="preload" as="image" href="/img/hero-krousty-m.jpg" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero-krousty.jpg" media="(min-width:701px)" fetchpriority="high">
 <title>Borne de commande restaurant en Suisse | KioskPOS</title>
 <style>
 :root{
@@ -285,6 +288,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 .hero-fb{margin:0;border-radius:0;position:relative;isolation:isolate}
 .hero-fb .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 40px}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--plum) url(/img/hero-krousty.jpg) center/cover}
+@media (max-width:700px){.hero-bg{background-image:url(/img/hero-krousty-m.jpg)}}
 .hero-bg video{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:fbdrift 24s ease-in-out infinite alternate}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,22,52,.55) 0%,rgba(33,22,52,.25) 30%,rgba(33,22,52,.7) 68%,var(--plum) 100%),linear-gradient(90deg,rgba(33,22,52,.75) 0%,rgba(33,22,52,0) 65%)}
 @keyframes fbdrift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
@@ -329,7 +333,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <!-- 1. HERO -->
 <div class="panel dark hero-fb" id="top">
 <section class="hero">
-<div class="hero-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/img/hero-krousty.jpg"><source src="/video/hero.mp4" type="video/mp4"></video></div>
+<div class="hero-bg" aria-hidden="true"><video id="heroVid" muted loop playsinline preload="none"></video></div>
 <div class="wrap">
 <div class="hero-grid">
 <div>
@@ -594,7 +598,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 
 <dialog class="film" id="film" aria-label="Film : 12:00">
 <button type="button" id="close-film" aria-label="Fermer le film">×</button>
-<video controls playsinline preload="none" poster="/video/film-poster.jpg"><source src="/video/film.mp4" type="video/mp4"></video>
+<video controls playsinline preload="none" data-poster="/video/film-poster.jpg"><source src="/video/film.mp4" type="video/mp4"></video>
 </dialog>
 
 <script>
@@ -602,7 +606,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Film
   var d=document.getElementById('film'),v=d.querySelector('video');
-  document.getElementById('open-film').addEventListener('click',function(){d.showModal();v.play().catch(function(){});});
+  document.getElementById('open-film').addEventListener('click',function(){if(!v.poster&&v.dataset.poster)v.poster=v.dataset.poster;d.showModal();v.play().catch(function(){});});
   function close(){v.pause();d.close();}
   document.getElementById('close-film').addEventListener('click',close);
   d.addEventListener('click',function(e){if(e.target===d)close();});
@@ -669,6 +673,14 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(tick);}},{passive:true});
   window.addEventListener('resize',tick);tick();
 })();
+
+// Vidéo du haut de page : chargée seulement une fois la page affichée, version légère sur mobile,
+// jamais en mode économie de données ou en connexion lente (la photo reste affichée).
+(function(){var v=document.getElementById('heroVid');if(!v)return;
+var c=navigator.connection||{};if(c.saveData||/(^|-)2g$|^3g$/.test(c.effectiveType||''))return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function go(){v.src=innerWidth<=700?'/video/hero-m.mp4':'/video/hero.mp4';v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300);});})();
 
 // Formulaire de réservation intégré : hauteur auto + remonte en haut à chaque étape
 (function(){var f=document.getElementById('bookFrame');if(!f)return;
