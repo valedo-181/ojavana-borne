@@ -2,7 +2,7 @@
    Mettre l'identifiant du pixel (TikTok Ads Manager > Gestionnaire d'événements) entre les guillemets.
    Tant qu'il est vide, ce fichier ne charge rien et n'envoie rien à TikTok. */
 (function () {
-  var PIXEL_ID = '';
+  var PIXEL_ID = 'DCKS3V3C77U8OOFE9KO0';  // pixel « KioskPos site web », compte KioskPos_adv
   window.kpTikTok = function () {};
   if (!PIXEL_ID) return;
   !function (w, d, t) {
