@@ -132,6 +132,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 <script src="/js/source.js"></script>
 <script src="/js/meta-pixel.js" defer></script>
 <script src="/js/google-tag.js" defer></script>
+<script src="/js/tiktok-pixel.js" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="Navigation">
@@ -238,10 +239,11 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     if('ResizeObserver' in window)new ResizeObserver(sendH).observe(document.querySelector('main'));
     addEventListener('load',sendH);sendH();
   }
-  // Suivi des étapes (Meta, et Google Ads pour Lead et Schedule) : chaque étape n'est comptée qu'une fois par visite.
+  // Suivi des étapes (Meta, et Google Ads et TikTok pour Lead et Schedule) : chaque étape n'est comptée qu'une fois par visite.
   var sent={};
   function track(name,params,custom){if(sent[name])return;sent[name]=1;
     if(!custom&&window.kpGoogle)kpGoogle(name);
+    if(!custom&&window.kpTikTok)kpTikTok(name);
     var go=function(){if(!window.fbq)return;if(custom)fbq('trackCustom',name,params||{});else fbq('track',name,params||{});};
     if(window.fbq)go();else addEventListener('DOMContentLoaded',go);}
   var SRC={source:EMBED?'page':'reserver'};

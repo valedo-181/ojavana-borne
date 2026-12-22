@@ -59,6 +59,7 @@ module.exports = async (req, res) => {
     ['utm_source', clean(o.utm_source, 100)], ['utm_medium', clean(o.utm_medium, 100)], ['utm_campaign', clean(o.utm_campaign, 100)],
     ['utm_content', clean(o.utm_content, 100)], ['utm_term', clean(o.utm_term, 100)],
     ['Clic Google Ads (gclid)', clean(o.gclid, 3)], ['Clic Facebook/Instagram (fbclid)', clean(o.fbclid, 3)],
+    ['Clic TikTok (ttclid)', clean(o.ttclid, 3)],
     ['Site précédent', clean(o.referrer, 200)], ['Page d\'arrivée', clean(o.landing, 200)],
     ['Visite d\'origine', fmtSeen(clean(o.seen, 30))],
   ].filter(([, v]) => v);
