@@ -1,4 +1,4 @@
-/* Origine des visiteurs KioskPOS : retient d'où vient la personne (pub Meta, Google Ads, reel, flyer, carte…)
+/* Origine des visiteurs KioskPOS : retient d'où vient la personne (pub Meta, Google Ads, TikTok, reel, flyer, carte…)
    pour l'inscrire dans le rendez-vous de démo et dans l'e-mail « Nouvelle démo ».
    Rien n'est envoyé ailleurs : c'est gardé dans ce navigateur 30 jours, puis joint à la réservation.
    On garde la dernière visite qui a une origine connue (lien tagué, clic de pub, autre site) ;
@@ -11,18 +11,19 @@
   var raw = function (k, n) { return (q.get(k) || '').trim().slice(0, n || 100); };
   var g = function (k) { return raw(k).toLowerCase(); };
   var src = g('utm_source'), med = g('utm_medium'), camp = raw('utm_campaign'), content = raw('utm_content'), term = raw('utm_term');
-  var gclid = raw('gclid') || raw('gbraid') || raw('wbraid'), fbclid = raw('fbclid');
+  var gclid = raw('gclid') || raw('gbraid') || raw('wbraid'), fbclid = raw('fbclid'), ttclid = raw('ttclid', 300);
   var refUrl = '', ref = '';
   try { if (document.referrer) { var u = new URL(document.referrer); ref = u.hostname; refUrl = (u.origin + u.pathname).slice(0, 200); } } catch (e) {}
   if (ref === location.hostname || /(^|\.)kioskpos\.(ch|vercel\.app)$/.test(ref)) { ref = ''; refUrl = ''; }
   // Page d'arrivée, sans les identifiants de clic (trop longs, rien d'utile à lire).
-  var lq = new URLSearchParams(location.search); ['fbclid', 'gclid', 'gbraid', 'wbraid', 'embed'].forEach(function (k) { lq.delete(k); });
+  var lq = new URLSearchParams(location.search); ['fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'embed'].forEach(function (k) { lq.delete(k); });
   var lqs = lq.toString(); try { lqs = decodeURIComponent(lqs.replace(/\+/g, ' ')); } catch (e) {}
   var landing = (location.pathname + (lqs ? '?' + lqs : '')).slice(0, 200);
 
   var group = '', detail = '';
   var paid = /cpc|ppc|paid|ads?$|pub|demandgen|display|video/.test(med);
   if (gclid || (src === 'google' && paid)) { group = 'Google Ads'; detail = [camp, content].filter(Boolean).join(' · '); }
+  else if (ttclid || src === 'tiktok') { group = ttclid || paid ? 'Pub TikTok' : 'TikTok'; detail = [camp, content].filter(Boolean).join(' · '); }
   else if (med === 'reel') { group = 'Reel'; detail = camp || src; }
   else if (src === 'carte') { group = 'Carte de visite'; detail = camp; }
   else if (src === 'flyer') { group = 'Flyer'; detail = camp; }
@@ -32,12 +33,13 @@
   else if (/(^|\.)google\./.test(ref)) { group = 'Google (recherche)'; }
   else if (/(^|\.)bing\.|duckduckgo|(^|\.)search\.|ecosia|qwant/.test(ref)) { group = 'Moteur de recherche'; detail = ref; }
   else if (/facebook|instagram|fb\.com|fb\.me/.test(ref)) { group = 'Facebook / Instagram'; }
+  else if (/(^|\.)tiktok\.com$/.test(ref)) { group = 'TikTok'; }
   else if (ref) { group = 'Autre site'; detail = ref; }
 
   var now = Date.now(), cur = read();
   if (group) {
     save({ t: now, group: group, detail: detail, utm_source: src, utm_medium: med, utm_campaign: camp, utm_content: content, utm_term: term,
-      gclid: gclid ? 'oui' : '', fbclid: fbclid ? 'oui' : '', referrer: refUrl, landing: landing, first: cur ? cur.first : now });
+      gclid: gclid ? 'oui' : '', fbclid: fbclid ? 'oui' : '', ttclid: ttclid ? 'oui' : '', referrer: refUrl, landing: landing, first: cur ? cur.first : now });
   } else if (!cur && !/[?&]embed=1\b/.test(location.search)) {
     // Première visite sans origine connue : on note au moins la page d'arrivée.
     save({ t: now, group: '', detail: '', landing: landing, first: now });
@@ -49,7 +51,7 @@
   window.kpSourceData = function () {
     var r = read() || {};
     return { label: label(r), utm_source: r.utm_source || '', utm_medium: r.utm_medium || '', utm_campaign: r.utm_campaign || '',
-      utm_content: r.utm_content || '', utm_term: r.utm_term || '', gclid: r.gclid || '', fbclid: r.fbclid || '',
+      utm_content: r.utm_content || '', utm_term: r.utm_term || '', gclid: r.gclid || '', fbclid: r.fbclid || '', ttclid: r.ttclid || '',
       referrer: r.referrer || '', landing: r.landing || '', seen: r.t ? new Date(r.t).toISOString() : '', first: r.first ? new Date(r.first).toISOString() : '' };
   };
 })();
