@@ -22,6 +22,8 @@
     ttq.load(PIXEL_ID);
     ttq.page();
   }(window, document, 'ttq');
-  // Événements standard : Lead (coordonnées saisies), Schedule (démo réservée). Aucune donnée du formulaire n'est envoyée.
-  window.kpTikTok = function (name) { if (name === 'Lead' || name === 'Schedule') window.ttq.track(name); };
+  // Événements standard TikTok : Contact (coordonnées saisies, « Lead » chez Meta et Google), Schedule (démo réservée).
+  // Aucune donnée du formulaire n'est envoyée.
+  var EVENTS = { Lead: 'Contact', Schedule: 'Schedule' };
+  window.kpTikTok = function (name) { if (EVENTS[name]) window.ttq.track(EVENTS[name]); };
 })();
