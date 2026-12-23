@@ -39,7 +39,7 @@ function reminderMail({ prenom, restaurant, address, start }) {
   <div style="font-size:30px;line-height:1.15;color:#FFF7DE;font-weight:800">Bonjour ${esc(prenom || '')}${prenom ? ',' : ''}<br>on se voit à ${heure}.</div>
 </td></tr>
 <tr><td style="padding:30px 32px 6px">
-  <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Nous arrivons chez <b>${esc(restaurant || 'vous')}</b> avec la borne KioskPOS pour vous la montrer en vrai, sur votre propre carte.</p>
+  <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Nous arrivons chez <b>${esc(restaurant || 'vous')}</b> avec la borne KioskPOS pour vous la montrer en vrai.</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E2;border-radius:14px;border:1px solid #f3e3b0">
     <tr><td style="padding:18px 20px 6px;font-size:13px;color:#4a3d63">Quand</td></tr>
     <tr><td style="padding:0 20px 14px;font-size:20px;font-weight:800;color:#211634">Aujourd'hui, ${esc(jour)} à ${heure}</td></tr>
@@ -50,9 +50,8 @@ function reminderMail({ prenom, restaurant, address, start }) {
   </table>
   <p style="margin:26px 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5a3fd9;font-weight:700">Pour profiter de la démo</p>
   <table role="presentation" cellpadding="0" cellspacing="0">
-    ${tip(1, 'Gardez votre carte (vos menus et vos prix) sous la main.')}
-    ${tip(2, 'Si possible, prévoyez ces 45 minutes en dehors du coup de feu.')}
-    ${tip(3, 'Posez toutes vos questions : caisse, paiements, installation, prix.')}
+    ${tip(1, 'Si possible, prévoyez ces 45 minutes en dehors du coup de feu.')}
+    ${tip(2, 'Posez toutes vos questions : caisse, paiements, installation, prix.')}
   </table>
 </td></tr>
 <tr><td style="padding:12px 32px 32px">
@@ -65,8 +64,8 @@ function reminderMail({ prenom, restaurant, address, start }) {
     `Bonjour ${prenom || ''},`, '',
     `Petit rappel : nous arrivons chez ${restaurant || 'vous'} aujourd'hui à ${heure} avec la borne KioskPOS.`, '',
     `Quand : aujourd'hui, ${jour} à ${heure}`, `Durée : ${CONFIG.demo} minutes, chez vous`, `Adresse : ${address || ''}`, '',
-    'Pour profiter de la démo :', '1. Gardez votre carte (vos menus et vos prix) sous la main.',
-    '2. Si possible, prévoyez ces 45 minutes en dehors du coup de feu.', '3. Posez toutes vos questions : caisse, paiements, installation, prix.', '',
+    'Pour profiter de la démo :',
+    '1. Si possible, prévoyez ces 45 minutes en dehors du coup de feu.', '2. Posez toutes vos questions : caisse, paiements, installation, prix.', '',
     'Un empêchement ou un retard ? Répondez simplement à cet e-mail.', '', 'KioskPOS par O\'javana · kioskpos.ch · info@kioskpos.ch',
   ].join('\n');
   return { subject, html, text };
