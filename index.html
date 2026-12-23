@@ -241,7 +241,41 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 @keyframes ktap{0%,70%,100%{transform:scale(1)}78%{transform:scale(.55)}86%{transform:scale(1.35)}}
 @keyframes kring{0%,76%{opacity:0;transform:scale(1)}80%{opacity:.9}100%{opacity:0;transform:scale(3.2)}}
 @keyframes kwiggle{0%,100%{transform:none}30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+/* Menu mobile : ticket de caisse qui sort de la barre du haut */
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,247,222,.1);color:var(--on-dark);font:600 .9375rem/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .45s var(--spring)}
+.menu-btn:hover{background:rgba(255,247,222,.18)}
+.menu-btn:active{transform:scale(.96);transition:transform .1s ease-out}
+.menu-btn svg{display:block}
+.menu-btn path{transition:transform .35s var(--spring),opacity .15s;transform-origin:8px 7px}
+.menu-btn[aria-expanded="true"] path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] path:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.ticket{position:absolute;top:100%;right:28px;width:min(340px,calc(100% - 56px));clip-path:inset(0 -48px -100vh -48px)}
+.ticket[hidden]{display:none}
+.ticket::before{content:"";position:absolute;z-index:2;top:0;left:-8px;right:-8px;height:5px;border-radius:0 0 5px 5px;background:#0f0919}
+.sheet{filter:drop-shadow(0 18px 24px rgba(15,9,25,.45));will-change:transform}
+.paper{--z:7px;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain;padding:26px 20px 30px;background:linear-gradient(rgba(33,22,52,.16),rgba(33,22,52,0) 22px),var(--card);color:var(--ink);font:500 .9375rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;-webkit-mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/calc(var(--z)*2) var(--z) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z) + .5px) no-repeat;mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/calc(var(--z)*2) var(--z) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--z) + .5px) no-repeat}
+.paper .t-head{text-align:center;font-size:.8125rem;color:var(--ink-2)}
+.paper .t-head b{display:block;font:800 1.5rem/1.2 var(--font);letter-spacing:-.03em;color:var(--ink)}
+.paper ul{list-style:none;margin:14px 0 0;padding:6px 0;border:dashed rgba(33,22,52,.35);border-width:1.5px 0}
+.paper li a{display:flex;align-items:baseline;gap:8px;min-height:46px;padding:12px 6px;margin:0 -6px;border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}
+.paper li a::before{content:"1×";color:var(--link);font-weight:500}
+.paper li i{flex:1;min-width:12px;border-bottom:1.5px dotted rgba(33,22,52,.35)}
+.paper li a,.paper .t-total span,.nav .end .btn{white-space:nowrap}
+.paper li span{font-weight:500;color:var(--ink-2)}
+.paper li a:hover,.paper li a:active{background:rgba(117,86,255,.1)}
+.paper a:focus-visible{outline-color:var(--violet);outline-offset:-2px}
+.paper .t-total{display:flex;justify-content:space-between;margin:14px 0 16px;font-size:1.0625rem;font-weight:700}
+.paper .btn{width:100%}
+.paper .t-end{margin-top:14px;text-align:center;font-size:.8125rem;color:var(--ink-2)}
+.scrim{position:fixed;inset:0;z-index:45;background:rgba(20,12,36,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .25s}
 /* Responsive */
+@media (max-width:980px){.menu-btn{display:inline-flex}}
+@media (max-width:560px){.nav .hclock{display:none}.nav .end{gap:8px}}
+@media (max-width:389px){.nav .end .btn{padding:0 14px;font-size:.875rem}.ticket{right:22px;width:calc(100% - 44px)}.paper{padding-left:16px;padding-right:16px;font-size:.875rem}.paper .t-total{font-size:.9375rem}}
+@media (max-width:359px){.paper{font-size:.8125rem}.paper li a{gap:6px}.menu-btn{padding:0 12px}.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:981px){.ticket,.scrim{display:none}}
 @media (max-width:980px){
   .hero-grid,.how,.offer,.roi-grid,.book-grid{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
@@ -330,8 +364,27 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div class="end">
 <span class="hclock" aria-hidden="true">12:00</span>
 <a class="btn sm" href="#demo">Réserver une démo</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="ticket"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h14"/><path d="M1 7h14"/><path d="M1 12h14"/></svg><span>Menu</span></button>
+</div>
+<div class="ticket" id="ticket" hidden>
+<div class="sheet">
+<div class="paper">
+<p class="t-head"><b>KioskPOS</b><span id="ticketDate">Borne de commande</span></p>
+<ul>
+<li><a href="#fonctionnement">Fonctionnement<i></i><span>5 étapes</span></a></li>
+<li><a href="#offre">Offre<i></i><span>1'999.–</span></a></li>
+<li><a href="#calcul">Calcul<i></i><span>votre gain</span></a></li>
+<li><a href="#installations">Clients<i></i><span>5 restos</span></a></li>
+<li><a href="#faq">Vos questions<i></i><span>FAQ</span></a></li>
+</ul>
+<p class="t-total"><span>Démo chez vous</span><span>CHF 0.–</span></p>
+<a class="btn" href="#demo">Réserver une démo</a>
+<p class="t-end">Merci et à bientôt !</p>
+</div>
+</div>
 </div>
 </nav>
+<div class="scrim" id="scrim"></div>
 
 <main>
 <!-- 1. HERO -->
@@ -691,6 +744,40 @@ if(document.readyState==='complete')setTimeout(go,300);else addEventListener('lo
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.kp)return;
 if(e.data.kp==='h'&&e.data.h>200)f.style.height=Math.ceil(e.data.h)+'px';
 if(e.data.kp==='step'){var t=f.getBoundingClientRect().top;if(t<80||t>innerHeight*.5)scrollTo({top:scrollY+t-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});})();
+
+// Menu mobile : le ticket s'imprime ligne par ligne à l'ouverture, puis se détache à la fermeture
+(function(){var btn=document.getElementById('menuBtn'),box=document.getElementById('ticket'),scrim=document.getElementById('scrim');if(!btn||!box)return;
+var sheet=box.querySelector('.sheet'),paper=box.querySelector('.paper'),date=document.getElementById('ticketDate'),open=false,anim=null;
+var calm=matchMedia('(prefers-reduced-motion:reduce)');
+function play(frames,opts,done){if(anim){anim.onfinish=null;anim.cancel();anim=null;}
+if(!sheet.animate){if(done)done();return;}
+anim=sheet.animate(frames,opts);anim.onfinish=function(){if(done)done();var a=anim;anim=null;if(a)a.cancel();};}
+// Une avance de papier par ligne du ticket, avec un court arrêt entre chaque
+function feed(){var h=sheet.offsetHeight,top=sheet.getBoundingClientRect().top;
+var stops=[].map.call(paper.querySelectorAll('.t-head,li,.t-total,.btn,.t-end'),function(el){return h-(el.getBoundingClientRect().top-top);})
+.filter(function(y){return y>0&&y<h;}).sort(function(a,b){return a-b;});stops.push(h);
+var n=stops.length,frames=[{transform:'translateY(-100%)',offset:0,easing:'cubic-bezier(.3,0,.2,1)'}];
+stops.forEach(function(y,i){var t='translateY('+(y-h).toFixed(1)+'px)';
+frames.push({transform:t,offset:(i+.72)/n,easing:'linear'});
+frames.push({transform:t,offset:(i+1)/n,easing:'cubic-bezier(.3,0,.2,1)'});});
+return frames;}
+function show(){open=true;btn.setAttribute('aria-expanded','true');scrim.classList.add('on');
+date.textContent=new Date().toLocaleString('fr-CH',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+if(anim){anim.onfinish=null;anim.cancel();anim=null;}
+box.hidden=false;paper.scrollTop=0;
+if(calm.matches)play([{opacity:0},{opacity:1}],{duration:150});else play(feed(),{duration:900});}
+function hide(focus){if(!open)return;open=false;btn.setAttribute('aria-expanded','false');scrim.classList.remove('on');
+if(focus||box.contains(document.activeElement))btn.focus({preventScroll:true});
+var end=function(){box.hidden=true;};
+if(calm.matches)play([{opacity:1},{opacity:0}],{duration:150,fill:'forwards'},end);
+else{var from=getComputedStyle(sheet).transform;if(from==='none')from='translateY(0)';
+play([{transform:from,opacity:1},{transform:'translateY(14px) rotate(-1.5deg)',opacity:1,offset:.3,easing:'cubic-bezier(.5,0,1,.6)'},{transform:'translateY(70vh) rotate(7deg)',opacity:0}],{duration:380,easing:'ease-out',fill:'forwards'},end);}}
+btn.addEventListener('click',function(){if(open)hide();else show();});
+scrim.addEventListener('click',function(){hide();});
+box.addEventListener('click',function(e){if(e.target.closest('a'))hide();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open)hide(true);});
+document.querySelector('.nav').addEventListener('focusout',function(e){if(open&&e.relatedTarget&&!this.contains(e.relatedTarget))hide();});
+matchMedia('(min-width:981px)').addEventListener('change',function(e){if(e.matches)hide();});})();
 
 // Menu : souligne la rubrique en cours pendant le défilement
 (function(){var links=[].slice.call(document.querySelectorAll('.nav .links a'));if(!links.length)return;
