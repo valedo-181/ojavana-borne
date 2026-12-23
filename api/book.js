@@ -121,7 +121,7 @@ module.exports = async (req, res) => {
       .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;font-weight:700">${esc(v)}</td></tr>`).join('');
     await Promise.all([
       sendEmail(f.email, `Votre démo KioskPOS : ${when}`, mailLayout(`Merci ${esc(f.prenom)}, votre démo est réservée.`,
-        `<p style="margin:0 0 20px;font-size:16px;line-height:1.5">Nous venons chez vous avec la borne pour vous la montrer sur votre propre carte.</p>
+        `<p style="margin:0 0 20px;font-size:16px;line-height:1.5">Nous venons chez vous avec la borne pour vous la montrer en vrai.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px;margin-bottom:24px">${rows}</table>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.5">Besoin de changer l'heure ? Répondez simplement à cet e-mail.</p>`)),
       process.env.NOTIFY_EMAIL ? sendEmail(process.env.NOTIFY_EMAIL, `Nouvelle démo : ${f.restaurant}, ${when}`, mailLayout('Nouvelle démo réservée',
