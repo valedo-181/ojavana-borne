@@ -12,7 +12,8 @@ const CONFIG = {
   base: process.env.BASE_ADDRESS || 'Rue Louis-Favre 12, 2017 Boudry, Suisse', // départ et retour
   travelMargin: 10,        // minutes ajoutées au trajet (parking, imprévus)
   travelMin: 15,           // trajet minimum bloqué
-  travelMax: 240,          // toute la Suisse : jusqu'à 4 h de trajet (la démo elle-même tient entre 8 h et 18 h)
+  travelMax: 240,          // hors de Suisse : refus au-delà de 4 h de trajet (une adresse suisse n'est jamais refusée)
+  travelCap: 345,          // trajet bloqué au plus : avec une démo entre 8 h et 18 h, tout reste dans la même journée
   demo: 45,                // démo chez le client
   step: 30,                // un créneau toutes les 30 minutes
   openDays: [1, 2, 3, 4, 5, 6], // lundi à samedi (0 = dimanche)
@@ -92,16 +93,20 @@ async function holidays(fromDate, toDate) {
 const travelCache = new Map();
 const geoCache = new Map();
 const UA = { 'User-Agent': 'KioskPOS-reservation/1.0 (info@kioskpos.ch)', 'Accept-Language': 'fr' };
+// Adresse clairement hors de Suisse : code postal à 5 chiffres, ou « , France » à la fin.
+// (« Rue de France 10, 2400 Le Locle » est bien en Suisse.)
+function isForeign(a) { return /\b\d{5}\b|,\s*france\s*$/i.test(String(a || '')); }
 function normAddr(a) { return String(a || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
 async function withTimeout(url, opts = {}, ms = 6000) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
   try { return await fetch(url, { ...opts, signal: c.signal }); } finally { clearTimeout(t); }
 }
 async function googleRoute(from, to) {
+  const place = a => ({ address: isForeign(a) || /\b(suisse|schweiz|svizzera|switzerland)\s*$/i.test(a) ? a : a + ', Suisse' });
   const r = await withTimeout('https://routes.googleapis.com/directions/v2:computeRoutes', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': process.env.GOOGLE_MAPS_API_KEY, 'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters' },
-    body: JSON.stringify({ origin: { address: from }, destination: { address: to }, travelMode: 'DRIVE', routingPreference: 'TRAFFIC_UNAWARE', regionCode: 'CH', languageCode: 'fr' }),
+    body: JSON.stringify({ origin: place(from), destination: place(to), travelMode: 'DRIVE', routingPreference: 'TRAFFIC_UNAWARE', regionCode: 'CH', languageCode: 'fr' }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error('Google Maps : ' + r.status + ' ' + JSON.stringify(j));
@@ -109,18 +114,23 @@ async function googleRoute(from, to) {
   if (!route || !route.duration) return null; // adresse introuvable
   return { seconds: parseInt(route.duration, 10), meters: route.distanceMeters || 0 };
 }
+// La Suisse d'abord : cherchée en Suisse et en France à la fois, une rue sans ville (« Rue de la Paix 10 »)
+// ou même une adresse complète (« Rue de la Gare 3, 1950 Sion ») pouvait être trouvée à l'autre bout de la France,
+// et le client était refusé comme « trop loin ».
+const NEAR_BORDER = { viewbox: '5.6,48.0,7.7,45.7', bounded: '1' }; // France voisine (Pontarlier, Annemasse…)
 async function geocode(address) {
   const key = normAddr(address);
   if (geoCache.has(key)) return geoCache.get(key);
   const tries = [address];
-  const npa = String(address).match(/\b\d{4}\b.*$/); // repli : NPA + localité
+  const npa = String(address).match(/\b\d{4,5}\b.*$/); // repli : NPA + localité
   if (npa && npa[0] !== address) tries.push(npa[0]);
+  const areas = isForeign(address) ? [{ countrycodes: 'fr' }] : [{ countrycodes: 'ch,li' }, { countrycodes: 'fr', ...NEAR_BORDER }];
   let hit = null;
-  for (const q of tries) {
-    const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'json', limit: '1', countrycodes: 'ch,fr' });
+  search: for (const area of areas) for (const q of tries) {
+    const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'json', limit: '1', ...area });
     const r = await withTimeout(u, { headers: UA });
     const j = r.ok ? await r.json() : [];
-    if (j[0]) { hit = { lat: +j[0].lat, lon: +j[0].lon }; break; }
+    if (j[0]) { hit = { lat: +j[0].lat, lon: +j[0].lon }; break search; }
   }
   geoCache.set(key, hit);
   return hit;
@@ -135,7 +145,7 @@ async function osmRoute(from, to) {
 }
 function toBlock(seconds) {
   const raw = seconds / 60 * 1.1 + CONFIG.travelMargin; // +10 % pour la circulation
-  return Math.max(CONFIG.travelMin, Math.ceil(raw / 5) * 5);
+  return Math.min(CONFIG.travelCap, Math.max(CONFIG.travelMin, Math.ceil(raw / 5) * 5));
 }
 // Trajet entre deux adresses (en minutes, marge comprise). On considère l'aller et le retour identiques,
 // ce qui divise par deux les appels au calcul d'itinéraire.
@@ -158,11 +168,11 @@ async function travelBetween(from, to) {
   travelCache.set(key, out);
   return out;
 }
-// Trajet depuis la maison (sert aussi à refuser les adresses trop lointaines).
+// Trajet depuis la maison (sert aussi à refuser les adresses étrangères trop lointaines).
 async function travelTime(address) {
   if (!normAddr(address)) return { minutes: CONFIG.travel, km: null, source: 'défaut' };
   const out = { ...(await travelBetween(CONFIG.base, address)) };
-  if (out.minutes > CONFIG.travelMax) out.tooFar = true;
+  if (isForeign(address) && out.minutes > CONFIG.travelMax) out.tooFar = true;
   return out;
 }
 

@@ -185,7 +185,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 </fieldset>
 <div class="grid">
 <div class="f full"><div class="fl"><input id="i-restaurant" name="restaurant" placeholder="Pizza Napoli" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required maxlength="100"><label for="i-restaurant">Le nom de votre restaurant</label></div><span class="msg" data-for="restaurant" aria-live="polite"></span></div>
-<div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1, 2000 Neuchâtel" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required maxlength="160" aria-describedby="h-address"><label for="i-address">Son adresse</label></div><span class="hint" id="h-address">C'est là qu'on vient vous montrer la borne.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
+<div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1, 2000 Neuchâtel" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required maxlength="160" aria-describedby="h-address"><label for="i-address">Son adresse</label></div><span class="hint" id="h-address">Rue, numéro, NPA et ville : c'est là qu'on vient vous montrer la borne.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
 </div>
 <div class="actions">
 <p class="note">Étape 1 sur 4 · moins d'une minute en tout.</p>
@@ -289,9 +289,16 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     nom:function(v){return v.length>=2||'Indiquez votre nom.';},
     phone:function(v){return /^[+0-9 ().\/-]{8,20}$/.test(v)||'Numéro de téléphone invalide.';},
     email:function(v){return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v)||'Adresse e-mail invalide.';},
-    address:function(v){return v.length>=6||'La rue, le NPA et la ville, pour qu\'on vous trouve.';}
+    address:function(v){
+      if(v.length<6)return 'La rue, le NPA et la ville, pour qu\'on vous trouve.';
+      // Le remplissage automatique du téléphone ne met souvent que la rue et le numéro.
+      var t=v.replace(/[\s,.;]+$/,''),sansVille=!/\b\d{4,5}\b/.test(t)&&t.indexOf(',')<0&&/\d+\s?[a-z]?$/i.test(t);
+      return !sansVille||'Ajoutez le NPA et la ville, par exemple « '+t+', 2300 La Chaux-de-Fonds ».';
+    }
   };
   Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
+  // Le message s'efface dès que la saisie est bonne : sinon il disparaissait au clic sur « Continuer », le bouton bougeait et le clic était perdu.
+  f1.addEventListener('input',function(e){var k=e.target.name;if(rules[k]&&e.target.getAttribute('aria-invalid')&&rules[k](e.target.value.trim())===true)setMsg(k,'');});
   f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
   f1.addEventListener('focusin',function(){track('FormulaireCommence',SRC,true);});
   f1.addEventListener('click',function(e){if(e.target.name==='type')track('FormulaireCommence',SRC,true);});
