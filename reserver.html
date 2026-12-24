@@ -185,7 +185,9 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 </fieldset>
 <div class="grid">
 <div class="f full"><div class="fl"><input id="i-restaurant" name="restaurant" placeholder="Pizza Napoli" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required maxlength="100"><label for="i-restaurant">Le nom de votre restaurant</label></div><span class="msg" data-for="restaurant" aria-live="polite"></span></div>
-<div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1, 2000 Neuchâtel" autocomplete="street-address" autocapitalize="words" enterkeyhint="next" required maxlength="160" aria-describedby="h-address"><label for="i-address">Son adresse</label></div><span class="hint" id="h-address">Rue, numéro, NPA et ville : c'est là qu'on vient vous montrer la borne.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
+<div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1" autocomplete="address-line1" autocapitalize="words" enterkeyhint="next" required maxlength="90" aria-describedby="h-address"><label for="i-address">Sa rue et son numéro</label></div><span class="hint" id="h-address">C'est là qu'on vient vous montrer la borne.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-npa" name="npa" placeholder="2000" inputmode="numeric" autocomplete="postal-code" enterkeyhint="next" required maxlength="8"><label for="i-npa">Code postal</label></div><span class="msg" data-for="npa" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-ville" name="ville" placeholder="Neuchâtel" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" required maxlength="50"><label for="i-ville">Ville</label></div><span class="msg" data-for="ville" aria-live="polite"></span></div>
 </div>
 <div class="actions">
 <p class="note">Étape 1 sur 4 · moins d'une minute en tout.</p>
@@ -272,7 +274,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   function monday(s){var d=parse(s),w=d.getUTCDay();return add(s,w===0?1:1-w);}
   function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich'}).format(new Date());}
   function frLong(s){var d=parse(s);return ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getUTCDay()]+' '+d.getUTCDate()+' '+MONTHS[d.getUTCMonth()];}
-  var pA=document.getElementById('p1a'),pB=document.getElementById('p1b'),A_FIELDS=['type','restaurant','address'];
+  var pA=document.getElementById('p1a'),pB=document.getElementById('p1b'),A_FIELDS=['type','restaurant','address','npa','ville'];
   function step(n){
     f1.hidden=n>2;pA.hidden=n!==1;pB.hidden=n!==2;s2.hidden=n!==3;s3.hidden=n!==4;
     ['st1','st2','st3','st4'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
@@ -289,23 +291,27 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     nom:function(v){return v.length>=2||'Indiquez votre nom.';},
     phone:function(v){return /^[+0-9 ().\/-]{8,20}$/.test(v)||'Numéro de téléphone invalide.';},
     email:function(v){return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v)||'Adresse e-mail invalide.';},
-    address:function(v){
-      if(v.length<6)return 'La rue, le NPA et la ville, pour qu\'on vous trouve.';
-      // Le remplissage automatique du téléphone ne met souvent que la rue et le numéro.
-      var t=v.replace(/[\s,.;]+$/,''),sansVille=!/\b\d{4,5}\b/.test(t)&&t.indexOf(',')<0&&/\d+\s?[a-z]?$/i.test(t);
-      return !sansVille||'Ajoutez le NPA et la ville, par exemple « '+t+', 2300 La Chaux-de-Fonds ».';
-    }
+    address:function(v){return v.length>=3||'La rue et le numéro, s\'il vous plaît.';},
+    npa:function(v){return /^([1-9]\d{3}|\d{5})$/.test(v)||'Le code postal, par exemple 2000.';},// 5 chiffres : France voisine
+    ville:function(v){return /[a-zà-ÿ]{2}/i.test(v)||'La ville, s\'il vous plaît.';}
   };
   Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
+  // Adresse complète collée dans la rue (« Rue du Seyon 1, 2000 Neuchâtel ») : on range le code postal et la ville dans leurs champs.
+  f1.elements.address.addEventListener('change',function(){
+    var m=this.value.trim().match(/^(.*\S)[\s,]+(\d{4,5})\s+(\D{2,50})$/),npa=f1.elements.npa,ville=f1.elements.ville;
+    if(!m||(npa.value.trim()&&npa.value.trim()!==m[2]))return;
+    this.value=m[1].replace(/[\s,]+$/,'');npa.value=m[2];if(!ville.value.trim())ville.value=m[3].replace(/,.*$/,'').trim();
+    setMsg('npa','');setMsg('ville','');
+  });
   // Le message s'efface dès que la saisie est bonne : sinon il disparaissait au clic sur « Continuer », le bouton bougeait et le clic était perdu.
   f1.addEventListener('input',function(e){var k=e.target.name;if(rules[k]&&e.target.getAttribute('aria-invalid')&&rules[k](e.target.value.trim())===true)setMsg(k,'');});
   f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
   f1.addEventListener('focusin',function(){track('FormulaireCommence',SRC,true);});
   f1.addEventListener('click',function(e){if(e.target.name==='type')track('FormulaireCommence',SRC,true);});
-  var order=['restaurant','address','prenom','nom','phone','email'];
+  var order=['restaurant','address','npa','ville','prenom','nom','phone','email'];
   function checkA(){var ok=true,first=null;var type=f1.querySelector('input[name=type]:checked');
     if(!type){setMsg('type','Touchez ce que vous servez.');ok=false;first=f1.querySelector('input[name=type]');}
-    ['restaurant','address'].forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
+    ['restaurant','address','npa','ville'].forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
     if(!ok)first.focus();return ok;}
   document.getElementById('next1').addEventListener('click',function(){if(checkA()){track('Etape1Restaurant',{type:(f1.querySelector('input[name=type]:checked')||{}).value},true);step(2);setTimeout(function(){f1.elements.prenom.focus({preventScroll:true});},50);}});
   document.getElementById('back1').addEventListener('click',function(){step(1);});
@@ -314,7 +320,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     var i=order.indexOf(e.target.name);if(i<0)return;
     e.preventDefault();
     var r=rules[e.target.name](e.target.value.trim());setMsg(e.target.name,r===true?'':r);
-    if(e.target.name==='address'){document.getElementById('next1').click();return;}
+    if(e.target.name==='ville'){document.getElementById('next1').click();return;}
     if(i<order.length-1)f1.elements[order[i+1]].focus();else f1.requestSubmit?f1.requestSubmit():f1.dispatchEvent(new Event('submit',{cancelable:true}));
   });
   f1.elements.email.setAttribute('enterkeyhint','go');
@@ -325,6 +331,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     Object.keys(rules).forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
     if(!ok){if(first&&A_FIELDS.indexOf(first.name)>=0)step(1);else step(2);first.focus();return;}
     data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
+    data.address+=', '+f1.elements.npa.value.trim()+' '+f1.elements.ville.value.trim();// l'adresse complète part à la vérification
     if(addr!==data.address){addr=data.address;cache={};weekStart=null;autoNext=true;sel={date:null,time:null};}// les créneaux dépendent du trajet
     track('Lead',SRC);
     step(3);if(!weekStart){weekStart=monday(today());loadWeek();}
