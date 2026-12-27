@@ -66,15 +66,22 @@ section{padding:112px 0}
 .dark .lead{color:var(--on-dark-2)}
 .head{margin-bottom:48px}
 /* Buttons: respond on press */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--violet);color:#fff;font:700 1.0625rem/1 var(--font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:transform .45s var(--spring),background .2s,box-shadow .45s var(--spring);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 24px -8px rgba(117,86,255,.6);-webkit-tap-highlight-color:transparent}
-.btn:hover{color:#fff;background:#8468ff;transform:translateY(-1px)}
-.btn:active{transform:scale(.97);transition:transform .1s ease-out}
-.btn.ghost{background:rgba(255,247,222,.08);color:var(--on-dark);box-shadow:inset 0 0 0 1px var(--line-d)}
-.btn.ghost:hover{background:rgba(255,247,222,.14)}
-.btn.sm{min-height:40px;padding:0 18px;font-size:.9375rem}
+/* Boutons : 52 px dans la page, 44 px dans les barres. Mêmes valeurs que le formulaire (reserver.html) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--violet);color:#fff;font:700 1rem/1.2 var(--font);letter-spacing:-.01em;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .45s var(--spring),background .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{color:#fff;background:#6243f0}
+.btn:active{transform:scale(.98);transition:transform .1s ease-out}
+.btn.ghost{background:rgba(255,247,222,.08);color:var(--on-dark);font-weight:600;box-shadow:inset 0 0 0 1px var(--line-d)}
+.btn.ghost:hover{background:rgba(255,247,222,.16)}
+.btn.sm{min-height:44px;padding:0 18px;border-radius:999px;font-size:.9375rem}
+/* Icônes dessinées (les flèches en texte changent de taille et de hauteur selon le téléphone) */
+.i-next::after,.i-prev::before,.i-play::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.i-prev::before{transform:scaleX(-1)}
+.i-play::before{width:14px;height:14px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E")}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--violet-l);outline-offset:3px}
 /* Floating glass nav */
-.nav{position:fixed;top:12px;left:50%;z-index:50;width:min(1120px,calc(100% - 24px));transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(33,22,52,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 32px -12px rgba(20,12,36,.5);color:var(--on-dark)}
+.nav{position:fixed;top:12px;left:50%;z-index:50;width:min(1120px,calc(100% - 24px));transform:translateX(-50%);transition:transform .45s var(--spring),visibility .45s;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(33,22,52,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 32px -12px rgba(20,12,36,.5);color:var(--on-dark)}
+/* Téléphone et tablette : la barre se range pendant qu'on remplit le formulaire, pour ne pas cacher les champs */
+@media (max-width:980px){.nav.tuck{transform:translate(-50%,calc(-100% - 24px));visibility:hidden}}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--on-dark)}
 .logo:hover{color:var(--on-dark)}
 .logo i{position:relative;width:34px;height:34px;border-radius:10px;background:var(--violet);display:flex;align-items:center;justify-content:center;font:normal 800 20px var(--font);color:#fff}
@@ -186,7 +193,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .gallery figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:var(--r-m);background:rgba(33,22,52,.55);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);color:#fff;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em}
 .gallery figcaption span{display:block;font-weight:400;font-size:.875rem;color:rgba(255,255,255,.8)}
 .gal-nav{display:flex;gap:8px}
-.gal-nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:1.25rem;cursor:pointer;transition:transform .45s var(--spring)}
+.gal-nav button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:1.25rem;cursor:pointer;transition:transform .45s var(--spring)}
 .gal-nav button:active{transform:scale(.92);transition:transform .1s ease-out}
 .row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 /* Network strip */
@@ -205,7 +212,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .book ol{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:16px}
 .book ol li{display:flex;gap:14px;color:var(--on-dark-2)}
 .book ol b{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,247,222,.1);color:var(--on-dark);display:flex;align-items:center;justify-content:center;font-size:.9375rem}
-.book .btn{width:100%;min-height:60px;font-size:1.125rem}
+.book .btn,.result .btn{width:100%}
+.result .btn,.result .btn:hover{color:#fff}
 .badges{margin-top:16px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:.9375rem;font-weight:600;color:var(--on-dark)}
 .legal{margin-top:12px;font-size:.8125rem;color:var(--on-dark-2);text-align:center}
 .legal a{color:var(--on-dark)}
@@ -279,7 +287,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 @media (max-width:980px){.menu-btn{display:inline-flex}}
 @media (max-width:560px){.nav .hclock{display:none}.nav .end{gap:8px}}
 @media (max-width:389px){.nav .end .btn{padding:0 14px;font-size:.875rem}.ticket{right:22px;width:calc(100% - 44px)}.paper{padding-left:16px;padding-right:16px;font-size:.875rem}.paper .t-total{font-size:.9375rem}}
-@media (max-width:359px){.paper{font-size:.8125rem}.paper li a{gap:6px}.menu-btn{padding:0 12px}.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:359px){.btn:not(.sm){padding:0 12px;font-size:.9375rem}.btn.i-next::after{display:none}.paper{font-size:.8125rem}.paper li a{gap:6px}.menu-btn{padding:0 12px}.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (min-width:981px){.ticket,.scrim{display:none}}
 @media (max-width:980px){
   .hero-grid,.how,.offer,.roi-grid,.book-grid{grid-template-columns:1fr}
@@ -301,7 +309,8 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
   .logo b{display:none}
   .hclock{font-size:.875rem;min-width:50px}
   .card,.sliders,.result{padding:24px}
-  .bar{padding-left:16px}.bar .txt{font-size:.8125rem}
+  .bar{padding-left:16px}.bar .txt{font-size:.8125rem;line-height:1.35}.bar .btn{padding:0 16px}
+  .hero .actions .btn,.offer .btn,p.r>.btn{width:100%}
   .steps li{grid-template-columns:44px 1fr;padding:18px}
   .hide-s{display:none}
 }
@@ -404,8 +413,8 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <h1 class="r" style="--d:.1s"><span class="h1-kw">Borne de commande pour restaurants</span>L'heure de pointe, <em>sans la file.</em></h1>
 <p class="sub r" style="--d:.15s">KioskPOS est la borne de commande pensée pour les fast-foods, snacks et cafés de toute la Suisse. Vos clients commandent et paient eux-mêmes, en TWINT ou par carte, et la commande part directement en cuisine.</p>
 <div class="actions r" style="--d:.2s">
-<a class="btn" href="#demo">Réserver ma démo gratuite →</a>
-<button class="btn ghost" type="button" id="open-film">▶ Voir le film (1 min)</button>
+<a class="btn i-next" href="#demo">Réserver ma démo gratuite</a>
+<button class="btn ghost i-play" type="button" id="open-film">Voir le film (1 min)</button>
 </div>
 <p class="note r" style="--d:.25s">On vient chez vous avec la borne : 45 minutes, sans engagement.</p>
 </div>
@@ -517,7 +526,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <p class="lead">Votre restaurant équipé pour prendre les commandes, encaisser et transmettre directement en cuisine.</p>
 <p class="price"><b>CHF 1'999.–</b><span>au lieu de <s>CHF 4'400.–</s></span></p>
 <p class="pills"><span class="save">Vous économisez CHF 2'401.–</span><span>Réservé aux 50 premières commandes</span><span>Jusqu'au 31 décembre 2026</span></p>
-<a class="btn" href="#demo">Réserver ma démo gratuite →</a>
+<a class="btn i-next" href="#demo">Réserver ma démo gratuite</a>
 <p class="small">Programmation de votre carte et installation sur place : CHF 380, une seule fois. On vous explique tout pendant la démo.</p>
 </div>
 <img src="/img/produit-curtis.jpg" alt="Borne de commande installée chez Curtis à Courtelary" loading="lazy">
@@ -550,7 +559,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <div><span>Commandes en plus</span><strong id="r-orders">CHF 0.–</strong></div>
 <div><span>Suppléments</span><strong id="r-extras">CHF 0.–</strong></div>
 </div>
-<p style="margin-top:24px"><a href="#demo">Vérifier ce calcul pendant la démo →</a></p>
+<p style="margin-top:24px"><a class="btn i-next" href="#demo">Vérifier ce calcul en démo</a></p>
 <p class="fine">Simulation basée uniquement sur les chiffres que vous entrez. Les valeurs de départ sont des exemples, pas des résultats mesurés. Ce n'est pas une garantie.</p>
 </div>
 </div>
@@ -573,7 +582,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 <h2 class="r">Ce n'est pas un film. <em>C'est déjà leur quotidien.</em></h2>
 <p class="lead r">De Neuchâtel à Lausanne, des pizzerias, snacks et fast-foods utilisent déjà la borne de commande KioskPOS : Pizza'Fun, Big Boss Snack Bar, Curtis, Krousty et Giga Tacos.</p>
 </div>
-<div class="gal-nav r"><button type="button" data-dir="-1" aria-label="Installation précédente">←</button><button type="button" data-dir="1" aria-label="Installation suivante">→</button></div>
+<div class="gal-nav r"><button class="i-prev" type="button" data-dir="-1" aria-label="Installation précédente"></button><button class="i-next" type="button" data-dir="1" aria-label="Installation suivante"></button></div>
 </div>
 <div class="gallery r" id="gallery" tabindex="0" aria-label="Installations, faire défiler horizontalement">
 <figure><img src="/img/pizzafun.jpg" alt="Borne de commande chez Pizza'Fun à Neuchâtel" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
@@ -749,6 +758,11 @@ if(document.readyState==='complete')setTimeout(go,300);else addEventListener('lo
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.kp)return;
 if(e.data.kp==='h'&&e.data.h>200)f.style.height=Math.ceil(e.data.h)+'px';
 if(e.data.kp==='step'){var t=f.getBoundingClientRect().top;if(t<80||t>innerHeight*.5)scrollTo({top:scrollY+t-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}});})();
+
+// Range la barre du haut tant que le formulaire passe dessous (l'effet est limité au téléphone et à la tablette, en CSS)
+(function(){var f=document.getElementById('bookFrame'),nav=document.querySelector('.nav'),btn=document.getElementById('menuBtn'),busy=false;if(!f||!nav)return;
+function upd(){busy=false;var r=f.getBoundingClientRect();nav.classList.toggle('tuck',r.top<76&&r.bottom>76&&!(btn&&btn.getAttribute('aria-expanded')==='true'));}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
 
 // Menu mobile : le ticket s'imprime ligne par ligne à l'ouverture, puis se détache à la fermeture
 (function(){var btn=document.getElementById('menuBtn'),box=document.getElementById('ticket'),scrim=document.getElementById('scrim');if(!btn||!box)return;
