@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://www.kioskpos.ch/it/reserver">
+<link rel="alternate" hreflang="fr" href="https://www.kioskpos.ch/reserver">
+<link rel="alternate" hreflang="es" href="https://www.kioskpos.ch/es/reserver">
+<link rel="alternate" hreflang="it" href="https://www.kioskpos.ch/it/reserver">
+<link rel="alternate" hreflang="tr" href="https://www.kioskpos.ch/tr/reserver">
+<link rel="alternate" hreflang="x-default" href="https://www.kioskpos.ch/reserver">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Prenotate la vostra demo gratuita del totem per ordinare KioskPOS, direttamente nel vostro ristorante.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_CH">
+<meta property="og:site_name" content="KioskPOS">
+<meta property="og:url" content="https://www.kioskpos.ch/it/reserver">
+<meta property="og:title" content="Prenotate la vostra demo gratuita | KioskPOS">
+<meta property="og:description" content="Guardate il totem in azione da voi. Scegliete l'orario online.">
+<meta property="og:image" content="https://www.kioskpos.ch/img/partage-kioskpos-it.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Totem per ordinare KioskPOS in un ristorante. L'ora di punta, senza la fila.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kioskpos.ch/img/partage-kioskpos-it.jpg">
+<link rel="icon" href="/kioskpos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
+<meta name="theme-color" content="#211634">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap"></noscript>
+<script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.className+=" embed";</script>
+<title>Guardate il totem in azione da voi · KioskPOS</title>
+<style>
+:root{--plum:#211634;--plum-2:#2c1f45;--butter:#FFEEBD;--card:#FFFDF6;--violet:#7556FF;--violet-l:#A895FF;--link:#5a3fd9;--ink:#211634;--ink-2:#4a3d63;--on-dark:#FFF7DE;--on-dark-2:#cfc3e6;--line:rgba(33,22,52,.14);--err:#b42318;--ok:#1f7a3f;--font:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;--ctl:52px;--ctl-r:14px;--spring:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--butter);color:var(--ink);font:400 1.0625rem/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.nav{position:sticky;top:12px;z-index:10;width:min(1000px,calc(100% - 24px));margin:12px auto 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(33,22,52,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--on-dark)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--on-dark)}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--violet);display:flex;align-items:center;justify-content:center;font:normal 800 18px var(--font);color:#fff}
+.logo b{font-weight:400;font-size:1.0625rem;letter-spacing:-.02em}.logo b span{font-weight:800;color:var(--violet-l)}
+.nav .back{margin-left:auto;padding:8px 14px;border-radius:999px;color:var(--on-dark-2);text-decoration:none;font-size:.9375rem}
+.nav .back:hover{background:rgba(255,247,222,.08);color:var(--on-dark)}
+main{width:min(1000px,calc(100% - 24px));margin:32px auto 64px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+h1{margin:0;font-size:clamp(2rem,5vw,3.25rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;font-weight:300;opacity:.72}
+.intro{margin:12px 0 0;color:var(--ink-2);max-width:560px}
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(33,22,52,.07);font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.steps li b{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:rgba(33,22,52,.12);font-size:.75rem}
+.steps li[aria-current="step"]{background:var(--plum);color:var(--on-dark)}
+.steps li[aria-current="step"] b{background:var(--violet);color:#fff}
+.steps li.done b{background:var(--violet);color:#fff}
+.panel{background:var(--card);border-radius:28px;padding:36px;box-shadow:inset 0 0 0 1px var(--line);animation:in .5s var(--spring)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.f{position:relative;display:grid;gap:6px;align-content:start}
+.fl{position:relative}
+.fl input,.fl textarea{font:inherit;font-size:1.0625rem;color:var(--ink);width:100%;height:var(--ctl);padding:22px 16px 6px;border-radius:var(--ctl-r);border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fl textarea{height:auto;min-height:104px;padding-top:26px;resize:vertical;line-height:1.45}
+.fl label{position:absolute;left:16px;top:13px;font-size:1.0625rem;color:var(--ink-2);pointer-events:none;transform-origin:left top;transition:transform .35s var(--spring),color .2s;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{transform:translateY(-8px) scale(.75);color:var(--link);font-weight:600}
+.fl input:not(:focus):not(:placeholder-shown)+label,.fl textarea:not(:focus):not(:placeholder-shown)+label{color:var(--ink-2)}
+.fl input:focus,.fl textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--violet)}
+.fl input::placeholder,.fl textarea::placeholder{color:transparent}
+.fl input:focus::placeholder,.fl textarea:focus::placeholder{color:rgba(74,61,99,.55)}
+.f.bad .fl input{box-shadow:inset 0 0 0 2px var(--err)}
+.f.bad .fl label{color:var(--err)}
+.hint{font-size:.8125rem;color:var(--ink-2);padding-left:16px}
+.msg{min-height:0;padding-left:16px;font-size:.875rem;font-weight:500;color:var(--err)}
+fieldset{border:0;margin:0;padding:0}
+.legend2{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px}
+legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px;padding:0}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types label{position:relative}
+.types input{position:absolute;opacity:0;inset:0;min-height:0;pointer-events:none}
+.types span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.9375rem;cursor:pointer;transition:background .2s,box-shadow .2s,transform .4s var(--spring)}
+.types input:checked+span{background:var(--plum);color:var(--on-dark);box-shadow:none}
+.types input:focus-visible+span{outline:3px solid var(--violet-l);outline-offset:2px}
+.types label:active span{transform:scale(.96);transition:transform .1s ease-out}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Boutons : même hauteur et même arrondi que les champs ; l'action principale prend la place, le retour reste discret */
+.actions{display:flex;gap:10px;align-items:center;margin-top:24px}
+.actions .note{margin:0 auto 0 0}
+.actions .btn:not(.ghost){margin-left:auto;min-width:220px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--ctl);padding:0 22px;border-radius:var(--ctl-r);border:0;background:var(--violet);color:#fff;font:700 1rem/1.2 var(--font);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .45s var(--spring),background .2s,opacity .2s}
+.btn:hover{background:#6243f0;color:#fff}
+.btn:active{transform:scale(.98);transition:transform .1s ease-out}
+.btn[disabled]{background:rgba(33,22,52,.1);color:var(--ink-2);cursor:not-allowed}
+.btn.ghost{padding:0 18px;background:transparent;color:var(--ink-2);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(33,22,52,.05);color:var(--ink)}
+.btn:focus-visible,.icon:focus-visible,.day:focus-visible,.slot:focus-visible{outline:3px solid var(--violet-l);outline-offset:2px}
+/* Icônes dessinées (les flèches en texte changent de taille et de hauteur selon le téléphone) */
+.i-next::after,.i-prev::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.i-prev::before{transform:scaleX(-1)}
+.note{font-size:.875rem;color:var(--ink-2)}
+/* Calendar */
+.cal{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.week{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.week strong{font-size:1.0625rem}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:1.125rem;cursor:pointer;color:var(--ink);transition:transform .45s var(--spring)}
+.icon:active{transform:scale(.92);transition:transform .1s ease-out}
+.icon[disabled]{opacity:.35;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.day{display:grid;gap:2px;justify-items:center;padding:10px 4px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);cursor:pointer;transition:background .2s,transform .4s var(--spring)}
+.day small{font-size:.75rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.day b{font-size:1.375rem;letter-spacing:-.02em}
+.day i{font-style:normal;font-size:.75rem;color:var(--link);font-weight:600}
+.day:active{transform:scale(.95);transition:transform .1s ease-out}
+.day[aria-pressed="true"]{background:var(--plum);color:var(--on-dark);box-shadow:none}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] i{color:var(--on-dark-2)}
+.day[disabled]{opacity:.4;cursor:not-allowed;background:transparent}
+.times h3{margin:0 0 12px;font-size:1rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot{min-height:44px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:600 1rem var(--font);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,transform .4s var(--spring)}
+.slot:hover{box-shadow:inset 0 0 0 2px var(--violet)}
+.slot:active{transform:scale(.95);transition:transform .1s ease-out}
+.slot[aria-pressed="true"]{background:var(--violet);color:#fff;box-shadow:none}
+.empty{padding:20px;border-radius:16px;background:rgba(33,22,52,.05);color:var(--ink-2);font-size:.9375rem}
+.skeleton{height:44px;border-radius:12px;background:linear-gradient(90deg,rgba(33,22,52,.06),rgba(33,22,52,.12),rgba(33,22,52,.06));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.recap{margin-top:24px;padding:20px 24px;border-radius:20px;background:var(--plum);color:var(--on-dark);display:grid;gap:6px}
+.recap .k{font-size:.8125rem;color:var(--on-dark-2);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.recap .t{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.recap .s{font-size:.875rem;color:var(--on-dark-2)}
+.alert{margin-top:16px;padding:14px 18px;border-radius:14px;background:#fde8e6;color:var(--err);font-weight:600;font-size:.9375rem}
+/* Done */
+.done{text-align:center;padding:56px 24px}
+.check{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;animation:pop .6s var(--spring)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.done h2{margin:0 0 10px;font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.03em}
+.done p{color:var(--ink-2);max-width:480px;margin:0 auto 8px}
+.done .when{display:inline-block;margin:16px 0 24px;padding:12px 20px;border-radius:999px;background:var(--plum);color:var(--on-dark);font-weight:700}
+/* Intégré dans la page d'accueil (iframe ?embed=1) */
+.embed body{background:transparent}
+.embed .nav,.embed .top>div:first-child,.embed .done .btn.ghost{display:none}
+.embed main{width:100%;margin:0;padding:0 2px 32px}
+.embed .top{justify-content:flex-start;margin-bottom:14px}
+.embed .panel{box-shadow:0 1px 0 rgba(33,22,52,.04),0 24px 48px -24px rgba(33,22,52,.25),inset 0 0 0 1px var(--line)}
+@media (max-width:760px){
+  .cal{grid-template-columns:1fr}
+  .grid>.f:not(.half),.grid>.full{grid-column:1/-1}
+  .panel{padding:24px 18px;border-radius:24px}
+  .steps li span{display:none}
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .actions .btn:not(.ghost){flex:1 1 auto;min-width:0}
+  .actions.solo{flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .actions.solo .note{margin:0;text-align:center}
+  .actions.solo .btn{flex:none;width:100%}
+  .done .btn{width:100%}
+  .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .types label:last-child{grid-column:1/-1}
+  .types span{display:flex;justify-content:center;text-align:center;padding:4px 8px;line-height:1.2}
+  .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:319px){.btn,.btn.ghost{padding:0 12px;font-size:.9375rem}.actions .btn::before,.actions:not(.solo) .btn::after{display:none}.types span{font-size:.875rem}}
+@media (min-width:480px){.embed .steps li span{display:inline}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--plum);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Choix de la langue */
+.lang{position:relative;flex:none}
+.lang summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;color:var(--on-dark);font:600 .9375rem/1 var(--font);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{background:rgba(255,247,222,.12)}
+.lang summary:focus-visible{outline:3px solid var(--violet-l);outline-offset:-2px}
+.lang summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lang ul{position:absolute;top:calc(100% + 14px);right:0;z-index:3;min-width:168px;margin:0;padding:6px;list-style:none;border-radius:18px;background:var(--plum);box-shadow:inset 0 0 0 1px rgba(255,247,222,.14),0 20px 40px -16px rgba(15,9,25,.7)}
+@media (max-width:560px){.lang ul{right:auto;left:50%;transform:translateX(-50%)}}
+.lang a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--on-dark);font-size:1rem;font-weight:500;text-decoration:none}
+.lang a:hover{background:rgba(255,247,222,.1);color:var(--on-dark)}
+.lang a[aria-current]{color:var(--violet-l);font-weight:700}
+.nav .lang{margin-left:auto}.nav .lang+.back{margin-left:0}
+@media (max-width:389px){.nav .back{padding:8px 8px;font-size:.875rem}}
+</style>
+<script src="/js/source.js"></script>
+<script src="/js/meta-pixel.js" defer></script>
+<script src="/js/google-tag.js" defer></script>
+<script src="/js/tiktok-pixel.js" defer></script>
+</head>
+<body>
+<nav class="nav" aria-label="Navigazione">
+<a class="logo" href="/it" aria-label="KioskPOS, pagina iniziale"><i>K</i><b>Kiosk<span>POS</span></b></a>
+<details class="lang"><summary aria-label="Cambiare lingua">IT</summary><ul><li><a href="/reserver" lang="fr" hreflang="fr">Français</a></li><li><a href="/es/reserver" lang="es" hreflang="es">Español</a></li><li><a href="/it/reserver" lang="it" hreflang="it" aria-current="true">Italiano</a></li><li><a href="/tr/reserver" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
+<a class="back" href="/it">← Torna al sito</a>
+</nav>
+
+<main>
+<div class="top">
+<div>
+<h1>Guardate il totem in azione <em>da voi.</em></h1>
+<p class="intro">Veniamo con il totem e lo provate come i vostri clienti. 45 minuti, gratis, senza impegno. Prenotato in 1 minuto.</p>
+</div>
+<ol class="steps" aria-label="Passaggi">
+<li id="st1" aria-current="step"><b>1</b><span>Il ristorante</span></li>
+<li id="st2"><b>2</b><span>I vostri dati</span></li>
+<li id="st3"><b>3</b><span>L'orario</span></li>
+<li id="st4"><b>4</b><span>Confermato</span></li>
+</ol>
+</div>
+
+<!-- ÉTAPE 1 -->
+<form class="panel" id="step1" novalidate>
+<div id="p1a">
+<fieldset class="full" id="f-type" style="margin-bottom:22px">
+<legend>Che cosa servite?</legend>
+<div class="types">
+<label><input type="radio" name="type" value="Fast-food" required><span>Fast food</span></label>
+<label><input type="radio" name="type" value="Snack / kebab"><span>Kebab / snack bar</span></label>
+<label><input type="radio" name="type" value="Burger"><span>Hamburger</span></label>
+<label><input type="radio" name="type" value="Pizzeria"><span>Pizza</span></label>
+<label><input type="radio" name="type" value="Café / boulangerie"><span>Caffè / panetteria</span></label>
+<label><input type="radio" name="type" value="Restaurant"><span>Ristorante</span></label>
+<label><input type="radio" name="type" value="Autre"><span>Altro</span></label>
+</div>
+<p class="msg" data-for="type"></p>
+</fieldset>
+<div class="grid">
+<div class="f full"><div class="fl"><input id="i-restaurant" name="restaurant" placeholder="Pizza Napoli" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required maxlength="100"><label for="i-restaurant">Il nome del vostro ristorante</label></div><span class="msg" data-for="restaurant" aria-live="polite"></span></div>
+<div class="f full"><div class="fl"><input id="i-address" name="address" placeholder="Rue du Seyon 1" autocomplete="address-line1" autocapitalize="words" enterkeyhint="next" required maxlength="90" aria-describedby="h-address"><label for="i-address">Via e numero</label></div><span class="hint" id="h-address">È qui che veniamo a mostrarvi il totem.</span><span class="msg" data-for="address" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-npa" name="npa" placeholder="2000" inputmode="numeric" autocomplete="postal-code" enterkeyhint="next" required maxlength="8"><label for="i-npa">NPA / CAP</label></div><span class="msg" data-for="npa" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-ville" name="ville" placeholder="Neuchâtel" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" required maxlength="50"><label for="i-ville">Località</label></div><span class="msg" data-for="ville" aria-live="polite"></span></div>
+</div>
+<div class="actions solo">
+<p class="note">Passo 1 di 4 · meno di un minuto in tutto.</p>
+<button class="btn i-next" type="button" id="next1">Continua</button>
+</div>
+</div>
+<div id="p1b" hidden>
+<p class="legend2">Chi dobbiamo chiamare per confermare?</p>
+<div class="grid">
+<div class="f half"><div class="fl"><input id="i-prenom" name="prenom" placeholder="Nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required maxlength="60"><label for="i-prenom">Il vostro nome</label></div><span class="msg" data-for="prenom" aria-live="polite"></span></div>
+<div class="f half"><div class="fl"><input id="i-nom" name="nom" placeholder="Cognome" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required maxlength="60"><label for="i-nom">Il vostro cognome</label></div><span class="msg" data-for="nom" aria-live="polite"></span></div>
+<div class="f"><div class="fl"><input id="i-phone" name="phone" placeholder="079 123 45 67" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required maxlength="20"><label for="i-phone">Il vostro cellulare</label></div><span class="msg" data-for="phone" aria-live="polite"></span></div>
+<div class="f"><div class="fl"><input id="i-email" name="email" placeholder="nom@restaurant.ch" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required maxlength="120"><label for="i-email">La vostra e-mail, per la conferma</label></div><span class="msg" data-for="email" aria-live="polite"></span></div>
+<div class="f full"><div class="fl"><textarea id="i-message" name="message" maxlength="600" placeholder="La cassa attuale, gli orari, le domande…" enterkeyhint="done"></textarea><label for="i-message">Una domanda? (facoltativo)</label></div></div>
+<label class="hp" aria-hidden="true">Non compilare<input name="website" tabindex="-1" autocomplete="off"></label>
+</div>
+<div class="actions">
+<button class="btn ghost i-prev" type="button" id="back1">Indietro</button>
+<button class="btn i-next" type="submit">Vedi gli orari</button>
+</div>
+<p class="note" style="margin-top:14px">I vostri dati servono solo a organizzare la demo. <a hreflang="fr" href="/kioskpos/confidentialite">Privacy (in francese)</a></p>
+</div>
+</form>
+
+<!-- ÉTAPE 2 -->
+<section class="panel" id="step2" hidden aria-labelledby="t2">
+<h2 id="t2" class="hp">Data e ora</h2>
+<div class="cal">
+<div>
+<div class="week"><button class="icon i-prev" type="button" id="prev" aria-label="Settimana precedente"></button><strong id="wk" aria-live="polite"></strong><button class="icon i-next" type="button" id="next" aria-label="Settimana successiva"></button></div>
+<div class="days" id="days" role="group" aria-label="Giorni"></div>
+<p class="note" style="margin-top:12px">Demo dal lunedì al sabato. Gli orari indicati sono quelli di inizio della demo da voi.</p>
+</div>
+<div class="times">
+<h3 id="dayTitle">Scegliete un giorno</h3>
+<div class="slots" id="slots" role="group" aria-label="Orari disponibili"></div>
+</div>
+</div>
+<div class="recap" id="recap" hidden><span class="k">La vostra demo</span><span class="t" id="recapT"></span><span class="s" id="recapS"></span></div>
+<div class="alert" id="err2" role="alert" hidden></div>
+<div class="actions">
+<button class="btn ghost i-prev" type="button" id="back">Indietro</button>
+<button class="btn" type="button" id="confirm" disabled>Voglio la mia demo</button>
+</div>
+</section>
+
+<!-- ÉTAPE 3 -->
+<section class="panel done" id="step3" hidden aria-live="polite">
+<div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2>Prenotato.</h2>
+<p>Grazie <span id="dName"></span>. Veniamo da <span id="dResto"></span>:</p>
+<span class="when" id="dWhen"></span>
+<p>Un'e-mail di conferma è stata inviata a <strong id="dMail"></strong>. Per cambiare orario, rispondete a quell'e-mail o scrivete a <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>.</p>
+<p style="margin-top:24px"><a class="btn ghost" href="/it">Torna al sito</a></p>
+</section>
+</main>
+
+<script>
+(function(){
+  var EMBED=document.documentElement.classList.contains('embed')&&parent!==window;
+  if(EMBED){
+    document.querySelectorAll('a[href^="/"]').forEach(function(a){a.target='_top';});
+    var sendH=function(){parent.postMessage({kp:'h',h:document.querySelector('main').offsetHeight},location.origin);};
+    if('ResizeObserver' in window)new ResizeObserver(sendH).observe(document.querySelector('main'));
+    addEventListener('load',sendH);sendH();
+  }
+  // Suivi des étapes (Meta, et Google Ads et TikTok pour Lead et Schedule) : chaque étape n'est comptée qu'une fois par visite.
+  var sent={};
+  function track(name,params,custom){if(sent[name])return;sent[name]=1;
+    if(!custom&&window.kpGoogle)kpGoogle(name);
+    if(!custom&&window.kpTikTok)kpTikTok(name);
+    var go=function(){if(!window.fbq)return;if(custom)fbq('trackCustom',name,params||{});else fbq('track',name,params||{});};
+    if(window.fbq)go();else addEventListener('DOMContentLoaded',go);}
+  var LANG=document.documentElement.lang;
+  var SRC={source:EMBED?'page':'reserver'};
+  track('FormulaireVu',SRC,true);
+  var DAYS=['dom','lun','mar','mer','gio','ven','sab'];
+  var MONTHS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var f1=document.getElementById('step1'),s2=document.getElementById('step2'),s3=document.getElementById('step3');
+  var data={},sel={date:null,time:null},cache={},weekStart=null,last=null,autoNext=true,addr=null;
+
+  function iso(d){return d.toISOString().slice(0,10);}
+  function parse(s){var p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]));}
+  function add(s,n){var d=parse(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
+  function monday(s){var d=parse(s),w=d.getUTCDay();return add(s,w===0?1:1-w);}
+  function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich'}).format(new Date());}
+  function frLong(s){return new Intl.DateTimeFormat('it-CH',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(parse(s)).replace(',','');}
+  var pA=document.getElementById('p1a'),pB=document.getElementById('p1b'),A_FIELDS=['type','restaurant','address','npa','ville'];
+  function step(n){
+    f1.hidden=n>2;pA.hidden=n!==1;pB.hidden=n!==2;s2.hidden=n!==3;s3.hidden=n!==4;
+    ['st1','st2','st3','st4'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+    if(EMBED)parent.postMessage({kp:'step',n:n},location.origin);else window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function setMsg(name,text){
+    var m=document.querySelector('.msg[data-for="'+name+'"]');if(m)m.textContent=text||'';
+    var inp=f1.elements[name];var wrap=inp&&inp.closest&&inp.closest('.f');if(inp&&inp.setAttribute){if(text)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid');}if(wrap)wrap.classList.toggle('bad',!!text);
+  }
+  // --- Étape 1 : validation sur place ---
+  var rules={
+    restaurant:function(v){return v.length>=2||'Indicate il nome del vostro ristorante.';},
+    prenom:function(v){return v.length>=2||'Indicate il vostro nome.';},
+    nom:function(v){return v.length>=2||'Indicate il vostro cognome.';},
+    phone:function(v){return /^[+0-9 ().\/-]{8,20}$/.test(v)||'Numero di telefono non valido.';},
+    email:function(v){return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v)||'Indirizzo e-mail non valido.';},
+    address:function(v){return v.length>=3||'Indicate la via e il numero.';},
+    npa:function(v){return /^([1-9]\d{3}|\d{5})$/.test(v)||'Il NPA, per esempio 2000.';},// 5 chiffres : France voisine
+    ville:function(v){return /[a-zà-ÿ]{2}/i.test(v)||'Indicate la località.';}
+  };
+  Object.keys(rules).forEach(function(k){f1.elements[k].addEventListener('blur',function(){var r=rules[k](this.value.trim());setMsg(k,r===true?'':r);});});
+  // Adresse complète collée dans la rue (« Rue du Seyon 1, 2000 Neuchâtel ») : on range le code postal et la ville dans leurs champs.
+  f1.elements.address.addEventListener('change',function(){
+    var m=this.value.trim().match(/^(.*\S)[\s,]+(\d{4,5})\s+(\D{2,50})$/),npa=f1.elements.npa,ville=f1.elements.ville;
+    if(!m||(npa.value.trim()&&npa.value.trim()!==m[2]))return;
+    this.value=m[1].replace(/[\s,]+$/,'');npa.value=m[2];if(!ville.value.trim())ville.value=m[3].replace(/,.*$/,'').trim();
+    setMsg('npa','');setMsg('ville','');
+  });
+  // Le message s'efface dès que la saisie est bonne : sinon il disparaissait au clic sur « Continuer », le bouton bougeait et le clic était perdu.
+  f1.addEventListener('input',function(e){var k=e.target.name;if(rules[k]&&e.target.getAttribute('aria-invalid')&&rules[k](e.target.value.trim())===true)setMsg(k,'');});
+  f1.addEventListener('change',function(e){if(e.target.name==='type')setMsg('type','');});
+  f1.addEventListener('focusin',function(){track('FormulaireCommence',SRC,true);});
+  f1.addEventListener('click',function(e){if(e.target.name==='type')track('FormulaireCommence',SRC,true);});
+  var order=['restaurant','address','npa','ville','prenom','nom','phone','email'];
+  function checkA(){var ok=true,first=null;var type=f1.querySelector('input[name=type]:checked');
+    if(!type){setMsg('type','Toccate ciò che servite.');ok=false;first=f1.querySelector('input[name=type]');}
+    ['restaurant','address','npa','ville'].forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
+    if(!ok)first.focus();return ok;}
+  document.getElementById('next1').addEventListener('click',function(){if(checkA()){track('Etape1Restaurant',{type:(f1.querySelector('input[name=type]:checked')||{}).value},true);step(2);setTimeout(function(){f1.elements.prenom.focus({preventScroll:true});},50);}});
+  document.getElementById('back1').addEventListener('click',function(){step(1);});
+  f1.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.isComposing)return;
+    var i=order.indexOf(e.target.name);if(i<0)return;
+    e.preventDefault();
+    var r=rules[e.target.name](e.target.value.trim());setMsg(e.target.name,r===true?'':r);
+    if(e.target.name==='ville'){document.getElementById('next1').click();return;}
+    if(i<order.length-1)f1.elements[order[i+1]].focus();else f1.requestSubmit?f1.requestSubmit():f1.dispatchEvent(new Event('submit',{cancelable:true}));
+  });
+  f1.elements.email.setAttribute('enterkeyhint','go');
+  f1.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true,first=null;
+    var type=f1.querySelector('input[name=type]:checked');
+    if(!type){setMsg('type','Toccate ciò che servite.');ok=false;first=first||f1.querySelector('input[name=type]');}
+    Object.keys(rules).forEach(function(k){var r=rules[k](f1.elements[k].value.trim());setMsg(k,r===true?'':r);if(r!==true){ok=false;first=first||f1.elements[k];}});
+    if(!ok){if(first&&A_FIELDS.indexOf(first.name)>=0)step(1);else step(2);first.focus();return;}
+    data={type:type.value};['restaurant','prenom','nom','phone','email','address','message','website'].forEach(function(k){data[k]=f1.elements[k].value.trim();});
+    data.address+=', '+f1.elements.npa.value.trim()+' '+f1.elements.ville.value.trim();// l'adresse complète part à la vérification
+    if(addr!==data.address){addr=data.address;cache={};weekStart=null;autoNext=true;sel={date:null,time:null};}// les créneaux dépendent du trajet
+    track('Lead',SRC);
+    step(3);if(!weekStart){weekStart=monday(today());loadWeek();}
+  });
+  // --- Étape 2 : calendrier ---
+  var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots'),err=document.getElementById('err2'),confirmBtn=document.getElementById('confirm');
+  function showErr(t){err.textContent=t||'';err.hidden=!t;if(t){sent.ErreurReservation=0;track('ErreurReservation',{message:String(t).slice(0,90)},true);}}
+  function renderDays(slots){
+    daysEl.innerHTML='';
+    var a=parse(weekStart),b=parse(add(weekStart,5));
+    document.getElementById('wk').textContent=a.getUTCDate()+(a.getUTCMonth()!==b.getUTCMonth()?' '+MONTHS[a.getUTCMonth()]:'')+' – '+b.getUTCDate()+' '+MONTHS[b.getUTCMonth()];
+    for(var i=0;i<6;i++){
+      var d=add(weekStart,i),dt=parse(d),n=slots?(slots[d]||[]).length:0;
+      var btn=document.createElement('button');btn.type='button';btn.className='day';btn.dataset.date=d;
+      btn.setAttribute('aria-pressed',sel.date===d?'true':'false');
+      btn.disabled=!!slots&&!n;
+      btn.setAttribute('aria-label',frLong(d)+(slots?(n?', '+n+' '+(n>1?'orari liberi':'orario libero'):', completo'):''));
+      btn.innerHTML='<small>'+DAYS[dt.getUTCDay()]+'</small><b>'+dt.getUTCDate()+'</b><i>'+(slots?(n?n+' '+(n>1?'liberi':'libero'):'—'):'…')+'</i>';
+      btn.addEventListener('click',pickDay);daysEl.appendChild(btn);
+    }
+    document.getElementById('prev').disabled=weekStart<=monday(today());
+    document.getElementById('next').disabled=!!last&&add(weekStart,7)>last;
+  }
+  function loadWeek(){
+    showErr('');renderDays(null);
+    if(cache[weekStart]){after(cache[weekStart]);return;}
+    var ws=weekStart;
+    fetch('/api/slots?lang='+LANG+'&from='+ws+'&days=6&address='+encodeURIComponent(data.address||'')).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossibile leggere gli orari disponibili.');e.status=r.status;throw e;}return j;});})
+      .then(function(j){cache[ws]=j.slots;last=j.last||last;if(ws===weekStart)after(j.slots);})
+      .catch(function(e){renderDays({});
+        if(e.status===422){addr=null;step(1);setMsg('address',e.message);sent.AdresseRefusee=0;track('AdresseRefusee',{message:String(e.message).slice(0,90)},true);return;}
+        if(e.status===503||e.status===404){fallback();return;}
+        showErr(e.message+' Scriveteci a info@kioskpos.ch, vi richiamiamo noi.');});
+  }
+  function after(slots){
+    var any=Object.keys(slots).some(function(d){return slots[d].length;});
+    if(!any&&autoNext){autoNext=false;weekStart=add(weekStart,7);loadWeek();return;}
+    autoNext=false;
+    renderDays(slots);
+    if(!sel.date||!slots[sel.date]){var first=Object.keys(slots).sort().filter(function(d){return slots[d].length;})[0];if(first){sel.date=first;sel.time=null;renderDays(slots);}}
+    renderSlots();
+  }
+  // Tant que la connexion à Google Agenda n'est pas activée : réservation par l'agenda Google public
+  function fallback(){track('AgendaDeSecours',SRC,true);
+    s2.querySelector('.cal').hidden=true;document.getElementById('recap').hidden=true;confirmBtn.hidden=true;
+    err.hidden=false;err.style.background='rgba(117,86,255,.1)';err.style.color='var(--ink)';
+    err.innerHTML='La prenotazione diretta arriva molto presto. Nel frattempo scegliete un orario nella nostra agenda: vi richiamiamo per fissare la demo. <br><a class="btn i-next" style="margin-top:14px" href="https://calendar.app.google/1kMfaZzH8Siqfxij8" target="_blank" rel="noopener">Apri la nostra agenda</a>';
+  }
+  function pickDay(){sel.date=this.dataset.date;sel.time=null;renderDays(cache[weekStart]);renderSlots();}
+  function renderSlots(){
+    var list=(cache[weekStart]||{})[sel.date]||[];
+    slotsEl.innerHTML='';
+    document.getElementById('dayTitle').textContent=sel.date&&cache[weekStart]&&cache[weekStart][sel.date]?frLong(sel.date):'Scegliete un giorno';
+    if(!cache[weekStart]){for(var k=0;k<6;k++){var s=document.createElement('div');s.className='skeleton';slotsEl.appendChild(s);}}
+    else if(!list.length){var e=document.createElement('p');e.className='empty';e.textContent=Object.keys(cache[weekStart]).some(function(d){return cache[weekStart][d].length;})?'Scegliete un giorno con orari liberi.':'Nessun orario libero questa settimana. Guardate la settimana successiva.';slotsEl.appendChild(e);}
+    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t;b.setAttribute('aria-pressed',sel.time===t?'true':'false');b.addEventListener('click',function(){sel.time=t;renderSlots();track('CreneauChoisi',SRC,true);});slotsEl.appendChild(b);});
+    var ready=!!(sel.date&&sel.time);confirmBtn.disabled=!ready;
+    var recap=document.getElementById('recap');recap.hidden=!ready;
+    if(ready){document.getElementById('recapT').textContent=frLong(sel.date)+' alle '+sel.time;document.getElementById('recapS').textContent='45 minuti da '+data.restaurant+', '+data.address;}
+  }
+  document.getElementById('prev').addEventListener('click',function(){weekStart=add(weekStart,-7);sel.date=null;sel.time=null;loadWeek();});
+  document.getElementById('next').addEventListener('click',function(){weekStart=add(weekStart,7);sel.date=null;sel.time=null;loadWeek();});
+  document.getElementById('back').addEventListener('click',function(){step(2);});
+  confirmBtn.addEventListener('click',function(){
+    if(!sel.date||!sel.time)return;
+    confirmBtn.disabled=true;confirmBtn.textContent='Prenotazione…';showErr('');
+    var body=Object.assign({},data,{date:sel.date,time:sel.time,lang:LANG,source:window.kpSource?window.kpSource():'',origine:window.kpSourceData?window.kpSourceData():null});
+    fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {r:r,j:j};});})
+      .then(function(x){
+        if(x.r.ok){
+          document.getElementById('dName').textContent=data.prenom;document.getElementById('dResto').textContent=data.restaurant;
+          document.getElementById('dWhen').textContent=x.j.when||frLong(sel.date)+' alle '+sel.time;document.getElementById('dMail').textContent=data.email;
+          track('Schedule',SRC);
+          step(4);return;
+        }
+        if(x.r.status===409){delete cache[weekStart];sel.time=null;loadWeek();}
+        if(x.r.status===422&&x.j.fields){step(Object.keys(x.j.fields).some(function(k){return A_FIELDS.indexOf(k)>=0;})?1:2);Object.keys(x.j.fields).forEach(function(k){setMsg(k,x.j.fields[k]);});}
+        showErr(x.j.error||'La prenotazione non è riuscita.');
+      })
+      .catch(function(){showErr('Connessione impossibile. Controllate la rete e riprovate.');})
+      .then(function(){confirmBtn.textContent='Voglio la mia demo';confirmBtn.disabled=!(sel.date&&sel.time);});
+  });
+})();
+</script>
+<script>
+// Menu des langues : se ferme au clic ailleurs et avec Échap
+(function(){var d=document.querySelector('.lang');if(!d)return;
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();
+</script>
+</body>
+</html>

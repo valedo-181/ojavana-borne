@@ -2,15 +2,16 @@
 // sinon la maison) + 45 min de démo + trajet vers le rendez-vous suivant (sinon retour à la maison),
 // puis envoie un e-mail de confirmation au client et une alerte à KioskPOS (si Resend est configuré).
 const { CONFIG, TYPES, TZ, DATE_RE, localDateTime, dayPlans, travelTime, gcal, send, readJson, esc } = require('./_lib');
+const { L, lang } = require('./_i18n');
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 const PHONE_RE = /^[+0-9 ().\/-]{8,20}$/;
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
-function frDate(d) {
+function longDate(d, locale) {
   const [y, m, day] = d.split('-').map(Number);
-  return new Intl.DateTimeFormat('fr-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, day))).replace(',', '');
+  return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, day))).replace(',', '');
 }
 
 async function sendEmail(to, subject, html, replyTo) {
@@ -32,8 +33,8 @@ function fmtSeen(iso) {
   return new Intl.DateTimeFormat('fr-CH', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(d).replace(',', '');
 }
 
-function mailLayout(title, body) {
-  return `<!doctype html><html lang="fr"><body style="margin:0;background:#FFEEBD;font-family:Arial,Helvetica,sans-serif;color:#211634">
+function mailLayout(title, body, lg = 'fr') {
+  return `<!doctype html><html lang="${lg}"><body style="margin:0;background:#FFEEBD;font-family:Arial,Helvetica,sans-serif;color:#211634">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFEEBD;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFDF6;border-radius:20px;overflow:hidden">
 <tr><td style="background:#211634;padding:24px 32px;color:#FFF7DE;font-size:20px"><span style="display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:9px;background:#7556FF;color:#fff;font-weight:800;margin-right:10px">K</span>Kiosk<b style="color:#A895FF">POS</b></td></tr>
@@ -43,11 +44,12 @@ function mailLayout(title, body) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method !== 'POST') return send(res, 405, { error: 'Méthode non autorisée' });
+  if (req.method !== 'POST') return send(res, 405, { error: L.fr.err.method });
   let b;
-  try { b = await readJson(req); } catch (e) { return send(res, 400, { error: 'Données illisibles.' }); }
+  try { b = await readJson(req); } catch (e) { return send(res, 400, { error: L.fr.err.data }); }
   if (b.website) return send(res, 200, { ok: true }); // piège à robots
 
+  const lg = lang(b.lang), X = L[lg], E = X.err; // langue du client
   const f = {
     type: clean(b.type, 40), restaurant: clean(b.restaurant, 100), prenom: clean(b.prenom, 60), nom: clean(b.nom, 60),
     phone: clean(b.phone, 20), email: clean(b.email, 120).toLowerCase(), address: clean(b.address, 160), message: clean(b.message, 600),
@@ -64,23 +66,23 @@ module.exports = async (req, res) => {
     ['Visite d\'origine', fmtSeen(clean(o.seen, 30))],
   ].filter(([, v]) => v);
   const errors = {};
-  if (!TYPES.includes(f.type)) errors.type = 'Choisissez un type d\'établissement.';
-  if (f.restaurant.length < 2) errors.restaurant = 'Indiquez le nom de l\'établissement.';
-  if (f.prenom.length < 2) errors.prenom = 'Indiquez votre prénom.';
-  if (f.nom.length < 2) errors.nom = 'Indiquez votre nom.';
-  if (!PHONE_RE.test(f.phone)) errors.phone = 'Numéro de téléphone invalide.';
-  if (!EMAIL_RE.test(f.email)) errors.email = 'Adresse e-mail invalide.';
-  if (f.address.length < 6) errors.address = 'Indiquez l\'adresse de l\'établissement.';
-  if (!DATE_RE.test(f.date) || !TIME_RE.test(f.time)) errors.slot = 'Choisissez un créneau.';
-  if (Object.keys(errors).length) return send(res, 422, { error: 'Vérifiez le formulaire.', fields: errors });
+  if (!TYPES.includes(f.type)) errors.type = E.type;
+  if (f.restaurant.length < 2) errors.restaurant = E.restaurant;
+  if (f.prenom.length < 2) errors.prenom = E.prenom;
+  if (f.nom.length < 2) errors.nom = E.nom;
+  if (!PHONE_RE.test(f.phone)) errors.phone = E.phone;
+  if (!EMAIL_RE.test(f.email)) errors.email = E.email;
+  if (f.address.length < 6) errors.address = E.address;
+  if (!DATE_RE.test(f.date) || !TIME_RE.test(f.time)) errors.slot = E.slot;
+  if (Object.keys(errors).length) return send(res, 422, { error: E.check, fields: errors });
 
   try {
     // Temps de trajet jusqu'au client, puis : le créneau est-il toujours libre ?
     const trip = await travelTime(f.address);
-    if (trip.tooFar) return send(res, 422, { error: 'Cette adresse est trop loin pour une démo sur place.', fields: { address: 'Trop loin pour une démo sur place.' } });
+    if (trip.tooFar) return send(res, 422, { error: E.far, fields: { address: E.farField } });
     const { plans, trips } = await dayPlans([f.date], f.address);
     const plan = (plans[f.date] || {})[f.time];
-    if (!plan) return send(res, 409, { error: 'Ce créneau vient d\'être pris. Choisissez-en un autre.' });
+    if (!plan) return send(res, 409, { error: E.taken });
 
     const [h, m] = f.time.split(':').map(Number);
     const demoStart = h * 60 + m, goStart = demoStart - plan.inMin, demoEnd = demoStart + CONFIG.demo, backEnd = demoEnd + plan.outMin;
@@ -89,7 +91,7 @@ module.exports = async (req, res) => {
     const route = (from, to) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}&travelmode=driving`;
     const details = [
       `Établissement : ${f.restaurant} (${f.type})`, `Adresse : ${f.address}`, `Contact : ${who}`,
-      `Téléphone : ${f.phone}`, `E-mail : ${f.email}`, f.message ? `Message : ${f.message}` : null,
+      `Téléphone : ${f.phone}`, `E-mail : ${f.email}`, `Langue : ${X.nom}`, f.message ? `Message : ${f.message}` : null,
       `Trajet aller : ${plan.inMin} min depuis ${label(plan.from)}${trip.source === 'défaut' ? ' (adresse non trouvée, durée par défaut, à vérifier)' : ''}`,
       `Itinéraire aller : ${route(plan.fromPlace, f.address)}`,
       `Trajet ensuite : ${plan.outMin} min vers ${label(plan.to)}`,
@@ -116,17 +118,19 @@ module.exports = async (req, res) => {
     await Promise.all(stale.map(t => gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events/' + encodeURIComponent(t.id), { method: 'DELETE' })
       .catch(e => console.error('Suppression trajet', t.id, e.message))));
 
-    const when = `${frDate(f.date)} à ${f.time.replace(':', 'h')}`;
-    const rows = [['Date', when], ['Durée', `${CONFIG.demo} minutes`], ['Lieu', f.address], ['Établissement', `${f.restaurant} (${f.type})`]]
+    const whenIn = (x) => `${longDate(f.date, x.locale)}${x.at}${x.h(f.time)}`;
+    const rowsIn = (x) => [[x.mail.date, whenIn(x)], [x.mail.duree, x.mail.minutes(CONFIG.demo)], [x.mail.lieu, f.address], [x.mail.etab, `${f.restaurant} (${x.type(f.type)})`]]
       .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;font-weight:700">${esc(v)}</td></tr>`).join('');
+    const when = whenIn(X), whenFr = whenIn(L.fr); // au client dans sa langue, à KioskPOS en français
     await Promise.all([
-      sendEmail(f.email, `Votre démo KioskPOS : ${when}`, mailLayout(`Merci ${esc(f.prenom)}, votre démo est réservée.`,
-        `<p style="margin:0 0 20px;font-size:16px;line-height:1.5">Nous venons chez vous avec la borne pour vous la montrer en vrai.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px;margin-bottom:24px">${rows}</table>
-<p style="margin:0 0 8px;font-size:15px;line-height:1.5">Besoin de changer l'heure ? Répondez simplement à cet e-mail.</p>`)),
-      process.env.NOTIFY_EMAIL ? sendEmail(process.env.NOTIFY_EMAIL, `Nouvelle démo : ${f.restaurant}, ${when}`, mailLayout('Nouvelle démo réservée',
-        `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${rows}
+      sendEmail(f.email, X.mail.subject(when), mailLayout(X.mail.title(esc(f.prenom)),
+        `<p style="margin:0 0 20px;font-size:16px;line-height:1.5">${X.mail.intro}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px;margin-bottom:24px">${rowsIn(X)}</table>
+<p style="margin:0 0 8px;font-size:15px;line-height:1.5">${X.mail.change}</p>`, lg)),
+      process.env.NOTIFY_EMAIL ? sendEmail(process.env.NOTIFY_EMAIL, `Nouvelle démo : ${f.restaurant}, ${whenFr}`, mailLayout('Nouvelle démo réservée',
+        `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${rowsIn(L.fr)}
 <tr><td style="padding:6px 12px 6px 0;color:#4a3d63">Contact</td><td style="padding:6px 0;font-weight:700">${esc(who)} · ${esc(f.phone)} · ${esc(f.email)}</td></tr>
+<tr><td style="padding:6px 12px 6px 0;color:#4a3d63">Langue</td><td style="padding:6px 0;font-weight:700">${X.nom}</td></tr>
 ${f.message ? `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Message</td><td style="padding:6px 0">${esc(f.message)}</td></tr>` : ''}
 <tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Source</td><td style="padding:6px 0;font-weight:700">${esc(f.source)}</td></tr>
 ${originRows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d63;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-size:13px;word-break:break-all">${esc(v)}</td></tr>`).join('')}</table>`), f.email) : null,
@@ -135,6 +139,6 @@ ${originRows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d6
     send(res, 200, { ok: true, date: f.date, time: f.time, when, eventId: demo.id });
   } catch (e) {
     console.error(e);
-    send(res, e.code === 'not_configured' ? 503 : 500, { error: e.code === 'not_configured' ? 'La réservation en ligne n\'est pas encore activée.' : 'La réservation n\'a pas pu être enregistrée. Réessayez ou écrivez à info@kioskpos.ch.' });
+    send(res, e.code === 'not_configured' ? 503 : 500, { error: e.code === 'not_configured' ? E.off : E.failed });
   }
 };
