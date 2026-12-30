@@ -43,18 +43,18 @@
 <a href="/#installations">Clients</a>
 <a href="#faq">Vos questions</a>
 </div>
-<div class="end"><a class="btn sm" href="/reserver">Réserver une démo</a></div>
+<div class="end"><a class="btn sm" href="#demo">Réserver une démo</a></div>
 </nav>
 
 <main>
-<div class="panel dark hero-metier">
+<div class="panel dark hero-metier" id="top">
 <section class="hero">
 <div class="wrap hero-grid">
 <div>
 <p class="crumbs"><a href="/">Accueil</a> › Borne de commande pour kebab</p>
 <h1>Borne de commande pour kebab : <em>vous restez à la broche.</em></h1>
 <p class="sub">À midi, vos clients composent leur kebab à l'écran et paient en TWINT ou par carte. La commande arrive en cuisine, claire et complète. Vous, vous servez.</p>
-<div class="actions"><a class="btn i-next" href="/reserver">Réserver ma démo gratuite</a></div>
+<div class="actions"><a class="btn i-next" href="#demo">Réserver ma démo gratuite</a></div>
 <p class="note">On vient chez vous avec la borne, partout en Suisse romande : 45 minutes, sans engagement.</p>
 </div>
 <figure class="shot"><img src="/img/produit-curtis.jpg" width="675" height="900" alt="Borne de commande installée chez Curtis, pizzeria et kebaberie à Courtelary" fetchpriority="high"><figcaption>Curtis, pizzeria et kebaberie à Courtelary</figcaption></figure>
@@ -115,6 +115,25 @@
 <p class="lead">Curtis, pizzeria et kebaberie à Courtelary, Krousty et Giga Tacos à Lausanne, Pizza'Fun à Neuchâtel et Big Boss Snack Bar à La Neuveville. Votre borne est installée et suivie par une équipe basée à Boudry, dans le canton de Neuchâtel.</p>
 </div>
 <figure class="shot"><img src="/img/krousty.jpg" width="900" height="506" alt="Deux bornes de commande posées sur le comptoir de Krousty à Lausanne" loading="lazy"></figure>
+<p style="margin-top:32px"><a class="btn" href="#demo">Je veux la même chez moi</a></p>
+</div>
+</section>
+
+<section id="demo">
+<div class="wrap book-grid">
+<div>
+<h2>Démo gratuite de la borne : <em>on vient chez vous.</em></h2>
+<ul class="check">
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Une démo de 45 minutes dans votre restaurant, à l'heure que vous choisissez.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>On regarde votre espace, votre carte et vos heures de pointe.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Vous testez la borne comme vos clients le feront.</li>
+<li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7556FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuit et sans engagement.</li>
+</ul>
+</div>
+<div class="book">
+<iframe id="bookFrame" src="/reserver?embed=1" title="Réserver une démo : formulaire et calendrier" loading="lazy"></iframe>
+<noscript><a class="btn" href="/reserver">Je réserve ma démo</a></noscript>
+</div>
 </div>
 </section>
 
@@ -128,25 +147,23 @@
 <details><summary>Fonctionne-t-elle avec ma caisse actuelle ?</summary><p>La borne fonctionne avec la caisse O'javana : un seul système et une seule carte à gérer. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana.</p></details>
 <details><summary>Combien coûte une borne de commande pour un kebab ?</summary><p>L'offre en cours, avec la caisse, la borne et le terminal, est affichée sur <a href="/#offre">notre page d'accueil</a>. On vous explique tout pendant la démo, qui est gratuite et sans engagement.</p></details>
 <details><summary>En combien de temps est-elle installée ?</summary><p>Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe.</p></details>
+<p class="more">Une autre question ? Posez-la pendant la démo. <a href="#demo" style="font-weight:700">Réserver ma démo gratuite →</a></p>
 </div>
 </section>
 
-<div class="panel dark">
-<section class="cta">
-<div class="wrap">
-<h2>Voyez la borne tourner <em>dans votre kebab.</em></h2>
-<p class="lead">On vient chez vous, vous la testez comme vos clients. 45 minutes, gratuit et sans engagement.</p>
-<a class="btn i-next" href="/reserver">Réserver ma démo gratuite</a>
-</div>
-</section>
-</div>
 </main>
 
-<footer style="padding-bottom:40px">
+<footer>
 <div class="wrap">
 <span><strong style="color:var(--on-dark)">KioskPOS by O'javana</strong> · <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a> · Bornes et caisses installées et suivies dans toute la Suisse</span>
 <span><a href="/kioskpos/mentions-legales">Mentions légales</a> · <a href="/kioskpos/confidentialite">Confidentialité</a></span>
 </div>
 </footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+<span class="txt"><strong>Démo gratuite</strong><span class="hide-s"> · 45 minutes chez vous</span></span>
+<a class="btn sm" href="#demo" tabindex="-1">Réserver votre démo</a>
+</div>
+<script src="/js/metier.js" defer></script>
 </body>
 </html>
