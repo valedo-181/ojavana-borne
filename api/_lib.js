@@ -17,6 +17,7 @@ const CONFIG = {
   demo: 45,                // démo chez le client
   step: 30,                // un créneau toutes les 30 minutes
   openDays: [1, 2, 3, 4, 5, 6], // lundi à samedi (0 = dimanche)
+  openHolidays: ['2027-01-02'], // jours fériés où l'on fait quand même des démos (2 janvier : férié dans Vaud, pas à Neuchâtel)
   minLeadHours: 18,        // pas de réservation à moins de 18 h
   maxDaysAhead: 30,
 };
@@ -257,7 +258,7 @@ async function dayPlans(dates, address) {
   const out = {};
   for (const d of sorted) {
     out[d] = {};
-    if (!CONFIG.openDays.includes(weekday(d)) || hol.has(d) || cal.allDay.has(d)) continue;
+    if (!CONFIG.openDays.includes(weekday(d)) || (hol.has(d) && !CONFIG.openHolidays.includes(d)) || cal.allDay.has(d)) continue;
     const dayFrom = zurich(d, 0).getTime(), dayTo = zurich(addDays(d, 1), 0).getTime();
     for (let t = first; t + CONFIG.demo <= CONFIG.dayEnd; t += CONFIG.step) {
       const plan = planSlot(zurich(d, t).getTime(), dayFrom, dayTo, cal.appts, travel);
