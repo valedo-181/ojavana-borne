@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Borne de commande pour fast-foods et restaurants partout en Suisse : commandes, TWINT et cuisine reliés. Démo gratuite chez vous, réservez en 2 min.">
 <link rel="canonical" href="https://www.kioskpos.ch/">
+<link rel="alternate" hreflang="fr" href="https://www.kioskpos.ch/">
+<link rel="alternate" hreflang="es" href="https://www.kioskpos.ch/es">
+<link rel="alternate" hreflang="it" href="https://www.kioskpos.ch/it">
+<link rel="alternate" hreflang="tr" href="https://www.kioskpos.ch/tr">
+<link rel="alternate" hreflang="x-default" href="https://www.kioskpos.ch/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="KioskPOS">
@@ -361,6 +366,23 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 .xhat{position:absolute;right:-16px;top:-19px;width:30px;height:26px;transform:rotate(-18deg);transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:xhat 3.2s ease-in-out infinite}
 @keyframes xhat{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-10deg)}}
 @media (prefers-reduced-motion:reduce){.xhat{animation:none}}
+/* Choix de la langue */
+.lang{position:relative;flex:none}
+.lang summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;color:var(--on-dark);font:600 .9375rem/1 var(--font);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{background:rgba(255,247,222,.12)}
+.lang summary:focus-visible{outline:3px solid var(--violet-l);outline-offset:-2px}
+.lang summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lang ul{position:absolute;top:calc(100% + 14px);right:0;z-index:3;min-width:168px;margin:0;padding:6px;list-style:none;border-radius:18px;background:var(--plum);box-shadow:inset 0 0 0 1px rgba(255,247,222,.14),0 20px 40px -16px rgba(15,9,25,.7)}
+@media (max-width:560px){.lang ul{right:auto;left:50%;transform:translateX(-50%)}}
+.lang a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--on-dark);font-size:1rem;font-weight:500;text-decoration:none}
+.lang a:hover{background:rgba(255,247,222,.1);color:var(--on-dark)}
+.lang a[aria-current]{color:var(--violet-l);font-weight:700}
+.nav .end .lang{margin-right:-4px}
+@media (max-width:480px){.nav .end{gap:4px}.nav .end .lang{margin-right:0}.lang summary{padding:0 8px}.menu-btn{padding:0 13px}.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-width:359px){.nav{gap:4px;padding-left:10px}.nav .end .btn{padding:0 9px;font-size:.8125rem}.lang summary{padding:0 5px}.menu-btn{padding:0 10px}}
+@media (min-width:981px){.nav .links a{white-space:nowrap}}
+@media (min-width:981px) and (max-width:1120px){.nav .hclock{display:none}.nav .links{gap:0;margin-left:0}.nav .links a{padding:8px 10px}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce compliqué à utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Vos clients choisissent avec de grandes images et quelques touches, comme sur un smartphone. Et pour votre équipe, l'interface suit la même logique que la caisse O'javana."}}, {"@type": "Question", "name": "Est-ce adapté à mon restaurant ?", "acceptedAnswer": {"@type": "Answer", "text": "La borne est pensée pour les fast-foods, snacks, kebabs, burgers, pizzerias et cafés qui ont des heures de pointe. Elle existe sur pied ou sur comptoir. La démo sert justement à vérifier qu'elle convient à votre espace."}}, {"@type": "Question", "name": "Comment les commandes arrivent-elles en cuisine ?", "acceptedAnswer": {"@type": "Answer", "text": "Directement, dès que le client a payé. Elles s'affichent sur un écran de cuisine (en option) ou sortent sur l'imprimante de la cuisine, sans ressaisie."}}, {"@type": "Question", "name": "La borne de commande accepte-t-elle TWINT ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La borne accepte TWINT, Visa, Mastercard et PostFinance, sur le terminal de paiement fixé à côté de l'écran."}}, {"@type": "Question", "name": "Combien coûte une borne de commande pour un restaurant ?", "acceptedAnswer": {"@type": "Answer", "text": "Offre de Noël : caisse + borne + terminal à CHF 1'999.– au lieu de CHF 4'400.–, pour les 50 premières commandes, jusqu'au 31 décembre 2026. La programmation de votre carte et l'installation sur place coûtent CHF 380, une seule fois."}}, {"@type": "Question", "name": "Est-elle compatible avec mon système de caisse ?", "acceptedAnswer": {"@type": "Answer", "text": "La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana."}}, {"@type": "Question", "name": "Combien de temps faut-il pour l'installation ?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe."}}, {"@type": "Question", "name": "Pourquoi installer une borne de commande dans un fast-food ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour servir plus de clients à l'heure de pointe sans ajouter de personnel au comptoir. Les clients commandent en parallèle, la borne propose un supplément à chaque commande et la cuisine reçoit des commandes claires, sans erreur de saisie."}}, {"@type": "Question", "name": "Intervenez-vous partout en Suisse ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous installons et suivons la borne de commande dans toute la Suisse, avec un support en français, en allemand, en anglais et en italien. La démo sur place se réserve en ligne partout en Suisse : indiquez l'adresse de votre restaurant, et les créneaux proposés tiennent compte du temps de trajet. Pour le Tessin et les vallées les plus éloignées, écrivez-nous à info@kioskpos.ch : nous organisons la démo avec vous."}}]}, {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "KioskPOS", "description": "Bornes de commande pour fast-foods, snacks et restaurants dans toute la Suisse.", "url": "https://www.kioskpos.ch/", "email": "info@kioskpos.ch", "image": "https://www.kioskpos.ch/img/hero-krousty.jpg", "parentOrganization": {"@type": "Organization", "name": "MetaPlexus Sàrl"}, "address": {"@type": "PostalAddress", "streetAddress": "Rue des Saars 115", "postalCode": "2000", "addressLocality": "Neuchâtel", "addressRegion": "NE", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Suisse"}, "priceRange": "CHF"}]</script>
 <script src="/js/source.js"></script>
@@ -382,6 +404,7 @@ dialog.film button{position:absolute;top:12px;right:12px;width:44px;height:44px;
 </div>
 <div class="end">
 <span class="hclock" aria-hidden="true">12:00</span>
+<details class="lang"><summary aria-label="Changer de langue">FR</summary><ul><li><a href="/" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="/es" lang="es" hreflang="es">Español</a></li><li><a href="/it" lang="it" hreflang="it">Italiano</a></li><li><a href="/tr" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
 <a class="btn sm" href="#demo">Réserver une démo</a>
 <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="ticket"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h14"/><path d="M1 7h14"/><path d="M1 12h14"/></svg><span>Menu</span></button>
 </div>
@@ -835,6 +858,12 @@ if(demo){var r=demo.getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=-1;}
 if((innerHeight+scrollY)>=document.documentElement.scrollHeight-4)k=links.length-1;
 if(k===cur)return;cur=k;links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
 addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+<script>
+// Menu des langues : se ferme au clic ailleurs et avec Échap
+(function(){var d=document.querySelector('.lang');if(!d)return;
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();
 </script>
 </body>
 </html>

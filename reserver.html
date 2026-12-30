@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <link rel="canonical" href="https://www.kioskpos.ch/reserver">
+<link rel="alternate" hreflang="fr" href="https://www.kioskpos.ch/reserver">
+<link rel="alternate" hreflang="es" href="https://www.kioskpos.ch/es/reserver">
+<link rel="alternate" hreflang="it" href="https://www.kioskpos.ch/it/reserver">
+<link rel="alternate" hreflang="tr" href="https://www.kioskpos.ch/tr/reserver">
+<link rel="alternate" hreflang="x-default" href="https://www.kioskpos.ch/reserver">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Réservez votre démo gratuite de la borne de commande KioskPOS, directement dans votre restaurant.">
 <meta property="og:type" content="website">
@@ -160,6 +165,20 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 @media (min-width:480px){.embed .steps li span{display:inline}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--plum);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Choix de la langue */
+.lang{position:relative;flex:none}
+.lang summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;color:var(--on-dark);font:600 .9375rem/1 var(--font);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{background:rgba(255,247,222,.12)}
+.lang summary:focus-visible{outline:3px solid var(--violet-l);outline-offset:-2px}
+.lang summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lang ul{position:absolute;top:calc(100% + 14px);right:0;z-index:3;min-width:168px;margin:0;padding:6px;list-style:none;border-radius:18px;background:var(--plum);box-shadow:inset 0 0 0 1px rgba(255,247,222,.14),0 20px 40px -16px rgba(15,9,25,.7)}
+@media (max-width:560px){.lang ul{right:auto;left:50%;transform:translateX(-50%)}}
+.lang a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--on-dark);font-size:1rem;font-weight:500;text-decoration:none}
+.lang a:hover{background:rgba(255,247,222,.1);color:var(--on-dark)}
+.lang a[aria-current]{color:var(--violet-l);font-weight:700}
+.nav .lang{margin-left:auto}.nav .lang+.back{margin-left:0}
+@media (max-width:389px){.nav .back{padding:8px 8px;font-size:.875rem}}
 </style>
 <script src="/js/source.js"></script>
 <script src="/js/meta-pixel.js" defer></script>
@@ -169,6 +188,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 <body>
 <nav class="nav" aria-label="Navigation">
 <a class="logo" href="/" aria-label="KioskPOS, accueil"><i>K</i><b>Kiosk<span>POS</span></b></a>
+<details class="lang"><summary aria-label="Changer de langue">FR</summary><ul><li><a href="/reserver" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="/es/reserver" lang="es" hreflang="es">Español</a></li><li><a href="/it/reserver" lang="it" hreflang="it">Italiano</a></li><li><a href="/tr/reserver" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
 <a class="back" href="/">← Retour au site</a>
 </nav>
 
@@ -280,6 +300,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     if(!custom&&window.kpTikTok)kpTikTok(name);
     var go=function(){if(!window.fbq)return;if(custom)fbq('trackCustom',name,params||{});else fbq('track',name,params||{});};
     if(window.fbq)go();else addEventListener('DOMContentLoaded',go);}
+  var LANG=document.documentElement.lang;
   var SRC={source:EMBED?'page':'reserver'};
   track('FormulaireVu',SRC,true);
   var DAYS=['dim','lun','mar','mer','jeu','ven','sam'];
@@ -378,7 +399,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     showErr('');renderDays(null);
     if(cache[weekStart]){after(cache[weekStart]);return;}
     var ws=weekStart;
-    fetch('/api/slots?from='+ws+'&days=6&address='+encodeURIComponent(data.address||'')).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossible de lire les disponibilités.');e.status=r.status;throw e;}return j;});})
+    fetch('/api/slots?lang='+LANG+'&from='+ws+'&days=6&address='+encodeURIComponent(data.address||'')).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.error||'Impossible de lire les disponibilités.');e.status=r.status;throw e;}return j;});})
       .then(function(j){cache[ws]=j.slots;last=j.last||last;if(ws===weekStart)after(j.slots);})
       .catch(function(e){renderDays({});
         if(e.status===422){addr=null;step(1);setMsg('address',e.message);sent.AdresseRefusee=0;track('AdresseRefusee',{message:String(e.message).slice(0,90)},true);return;}
@@ -417,7 +438,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   confirmBtn.addEventListener('click',function(){
     if(!sel.date||!sel.time)return;
     confirmBtn.disabled=true;confirmBtn.textContent='Réservation…';showErr('');
-    var body=Object.assign({},data,{date:sel.date,time:sel.time,source:window.kpSource?window.kpSource():'',origine:window.kpSourceData?window.kpSourceData():null});
+    var body=Object.assign({},data,{date:sel.date,time:sel.time,lang:LANG,source:window.kpSource?window.kpSource():'',origine:window.kpSourceData?window.kpSourceData():null});
     fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {r:r,j:j};});})
       .then(function(x){
@@ -435,6 +456,12 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
       .then(function(){confirmBtn.textContent='Je veux ma démo';confirmBtn.disabled=!(sel.date&&sel.time);});
   });
 })();
+</script>
+<script>
+// Menu des langues : se ferme au clic ailleurs et avec Échap
+(function(){var d=document.querySelector('.lang');if(!d)return;
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();
 </script>
 </body>
 </html>

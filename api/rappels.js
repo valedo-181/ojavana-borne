@@ -5,6 +5,7 @@
 // Chaque rappel programmé est noté sur l'événement (extendedProperties) : jamais deux rappels pour une démo.
 // ?test=adresse@exemple.ch&secret=…  →  envoie tout de suite un exemple de rappel à cette adresse.
 const { CONFIG, TZ, gcal, send, esc } = require('./_lib');
+const { L, lang, langFromName } = require('./_i18n');
 
 const BEFORE_MIN = 120;      // rappel 2 h avant la démo
 const MIN_NOTICE_MIN = 30;   // si la tâche passe en retard : pas de rappel à moins de 30 min de la démo
@@ -14,59 +15,58 @@ function field(desc, label) {
   const m = String(desc || '').match(new RegExp('^' + label + ' : (.+)$', 'm'));
   return m ? m[1].trim() : '';
 }
-function frTime(date) {
-  return new Intl.DateTimeFormat('fr-CH', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date).replace(':', 'h');
+function clock(date, x) {
+  return x.h(new Intl.DateTimeFormat('fr-CH', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date));
 }
-function frDay(date) {
-  return new Intl.DateTimeFormat('fr-CH', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(date).replace(',', '');
+function longDay(date, x) {
+  return new Intl.DateTimeFormat(x.locale, { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(date).replace(',', '');
 }
 
 // --- Template du rappel ------------------------------------------------------
-function reminderMail({ prenom, restaurant, address, start }) {
-  const heure = frTime(start), jour = frDay(start);
-  const subject = `Rappel : votre démo KioskPOS aujourd'hui à ${heure}`;
-  const pre = `On arrive chez ${restaurant || 'vous'} à ${heure} avec la borne. À tout à l'heure !`;
-  const mailto = 'mailto:info@kioskpos.ch?subject=' + encodeURIComponent(`Démo du ${jour} à ${heure}`);
+function reminderMail({ prenom, restaurant, address, start, lg = 'fr' }) {
+  const x = L[lg], r = x.rappel, heure = clock(start, x), jour = longDay(start, x), chez = restaurant || r.vous;
+  const subject = r.subject(heure);
+  const pre = r.pre(chez, heure);
+  const mailto = 'mailto:info@kioskpos.ch?subject=' + encodeURIComponent(r.reply(jour, heure));
   const tip = (n, t) => `<tr><td style="padding:0 12px 12px 0;vertical-align:top"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;background:#FFEEBD;color:#211634;font-weight:800;font-size:13px;text-align:center">${n}</span></td><td style="padding:3px 0 12px;font-size:15px;line-height:1.5;color:#211634">${t}</td></tr>`;
-  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(subject)}</title></head>
+  const html = `<!doctype html><html lang="${lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(subject)}</title></head>
 <body style="margin:0;padding:0;background:#FFEEBD;font-family:'Bricolage Grotesque',Arial,Helvetica,sans-serif;color:#211634">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(pre)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFEEBD;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFDF6;border-radius:20px;overflow:hidden">
 <tr><td style="background:#211634;padding:22px 32px;color:#FFF7DE;font-size:20px"><span style="display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:9px;background:#7556FF;color:#fff;font-weight:800;margin-right:10px">K</span>Kiosk<b style="color:#A895FF">POS</b></td></tr>
 <tr><td style="background:#211634;padding:8px 32px 34px">
-  <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#A895FF;font-weight:700;margin-bottom:10px">Rappel · dans 2 heures</div>
-  <div style="font-size:30px;line-height:1.15;color:#FFF7DE;font-weight:800">Bonjour ${esc(prenom || '')}${prenom ? ',' : ''}<br>on se voit à ${heure}.</div>
+  <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#A895FF;font-weight:700;margin-bottom:10px">${r.tag}</div>
+  <div style="font-size:30px;line-height:1.15;color:#FFF7DE;font-weight:800">${r.hello} ${esc(prenom || '')}${prenom ? ',' : ''}<br>${r.see(heure)}</div>
 </td></tr>
 <tr><td style="padding:30px 32px 6px">
-  <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Nous arrivons chez <b>${esc(restaurant || 'vous')}</b> avec la borne KioskPOS pour vous la montrer en vrai.</p>
+  <p style="margin:0 0 22px;font-size:16px;line-height:1.55">${r.come(`<b>${esc(chez)}</b>`)}</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E2;border-radius:14px;border:1px solid #f3e3b0">
-    <tr><td style="padding:18px 20px 6px;font-size:13px;color:#4a3d63">Quand</td></tr>
-    <tr><td style="padding:0 20px 14px;font-size:20px;font-weight:800;color:#211634">Aujourd'hui, ${esc(jour)} à ${heure}</td></tr>
-    <tr><td style="padding:0 20px 6px;font-size:13px;color:#4a3d63">Durée</td></tr>
-    <tr><td style="padding:0 20px 14px;font-size:16px;font-weight:700">${CONFIG.demo} minutes, chez vous</td></tr>
-    <tr><td style="padding:0 20px 6px;font-size:13px;color:#4a3d63">Adresse</td></tr>
+    <tr><td style="padding:18px 20px 6px;font-size:13px;color:#4a3d63">${r.quand}</td></tr>
+    <tr><td style="padding:0 20px 14px;font-size:20px;font-weight:800;color:#211634">${r.today(esc(jour), heure)}</td></tr>
+    <tr><td style="padding:0 20px 6px;font-size:13px;color:#4a3d63">${r.duree}</td></tr>
+    <tr><td style="padding:0 20px 14px;font-size:16px;font-weight:700">${r.dureeV(CONFIG.demo)}</td></tr>
+    <tr><td style="padding:0 20px 6px;font-size:13px;color:#4a3d63">${r.adresse}</td></tr>
     <tr><td style="padding:0 20px 18px;font-size:16px;font-weight:700">${esc(address || '')}</td></tr>
   </table>
-  <p style="margin:26px 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5a3fd9;font-weight:700">Pour profiter de la démo</p>
+  <p style="margin:26px 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5a3fd9;font-weight:700">${r.tips}</p>
   <table role="presentation" cellpadding="0" cellspacing="0">
-    ${tip(1, 'Si possible, prévoyez ces 45 minutes en dehors du coup de feu.')}
-    ${tip(2, 'Posez toutes vos questions : caisse, paiements, installation, prix.')}
+    ${tip(1, r.tip1)}
+    ${tip(2, r.tip2)}
   </table>
 </td></tr>
 <tr><td style="padding:12px 32px 32px">
-  <p style="margin:0 0 16px;font-size:15px;line-height:1.5">Un empêchement ou un retard ? Répondez simplement à cet e-mail, on s'arrange.</p>
-  <a href="${mailto}" style="display:inline-block;background:#7556FF;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px">Prévenir KioskPOS</a>
+  <p style="margin:0 0 16px;font-size:15px;line-height:1.5">${r.late}</p>
+  <a href="${mailto}" style="display:inline-block;background:#7556FF;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px">${r.btn}</a>
 </td></tr>
-<tr><td style="padding:20px 32px;background:#211634;color:#cfc3e6;font-size:13px;line-height:1.5">KioskPOS par O'javana · <a href="https://kioskpos.ch" style="color:#FFF7DE">kioskpos.ch</a> · <a href="mailto:info@kioskpos.ch" style="color:#FFF7DE">info@kioskpos.ch</a></td></tr>
+<tr><td style="padding:20px 32px;background:#211634;color:#cfc3e6;font-size:13px;line-height:1.5">${r.by} · <a href="${x.site}" style="color:#FFF7DE">kioskpos.ch</a> · <a href="mailto:info@kioskpos.ch" style="color:#FFF7DE">info@kioskpos.ch</a></td></tr>
 </table></td></tr></table></body></html>`;
+  const c = lg === 'fr' ? ' :' : ':'; // espace avant les deux-points : seulement en français
   const text = [
-    `Bonjour ${prenom || ''},`, '',
-    `Petit rappel : nous arrivons chez ${restaurant || 'vous'} aujourd'hui à ${heure} avec la borne KioskPOS.`, '',
-    `Quand : aujourd'hui, ${jour} à ${heure}`, `Durée : ${CONFIG.demo} minutes, chez vous`, `Adresse : ${address || ''}`, '',
-    'Pour profiter de la démo :',
-    '1. Si possible, prévoyez ces 45 minutes en dehors du coup de feu.', '2. Posez toutes vos questions : caisse, paiements, installation, prix.', '',
-    'Un empêchement ou un retard ? Répondez simplement à cet e-mail.', '', 'KioskPOS par O\'javana · kioskpos.ch · info@kioskpos.ch',
+    `${r.hello} ${prenom || ''},`, '', r.come(chez), '',
+    `${r.quand}${c} ${r.today(jour, heure)}`, `${r.duree}${c} ${r.dureeV(CONFIG.demo)}`, `${r.adresse}${c} ${address || ''}`, '',
+    `${r.tips}${c}`, `1. ${r.tip1}`, `2. ${r.tip2}`, '',
+    r.late, '', `${r.by} · kioskpos.ch · info@kioskpos.ch`,
   ].join('\n');
   return { subject, html, text };
 }
@@ -97,7 +97,7 @@ module.exports = async (req, res) => {
   const test = url.searchParams.get('test');
   if (test) {
     if (!process.env.CRON_SECRET || !EMAIL_RE.test(test)) return send(res, 400, { error: 'Test : CRON_SECRET et une adresse valide requis.' });
-    const m = reminderMail({ prenom: 'Carlos', restaurant: 'Pizzaphone', address: 'Rue de l\'Église 77, 1680 Romont', start: new Date(Date.now() + BEFORE_MIN * 60000) });
+    const m = reminderMail({ prenom: 'Carlos', restaurant: 'Pizzaphone', address: 'Rue de l\'Église 77, 1680 Romont', start: new Date(Date.now() + BEFORE_MIN * 60000), lg: lang(url.searchParams.get('lang')) });
     const id = await resend({ to: [test], subject: '[Exemple] ' + m.subject, html: m.html, text: m.text });
     return send(res, 200, { ok: true, test: id });
   }
@@ -123,6 +123,7 @@ module.exports = async (req, res) => {
         prenom: field(ev.description, 'Contact').split(/\s+/)[0],
         restaurant: field(ev.description, 'Établissement').replace(/\s*\([^)]*\)\s*$/, '') || (ev.summary || '').split('·')[1]?.trim(),
         address: ev.location || field(ev.description, 'Adresse'), start,
+        lg: langFromName(field(ev.description, 'Langue')),
       });
       const id = await resend({ to: [email], subject: m.subject, html: m.html, text: m.text, ...(sendAt ? { scheduled_at: sendAt.toISOString() } : {}), tags: [{ name: 'type', value: 'rappel_demo' }] }, 'rappel-' + ev.id);
       await gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events/' + encodeURIComponent(ev.id), {
