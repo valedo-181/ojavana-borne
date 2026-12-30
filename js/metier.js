@@ -29,3 +29,10 @@
   addEventListener('resize', upd);
   upd();
 })();
+/* Menu des langues : se ferme au clic ailleurs et avec Échap */
+(function () {
+  var d = document.querySelector('.lang');
+  if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+})();
