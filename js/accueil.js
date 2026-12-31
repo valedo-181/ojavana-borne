@@ -11,6 +11,9 @@
   addEventListener('scroll', demander, { passive: true });
   addEventListener('resize', demander);
 
+  /* ----- Offre Nouvelle Année : disparaît le 1er février 2027 à minuit, heure suisse ----- */
+  if (Date.now() >= Date.UTC(2027, 0, 31, 23)) { var promo = $('#promo'); if (promo) promo.remove(); }
+
   /* ----- Ouverture : le mot, l'écran du client et les couleurs changent ensemble ----- */
   var ouv = $('#top');
   (function () {
