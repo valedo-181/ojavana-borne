@@ -46,33 +46,33 @@
 
   var T = {
     fr: { invite: 'Cookies', titre: 'Un petit cookie avec votre visite ?', texte: 'Avec votre accord, Meta, Google et TikTok gardent des données de votre visite pour mesurer nos publicités et vous les remontrer. Rien ne part avant votre choix.', lien: 'Confidentialité', non: 'Tout refuser', oui: 'Tout accepter', choix: 'Choisir mes cookies',
-      titre2: 'Composez votre commande', garder: 'Valider', detail: 'Données concernées : pages vues, clics sur « Réserver », démo demandée ou réservée. Elles servent à mesurer nos publicités et à vous les remontrer, et peuvent être traitées aux États-Unis.', retour: 'Retour', fermer: 'Fermer',
+      titre2: 'Composez votre commande', garder: 'Valider', detail: 'Données concernées : pages vues, clics sur « Réserver », rappel demandé, démo demandée ou réservée. Elles servent à mesurer nos publicités et à vous les remontrer, et peuvent être traitées aux États-Unis.', retour: 'Retour', fermer: 'Fermer',
       base: ['Le nécessaire', 'Toujours inclus. Votre choix de cookies, gardé 6 mois dans ce navigateur.'],
       meta: ['Meta', 'Nos publicités sur Facebook et Instagram.'],
       google: ['Google Ads', 'Nos annonces sur Google.'],
       tiktok: ['TikTok', 'Nos publicités sur TikTok.'],
-      origine: ['Votre provenance', 'La publicité ou le site qui vous a amené, gardé 30 jours ici et joint à votre réservation. Pour nous seulement.'] },
+      origine: ['Votre provenance', 'La publicité ou le site qui vous a amené, gardé 30 jours ici et joint à votre demande. Pour nous seulement.'] },
     es: { invite: 'Cookies', titre: '¿Una cookie con su visita?', texte: 'Con su permiso, Meta, Google y TikTok guardan datos de su visita para medir nuestra publicidad y volver a mostrársela. Nada se envía antes de que usted elija.', lien: 'Privacidad (en francés)', non: 'Rechazar todo', oui: 'Aceptar todo', choix: 'Elegir mis cookies',
-      titre2: 'Prepare su pedido', garder: 'Confirmar', detail: 'Datos: páginas vistas, clics en «Reservar», demo solicitada o reservada. Sirven para medir nuestra publicidad y volver a mostrársela, y pueden tratarse en Estados Unidos.', retour: 'Volver', fermer: 'Cerrar',
+      titre2: 'Prepare su pedido', garder: 'Confirmar', detail: 'Datos: páginas vistas, clics en «Reservar», llamada solicitada, demo solicitada o reservada. Sirven para medir nuestra publicidad y volver a mostrársela, y pueden tratarse en Estados Unidos.', retour: 'Volver', fermer: 'Cerrar',
       base: ['Lo necesario', 'Siempre incluido. Su elección de cookies, guardada 6 meses en este navegador.'],
       meta: ['Meta', 'Nuestra publicidad en Facebook e Instagram.'],
       google: ['Google Ads', 'Nuestros anuncios en Google.'],
       tiktok: ['TikTok', 'Nuestra publicidad en TikTok.'],
-      origine: ['De dónde viene', 'El anuncio o el sitio que le ha traído, guardado aquí 30 días y unido a su reserva. Solo para nosotros.'] },
+      origine: ['De dónde viene', 'El anuncio o el sitio que le ha traído, guardado aquí 30 días y unido a su solicitud. Solo para nosotros.'] },
     it: { invite: 'Cookies', titre: 'Un cookie con la vostra visita?', texte: 'Con il vostro consenso, Meta, Google e TikTok conservano dati della vostra visita per misurare le nostre pubblicità e mostrarvele di nuovo. Nulla parte prima della vostra scelta.', lien: 'Privacy (in francese)', non: 'Rifiuta tutto', oui: 'Accetta tutto', choix: 'Scegli i miei cookie',
-      titre2: 'Componete il vostro ordine', garder: 'Conferma', detail: 'Dati: pagine viste, clic su «Prenota», demo richiesta o prenotata. Servono a misurare le nostre pubblicità e a mostrarvele di nuovo, e possono essere trattati negli Stati Uniti.', retour: 'Indietro', fermer: 'Chiudi',
+      titre2: 'Componete il vostro ordine', garder: 'Conferma', detail: 'Dati: pagine viste, clic su «Prenota», richiamata richiesta, demo richiesta o prenotata. Servono a misurare le nostre pubblicità e a mostrarvele di nuovo, e possono essere trattati negli Stati Uniti.', retour: 'Indietro', fermer: 'Chiudi',
       base: ['Il necessario', 'Sempre incluso. La vostra scelta sui cookie, conservata 6 mesi in questo browser.'],
       meta: ['Meta', 'Le nostre pubblicità su Facebook e Instagram.'],
       google: ['Google Ads', 'I nostri annunci su Google.'],
       tiktok: ['TikTok', 'Le nostre pubblicità su TikTok.'],
-      origine: ['La vostra provenienza', 'La pubblicità o il sito da cui arrivate, conservato qui 30 giorni e unito alla prenotazione. Solo per noi.'] },
+      origine: ['La vostra provenienza', 'La pubblicità o il sito da cui arrivate, conservato qui 30 giorni e unito alla richiesta. Solo per noi.'] },
     tr: { invite: 'Çerezler', titre: 'Ziyaretinizin yanında bir çerez?', texte: 'İzin verirseniz Meta, Google ve TikTok, reklamlarımızı ölçmek ve size yeniden göstermek için ziyaretinizle ilgili verileri saklar. Siz seçmeden hiçbir şey gönderilmez.', lien: 'Gizlilik (Fransızca)', non: 'Tümünü reddet', oui: 'Tümünü kabul et', choix: 'Çerezlerimi seç',
-      titre2: 'Siparişinizi oluşturun', garder: 'Onayla', detail: 'Veriler: görülen sayfalar, randevu düğmesine tıklamalar, istenen veya alınan demo. Reklamlarımızı ölçmek ve size yeniden göstermek için kullanılır, ABD\'de işlenebilir.', retour: 'Geri', fermer: 'Kapat',
+      titre2: 'Siparişinizi oluşturun', garder: 'Onayla', detail: 'Veriler: görülen sayfalar, randevu düğmesine tıklamalar, istenen arama, istenen veya alınan demo. Reklamlarımızı ölçmek ve size yeniden göstermek için kullanılır, ABD\'de işlenebilir.', retour: 'Geri', fermer: 'Kapat',
       base: ['Gerekli olan', 'Her zaman dahil. Çerez tercihiniz bu tarayıcıda 6 ay saklanır.'],
       meta: ['Meta', 'Facebook ve Instagram reklamlarımız.'],
       google: ['Google Ads', 'Google reklamlarımız.'],
       tiktok: ['TikTok', 'TikTok reklamlarımız.'],
-      origine: ['Nereden geldiğiniz', 'Sizi getiren reklam veya site; burada 30 gün saklanır ve randevunuza eklenir. Yalnızca bizim için.'] }
+      origine: ['Nereden geldiğiniz', 'Sizi getiren reklam veya site; burada 30 gün saklanır ve talebinize eklenir. Yalnızca bizim için.'] }
   };
   // Le biscuit : une bouchée déjà prise, trois autres au survol ou quand on accepte.
   var num = 0;
