@@ -79,3 +79,18 @@ test("la photo préparée pour un sujet se trouve par le mot-clé, accents compr
   assert.equal(photoChoisie("x", "sujet sans photo"), null);
   assert.equal(photoChoisie("x", undefined), null);
 });
+
+test("chaque article a ses boutons de partage, en haut et à la fin", () => {
+  const { articles } = lire({ ...base, slug: "a", title: 'L\'été & "B"' });
+  const page = pageArticle(modele, articles[0], articles);
+  assert.equal(page.match(/data-partage /g).length, 2);
+  const u = encodeURIComponent("https://www.kioskpos.ch/blog/a");
+  assert.ok(page.includes(`https://wa.me/?text=${encodeURIComponent('L\'été & "B"\n')}${u}`.replace(/'/g, "&#x27;")));
+  assert.ok(page.includes(`https://www.facebook.com/sharer/sharer.php?u=${u}`));
+  assert.ok(page.includes(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`));
+  assert.match(page, /data-titre="L&#x27;été &amp; &quot;B&quot;"/);
+  assert.match(page, /data-action="instagram"/);
+  assert.match(page, /data-action="copier"/);
+  assert.match(page, /js\/partage\.js/);
+  assert.doesNotMatch(pageListe(modele, articles), /data-partage/);
+});
