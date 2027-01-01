@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { nettoyerHtml, lireArticles, pageArticle, pageListe, majSitemap, majLien, fluxRss, metierDe, avecSommaire, photoChoisie } from "./blog.mjs";
+import { nettoyerHtml, lireArticles, pageArticle, pageListe, majSitemap, majLien, fluxRss, metierDe, avecSommaire, avecAppels, photoChoisie } from "./blog.mjs";
 
 const modele = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "modele-blog.html"), "utf8");
 const lire = (...docs) => {
@@ -93,4 +93,18 @@ test("chaque article a ses boutons de partage, en haut et à la fin", () => {
   assert.match(page, /data-action="copier"/);
   assert.match(page, /js\/partage\.js/);
   assert.doesNotMatch(pageListe(modele, articles), /data-partage/);
+});
+
+test("chaque article reçoit l'appel à réserver et le formulaire, sans rien écrire dans le JSON", () => {
+  const sections = (n) => "<p>Intro</p>" + Array.from({ length: n }, (_, i) => `<h2>T${i + 1}</h2><p>texte</p>`).join("");
+  const nb = (html) => (avecAppels(html).match(/class="cta-b"/g) ?? []).length;
+  assert.deepEqual([nb("<p>x</p>"), nb("x"), nb("<h2>A</h2><p>x</p>"), nb(sections(3)), nb(sections(4)), nb(sections(11))], [1, 1, 1, 1, 2, 2]);
+  assert.match(avecAppels(sections(3)), /^<p>Intro<\/p><aside class="cta-b"/);
+  assert.match(avecAppels("<h2>A</h2><p>x</p><h2>B</h2><p>y</p>"), /^<h2>A<\/h2><p>x<\/p><aside/);
+  assert.equal(avecAppels(sections(11)).replace(/<aside[\s\S]*?<\/aside>\n/g, ""), sections(11));
+  const { articles } = lire(base);
+  const page = pageArticle(modele, articles[0], articles);
+  assert.match(page, /<section id="demo">[\s\S]*id="bookFrame" src="\/reserver\?embed=1"/);
+  assert.match(page, /tabindex="-1">Réserver votre démo/);
+  assert.doesNotMatch(pageListe(modele, articles), /#demo|bookFrame/);
 });
