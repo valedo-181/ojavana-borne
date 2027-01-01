@@ -15,6 +15,17 @@ const QUAND = {
 const RESTE = 30; // minutes : aujourd'hui compte encore s'il reste au moins ce temps dans le créneau
 let recent = [];
 
+// Nom lisible de la page d'où vient la demande, dans les 4 langues (adresses : voir SLUG dans build.py).
+const PAGES = [
+  [/^\/(es|it|tr)?\/?$/, 'Accueil'], [/reserver/, 'Page de réservation'], [/keba[bp]/, 'Kebab'], [/pizz/, 'Pizzeria'], [/burg/, 'Burger et fast-food'],
+  [/sus[hi]/, 'Sushi et asiatique'], [/tacos/, 'Poulet frit et tacos'], [/food-truck/, 'Food truck'], [/boulangerie|panaderia|panetteria|firin/, 'Boulangerie et tea-room'],
+  [/plage|playa|spiaggia|plaj/, 'Plage et camping'], [/-bar-/, 'Bar et café'], [/prix|precio|prezzo|fiyat/, 'Prix de la borne'],
+];
+function nomPage(p) {
+  const x = PAGES.find(([r]) => r.test(p));
+  return x ? `${x[1]} (${p})` : p;
+}
+
 function sameSite(req) {
   try { return new URL(req.headers.origin).host === req.headers.host; } catch (e) { return false; }
 }
@@ -59,7 +70,7 @@ module.exports = async (req, res) => {
   const row = (k, v) => `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;font-weight:700;word-break:break-word">${esc(v)}</td></tr>`;
   const small = ([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d63;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-size:13px;word-break:break-all">${esc(v)}</td></tr>`;
   const tel = (phone.startsWith('+') ? '+' : '') + digits;
-  const page = clean(b.page, 120) || 'inconnue', source = clean(b.source, 120) || 'Direct ou inconnu', origin = originRows(b.origine);
+  const page = nomPage(clean(b.page, 120)) || 'inconnue', bouton = b.bouton === 'icone' ? 'Icône de téléphone' : 'Formulaire de démo, « Rappelez-moi »', source = clean(b.source, 120) || 'Direct ou inconnu', origin = originRows(b.origine);
   // Même personne, même heure : un seul e-mail et un seul événement, même si elle touche deux fois le bouton.
   const cle = crypto.createHash('sha256').update(`${digits}|${nom.toLowerCase()}|${quand}|${Math.floor(now / 3600000)}`).digest('hex').slice(0, 40);
 
@@ -74,7 +85,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         id: 'rappel' + cle, summary: `À rappeler : ${qui}, ${phone}`, start: at(creneau.de), end: at(creneau.a), colorId: '5',
         transparency: 'transparent', reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 0 }] },
-        description: [...(etab ? [`Établissement : ${etab}`] : []), `Téléphone : ${phone}`, `Moment choisi : ${quand || 'pas de préférence'}`, `Langue : ${X.nom}`, `Demandé : ${when}`, `Page : ${page}`, `Source : ${source}`,
+        description: [...(etab ? [`Établissement : ${etab}`] : []), `Téléphone : ${phone}`, `Moment choisi : ${quand || 'pas de préférence'}`, `Langue : ${X.nom}`, `Demandé : ${when}`, `Page : ${page}`, `Bouton : ${bouton}`, `Source : ${source}`,
           ...origin.map(([k, v]) => `  ${k} : ${v}`), '', 'Marqué « Disponible » : ne bloque pas les démos.'].join('\n'),
       }),
     }).catch(e => { if (!/Google Agenda : 409/.test(e.message)) throw e; }); // 409 : déjà inscrit
@@ -84,7 +95,7 @@ module.exports = async (req, res) => {
 
   const html = mailLayout(`${esc(nom)} veut être rappelé(e)`,
     `<p style="margin:0 0 24px"><a href="tel:${tel}" style="display:inline-block;padding:16px 24px;border-radius:16px;background:#211634;color:#fff;font-size:18px;font-weight:700;text-decoration:none">Appeler le ${esc(phone)}</a></p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${row('À appeler', quand || 'Pas de préférence')}${etab ? row('Établissement', etab) : ''}${row('Agenda', agenda || 'Non inscrit (agenda indisponible)')}${row('Demandé', when)}${row('Langue', X.nom)}${row('Page', page)}${row('Source', source)}${origin.map(small).join('')}</table>`);
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${row('À appeler', quand || 'Pas de préférence')}${etab ? row('Établissement', etab) : ''}${row('Agenda', agenda || 'Non inscrit (agenda indisponible)')}${row('Demandé', when)}${row('Langue', X.nom)}${row('Page', page)}${row('Bouton', bouton)}${row('Source', source)}${origin.map(small).join('')}</table>`);
   let mail = false;
   try {
     const to = process.env.NOTIFY_EMAIL;

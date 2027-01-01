@@ -86,7 +86,7 @@
       var faux = ['prenom', 'nom', 'phone'].filter(function (k) { return !verifier(k); }); if (faux.length) { E[faux[0]].focus(); return; }
       var tel = E.phone.value.trim(), choix = quand && (quand === 'matin' ? t.m : t.s);
       go.disabled = true; go.textContent = t.envoi; $('#rp-er').textContent = '';
-      fetch('/api/rappelez-moi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prenom: E.prenom.value.trim(), nom: E.nom.value.trim(), etablissement: E.etablissement.value.trim(), phone: tel, quand: quand, website: E.website.value, lang: lg, page: location.pathname,
+      fetch('/api/rappelez-moi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prenom: E.prenom.value.trim(), nom: E.nom.value.trim(), etablissement: E.etablissement.value.trim(), phone: tel, quand: quand, website: E.website.value, lang: lg, bouton: 'icone', page: location.pathname,
         source: window.kpSource ? kpSource() : '', origine: window.kpSourceData ? kpSourceData() : null }) })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
