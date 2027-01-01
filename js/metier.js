@@ -1,3 +1,5 @@
+/* Offre Nouvelle Année : disparaît le 1er février 2027 à minuit, heure suisse */
+if (Date.now() >= Date.UTC(2027, 0, 31, 23)) document.querySelectorAll('[data-offre]').forEach(function (e) { e.remove(); });
 /* Pages par métier : formulaire de réservation intégré et barre flottante, comme sur l'accueil. */
 (function () {
   var f = document.getElementById('bookFrame'), nav = document.querySelector('.nav'),
