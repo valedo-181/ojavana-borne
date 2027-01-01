@@ -1,6 +1,6 @@
 # O'javana – landing page de la borne de commande
 
-Site statique (HTML, images, vidéos). Déployé sur Vercel, qui sert `index.html` à la racine. Seul build : `node outils/blog.mjs`, qui fabrique la rubrique « Conseils ».
+Site statique (HTML, images, vidéos). Déployé sur Vercel, qui sert `index.html` à la racine. Build : `node outils/blog.mjs`, qui fabrique la rubrique « Conseils », puis `node outils/vitesse.mjs`, qui allège les pages.
 
 ## Blog « Conseils » (/blog)
 
@@ -16,3 +16,8 @@ Site statique (HTML, images, vidéos). Déployé sur Vercel, qui sert `index.htm
 Statistiques : script Altiseo sans cookies, avant `</head>` de chaque page publique (et dans le modèle du blog).
 
 Fichiers pour les moteurs et les IA : `llms.txt` (résumé du site, à mettre à jour si les prix ou les pages changent) et `f3fee78d9f6a467da4b4364d00733f39.txt` (preuve de propriété IndexNow, utilisée par Altiseo ; ne pas supprimer).
+
+## Vitesse
+- `outils/vitesse.mjs` ne tourne que sur Vercel : styles écrits dans la page, scripts compactés et différés, `width`/`height` et `srcset` ajoutés aux images. Les fichiers du dépôt restent lisibles : on les modifie comme avant. En ligne, le code source des pages est donc différent de celui du dépôt.
+- Tester : copier le site dans un dossier, puis `node outils/vitesse.mjs <copie>` (jamais sur le dépôt).
+- Nouvelle photo : la mettre dans `img/`, lancer `python3 outils/images.py` (crée les versions légères dans `img/l/`), et donner un `sizes` à la balise. Une photo remplacée doit changer de nom : le navigateur la garde un an.

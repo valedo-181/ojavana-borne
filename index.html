@@ -27,13 +27,13 @@
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
 <meta name="theme-color" content="#f6ecde">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-2.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/pied.css">
 <link rel="stylesheet" href="/css/rappel.css">
 <link rel="stylesheet" href="/css/accueil.css">
-<link rel="preload" as="image" href="/img/ecran-curtis.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/ecran-curtis.webp" imagesizes="(max-width:860px) 26vh, min(42vh,474px)" type="image/webp" fetchpriority="high">
 <title>Borne de commande restaurant en Suisse | KioskPOS</title>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce compliqué à utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Vos clients choisissent avec de grandes images et quelques touches, comme sur un smartphone. Et pour votre équipe, l'interface suit la même logique que la caisse O'javana."}}, {"@type": "Question", "name": "Est-ce adapté à mon restaurant ?", "acceptedAnswer": {"@type": "Answer", "text": "La borne est pensée pour les fast-foods, snacks, kebabs, burgers, pizzerias et cafés qui ont des heures de pointe. Elle existe sur pied ou sur comptoir. La démo sert justement à vérifier qu'elle convient à votre espace."}}, {"@type": "Question", "name": "Comment les commandes arrivent-elles en cuisine ?", "acceptedAnswer": {"@type": "Answer", "text": "Directement, dès que le client a payé. Elles s'affichent sur un écran de cuisine (en option) ou sortent sur l'imprimante de la cuisine, sans ressaisie."}}, {"@type": "Question", "name": "La borne de commande accepte-t-elle TWINT ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La borne accepte TWINT, Visa, Mastercard et PostFinance, sur le terminal de paiement fixé à côté de l'écran."}}, {"@type": "Question", "name": "Combien coûte une borne de commande pour un restaurant ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement commence à CHF 49.– par mois, hors TVA : logiciel de la caisse et de la borne, maintenance et support. Le matériel, l'installation et les frais de carte s'ajoutent. Vous recevez une offre écrite, sans engagement."}}, {"@type": "Question", "name": "Est-elle compatible avec mon système de caisse ?", "acceptedAnswer": {"@type": "Answer", "text": "La borne fonctionne avec la caisse O'javana. C'est ce qui permet un seul système, une seule carte et zéro double saisie. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana."}}, {"@type": "Question", "name": "Combien de temps faut-il pour l'installation ?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe."}}, {"@type": "Question", "name": "Pourquoi installer une borne de commande dans un fast-food ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour servir plus de clients à l'heure de pointe sans ajouter de personnel au comptoir. Les clients commandent en parallèle, la borne propose un supplément à chaque commande et la cuisine reçoit des commandes claires, sans erreur de saisie."}}, {"@type": "Question", "name": "Intervenez-vous partout en Suisse ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous installons et suivons la borne de commande dans toute la Suisse, avec un support en français, en allemand, en anglais et en italien. La démo sur place se réserve en ligne partout en Suisse : indiquez l'adresse de votre restaurant, et les créneaux proposés tiennent compte du temps de trajet. Pour le Tessin et les vallées les plus éloignées, écrivez-nous à info@kioskpos.ch : nous organisons la démo avec vous."}}]}, {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "KioskPOS", "description": "Bornes de commande pour fast-foods, snacks et restaurants dans toute la Suisse.", "url": "https://www.kioskpos.ch/", "email": "info@kioskpos.ch", "image": "https://www.kioskpos.ch/img/hero-krousty.jpg", "parentOrganization": {"@type": "Organization", "name": "MetaPlexus Sàrl"}, "address": {"@type": "PostalAddress", "streetAddress": "Rue des Saars 115", "postalCode": "2000", "addressLocality": "Neuchâtel", "addressRegion": "NE", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Suisse"}, "priceRange": "CHF"}]</script>
 <script src="/js/cookies.js"></script>
@@ -85,7 +85,7 @@
 <main>
 <!-- 1. OUVERTURE : trois panneaux, la borne voyage de l'un à l'autre (js/accueil.js) -->
 <div class="ouv" id="top">
-<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""></div></div></div></div>
+<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"></div></div></div></div>
 <div class="pans">
 <section class="pan p1">
 <div class="mot" aria-hidden="true"><svg class="" viewBox="0 0 220 120" preserveAspectRatio="none"><text>KEBAB</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>BURGER</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>PIZZA</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>TACOS</text></svg></div>
@@ -113,11 +113,11 @@
 <button class="m-pause" type="button" aria-pressed="false" aria-label="Mettre le défilement en pause" hidden><i></i></button>
 </div>
 <div class="m-vue"><div class="m-piste"><ul>
-<li><a href="/borne-de-commande-kebab" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Kebab</span></a></li>
-<li><a href="/borne-de-commande-pizzeria" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Pizzeria</span></a></li>
-<li><a href="/borne-de-commande-burger-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Burger</span></a></li>
-<li><a href="/borne-de-commande-sushi-asiatique" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Sushi</span></a></li>
-<li><a href="/borne-de-commande-poulet-frit-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Tacos</span></a></li>
+<li><a href="/borne-de-commande-kebab" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Kebab</span></a></li>
+<li><a href="/borne-de-commande-pizzeria" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Pizzeria</span></a></li>
+<li><a href="/borne-de-commande-burger-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Burger</span></a></li>
+<li><a href="/borne-de-commande-sushi-asiatique" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Sushi</span></a></li>
+<li><a href="/borne-de-commande-poulet-frit-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Tacos</span></a></li>
 </ul></div></div>
 </section>
 
@@ -129,7 +129,7 @@
 <p class="prix"><span>CHF</span> <b>1'999.–</b></p>
 <p class="fin">Vous avez déjà une caisse ? L'installation est offerte.</p><p class="fin">Jusqu'au 31 janvier 2027.</p>
 <a class="btn" href="#demo">Réserver ma démo gratuite</a>
-</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Borne de commande 23,8 pouces sur pied" loading="lazy"></div>
+</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Borne de commande 23,8 pouces sur pied" loading="lazy" sizes="(max-width:900px) 285px, 393px"></div>
 </section>
 
 <!-- 2. LA BORNE ET LE FILM -->
@@ -137,7 +137,7 @@
 <div class="wrap">
 <h2>Un seul objet au comptoir.</h2>
 <div class="deux"><p>Un écran anti-reflet, sur pied ou sur comptoir. Le terminal de paiement sur le côté, le lecteur de fidélité sous l'écran, le ticket avec le numéro de commande.</p><p>La borne fait partie de la caisse O'javana. Un seul interlocuteur, une seule carte à gérer, aucune double saisie.</p></div>
-<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy"><span>Voir le film (1 min)</span></button>
+<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy" sizes="(max-width:860px) 120vw, (max-width:1352px) 92vw, 1240px"><span>Voir le film (1 min)</span></button>
 </div>
 </section>
 
@@ -160,7 +160,7 @@
 <!-- 4. CINQ GESTES -->
 <section class="nuit dark" id="fonctionnement">
 <div class="wrap">
-<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Borne de commande 23,8 pouces sur pied" loading="lazy">
+<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Borne de commande 23,8 pouces sur pied" loading="lazy" sizes="(max-width:860px) 336px, 495px">
 <div class="d">
 <h2>Comment fonctionne la borne de commande, en cinq gestes.</h2>
 <ol>
@@ -217,10 +217,10 @@
 </div>
 <div class="pay">
 <span>Paiements acceptés sur la borne</span>
-<img src="/img/pay-twint.png" alt="TWINT" loading="lazy">
-<img src="/img/pay-visa.png" alt="Visa" loading="lazy">
-<img src="/img/pay-mastercard.png" alt="Mastercard" loading="lazy">
-<img src="/img/pay-postfinance.png" alt="PostFinance" loading="lazy">
+<img src="/img/pay-twint.webp" alt="TWINT" loading="lazy">
+<img src="/img/pay-visa.webp" alt="Visa" loading="lazy">
+<img src="/img/pay-mastercard.webp" alt="Mastercard" loading="lazy">
+<img src="/img/pay-postfinance.webp" alt="PostFinance" loading="lazy">
 </div>
 </div>
 </section>
@@ -243,12 +243,12 @@
 <button type="button" data-ville="Lausanne" aria-pressed="false">Lausanne</button>
 </div>
 <div class="gallery" id="gallery" tabindex="0" aria-label="Installations, faire défiler horizontalement">
-<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Borne de commande chez Pizza'Fun à Neuchâtel" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Deux bornes de commande chez Bao Boys, restaurant asiatique à Neuchâtel" loading="lazy" style="object-position:50% 50%"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="Borne de commande chez Big Boss Snack Bar à La Neuveville" loading="lazy"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
-<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Borne de commande chez Curtis à Courtelary" loading="lazy"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Deux bornes de commande chez Krousty à Lausanne" loading="lazy" style="object-position:0% 50%"><figcaption>Krousty<span>Lausanne</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Borne de commande chez Giga Tacos à Lausanne" loading="lazy"><figcaption>Giga Tacos<span>Lausanne</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Borne de commande chez Pizza'Fun à Neuchâtel" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Deux bornes de commande chez Bao Boys, restaurant asiatique à Neuchâtel" loading="lazy" style="object-position:50% 50%" sizes="(max-width:560px) 75vw, 397px"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="Borne de commande chez Big Boss Snack Bar à La Neuveville" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
+<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Borne de commande chez Curtis à Courtelary" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Deux bornes de commande chez Krousty à Lausanne" loading="lazy" style="object-position:0% 50%" sizes="(max-width:560px) 167vw, 884px"><figcaption>Krousty<span>Lausanne</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Borne de commande chez Giga Tacos à Lausanne" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Giga Tacos<span>Lausanne</span></figcaption></figure>
 </div>
 </div>
 </section>

@@ -30,11 +30,11 @@
     anim.currentTime = (1000 + tour) * l / VITESSE * 1000;
     anim.playbackRate = rythme;
   }
+  // Premier appel juste après la mise en page : la mesure ne force aucun calcul de plus
   new ResizeObserver(mesurer).observe(un);
   addEventListener('resize', mesurer);
-  mesurer();
   // Ralentit et repart en douceur au lieu de s'arrêter net
-  function regler() { if (!boucle) { avant = performance.now(); boucle = requestAnimationFrame(pas); } }
+  function regler() { if (anim && !boucle) { avant = performance.now(); boucle = requestAnimationFrame(pas); } }
   function pas(t) {
     var c = cible(), dt = Math.min(50, Math.max(0, t - avant)); avant = t;
     rythme = c + (rythme - c) * Math.exp(-dt / 220);
@@ -42,14 +42,14 @@
     anim.playbackRate = rythme;
     boucle = rythme === c ? 0 : requestAnimationFrame(pas);
   }
-  function figer() { rythme = 0; anim.playbackRate = 0; }
-  function decaler(px) { anim.currentTime -= px / VITESSE * 1000; }
+  function figer() { rythme = 0; if (anim) anim.playbackRate = 0; }
+  function decaler(px) { if (anim) anim.currentTime -= px / VITESSE * 1000; }
   pause.addEventListener('click', function () { arret = !arret; pause.setAttribute('aria-pressed', String(arret)); regler(); });
   vue.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { survol = true; regler(); } });
   vue.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { survol = false; regler(); } });
   // Au clavier : le bandeau s'arrête et amène le métier choisi au bord gauche
   vue.addEventListener('focusin', function (e) {
-    if (!e.target.matches(':focus-visible')) return;
+    if (!anim || !e.target.matches(':focus-visible')) return;
     clavier = true; figer();
     var place = e.target.getBoundingClientRect().left - un.getBoundingClientRect().left - pause.parentNode.getBoundingClientRect().left;
     anim.currentTime = (1000 + Math.max(0, place) / large) * large / VITESSE * 1000;

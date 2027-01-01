@@ -5,7 +5,10 @@
   var calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   // Une seule mise à jour par image affichée, pour tout ce qui suit le défilement
   var suivis = [], attente = false;
-  function suivre(f) { suivis.push(f); f(); }
+  function suivre(f) { suivis.push(f); if (!depart) f(); }
+  // Premier passage juste après la première mise en page, avant l'affichage : mesurer ne force aucun calcul de plus
+  var depart = window.ResizeObserver && new ResizeObserver(function () { depart.disconnect(); depart = null; maj(); });
+  if (depart) depart.observe(document.documentElement);
   function maj() { attente = false; suivis.forEach(function (f) { f(); }); }
   function demander() { if (!attente) { attente = true; requestAnimationFrame(maj); } }
   addEventListener('scroll', demander, { passive: true });
@@ -24,9 +27,14 @@
       { img: 'gigatacos', chez: 'Giga Tacos, Lausanne', c: ['#f9e6e2', '#d9403f', '#f2cdc6', '#ecb8af', '#a51f27', '#43090f'] }
     ];
     var N = ['--c1', '--mot', '--c2', '--c3', '--fort', '--fonce'];
-    var src = function (f) { return '/img/ecran-' + f.img + '.webp'; };
     var kio = $('.kio', ouv), sol = $('.sol2', ouv), dessous = $('.dessous', ouv), dessus = $('.dessus', ouv);
     var mots = $$('.mot svg', ouv), pts = $$('.pts2 button', ouv), chez = $('#chez');
+    // Même largeur d'image que celle choisie par le navigateur au départ (versions de outils/images.py)
+    var large = null, src = function (f) {
+      if (large === null) large = (/-(\d+)\.webp$/.exec(dessous.currentSrc) || [, ''])[1];
+      return large ? '/img/l/ecran-' + f.img + '-' + large + '.webp' : '/img/ecran-' + f.img + '.webp';
+    };
+    function mettre(el, f) { el.src = src(f); el.removeAttribute('srcset'); }
     var i = 0, auto = !calme, minuterie, base = 0, cran = 0;
     // Les écrans suivants sont chargés après la page
     function charger() { F.forEach(function (f) { new Image().src = src(f); }); }
@@ -50,8 +58,8 @@
       mots.forEach(function (s, j) { s.setAttribute('class', j === n ? '' : j === v ? 'av' : 'ap'); });
       pts.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === n)); });
       chez.textContent = f.chez;
-      dessous.src = src(F[v]); dessus.src = src(f);
-      if (!calme && dessus.animate) dessus.animate([{ clipPath: 'inset(25.5% 0 74.5% 0)' }, { clipPath: 'inset(0 0 74.5% 0)' }], { duration: 800, easing: 'cubic-bezier(.7,0,.2,1)' }).onfinish = function () { dessous.src = src(F[i]); };
+      mettre(dessous, F[v]); mettre(dessus, f);
+      if (!calme && dessus.animate) dessus.animate([{ clipPath: 'inset(25.5% 0 74.5% 0)' }, { clipPath: 'inset(0 0 74.5% 0)' }], { duration: 800, easing: 'cubic-bezier(.7,0,.2,1)' }).onfinish = function () { mettre(dessous, F[i]); };
       armer();
     }
     function armer() {
@@ -216,10 +224,11 @@
 
   /* ----- Barres du haut et du bas ----- */
   (function () {
-    var bar = $('#bar'), boutons = $$('main .btn').filter(function (b) { return b.closest('noscript') === null; }), liens = $$('.nav .links a[href^="#"]'), rubriques = liens.map(function (a) { return $(a.getAttribute('href')); }), avant = scrollY, cache = false, actif = -1;
+    var bar = $('#bar'), boutons = $$('main .btn').filter(function (b) { return b.closest('noscript') === null; }), liens = $$('.nav .links a[href^="#"]'), rubriques = liens.map(function (a) { return $(a.getAttribute('href')); }), avant = null, cache = false, actif = -1;
     suivre(function () {
       var y = scrollY, vh = innerHeight, dr = demo.getBoundingClientRect(), fr = cadre.getBoundingClientRect(), bas = ouv.getBoundingClientRect().bottom;
       var ouvert = btn.getAttribute('aria-expanded') === 'true';
+      if (avant === null) avant = y;
       // Dans l'ouverture : la barre s'efface quand on descend et revient quand on remonte
       if (y < 40 || bas < 90 || epingle()) cache = false; else if (y > avant + 4) cache = true; else if (y < avant - 4) cache = false;
       if (Math.abs(y - avant) > 4) avant = y;

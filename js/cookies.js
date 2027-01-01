@@ -89,7 +89,9 @@
       b.insertAdjacentHTML('afterbegin', biscuit());
       b.addEventListener('click', function () { ouvrir(true); });
     });
-    var t = T[document.documentElement.lang] || T.fr, el = null, retourA = null;
+    var t = T[document.documentElement.lang] || T.fr, el = null, retourA = null, neuf = true;
+    // Inutile à la création : l'écran est déjà en haut, et scrollTop forcerait un calcul de mise en page
+    function enHaut() { if (!neuf) el.querySelector('.c-ecran').scrollTop = 0; }
     function creer() {
       el = document.createElement('div');
       el.className = 'borne-c plie range';
@@ -122,14 +124,14 @@
     function plier(oui) {
       el.classList.toggle('plie', oui);
       el.querySelector('.c-socle').setAttribute('aria-expanded', String(!oui));
-      if (!oui) el.querySelector('.c-ecran').scrollTop = 0; else vue(1, false);
+      if (!oui) enHaut(); else vue(1, false);
     }
     function vue(n, focus) {
       el.querySelector('#kpct').textContent = n === 1 ? t.titre : t.titre2;
       el.querySelectorAll('[data-v]').forEach(function (v) { v.hidden = v.getAttribute('data-v') !== String(n); });
       el.querySelector('[data-a="retour"]').textContent = lire() ? t.fermer : t.retour;
       el.querySelectorAll('input[value]').forEach(function (i) { i.checked = ok(i.value); });
-      el.querySelector('.c-ecran').scrollTop = 0;
+      enHaut();
       if (focus) el.querySelector('#kpct').focus({ preventScroll: true });
     }
     function fermer() {
@@ -142,9 +144,12 @@
       if (demande) retourA = document.activeElement;
       plier(false);
       vue(demande ? 2 : 1, false);
-      el.offsetHeight; // position de départ de l'animation
+      neuf = false;
+      // Position de départ de l'animation : à l'arrivée sur la page, on attend la première image au lieu de forcer un calcul
+      if (!demande) return requestAnimationFrame(function () { requestAnimationFrame(function () { if (!lire()) el.classList.remove('range'); }); });
+      el.offsetHeight;
       el.classList.remove('range');
-      if (demande) setTimeout(function () { el.querySelector('#kpct').focus({ preventScroll: true }); }, 50);
+      setTimeout(function () { el.querySelector('#kpct').focus({ preventScroll: true }); }, 50);
     };
     if (!lire()) {
       ouvrir(false);

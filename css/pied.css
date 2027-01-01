@@ -27,11 +27,11 @@
 .b-cookie:hover .croc:nth-of-type(2),.miam .croc{transform:scale(1)}
 .miam .croc:nth-of-type(3){transition-delay:.2s}.miam .croc:nth-of-type(4){transition-delay:.4s}
 /* Bandeau : une petite borne de commande, ouverte à l'arrivée ; l'écran se replie et se déplie quand on touche le socle */
-.borne-c{position:fixed;left:24px;bottom:24px;z-index:60;width:416px;max-width:calc(100% - 16px);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;box-sizing:border-box;padding:8px 8px 0;border-radius:32px;background:#0c0d0e;color:#17181a;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 32px 64px -24px rgba(12,13,14,.7);font:400 1rem/1.5 Archivo,system-ui,sans-serif;text-align:left;transition:translate .35s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),bottom .45s cubic-bezier(.2,.9,.25,1),padding .45s,transform .5s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility .5s}
+.borne-c{position:fixed;left:24px;bottom:24px;z-index:60;width:416px;max-width:calc(100% - 16px);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;box-sizing:border-box;padding:8px 8px 0;border-radius:32px;background:#0c0d0e;color:#17181a;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 32px 64px -24px rgba(12,13,14,.7);font:400 1rem/1.5 Archivo,system-ui,sans-serif;text-align:left;transition:translate .35s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),bottom .45s cubic-bezier(.2,.9,.25,1),padding .45s,transform .5s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility 0s var(--dv,0s)}/* visibility ne s'anime pas : il change d'un coup, après --dv quand on cache */
 .borne-c *{box-sizing:border-box}
-.borne-c.range{transform:translateY(calc(100% + 32px));opacity:0;visibility:hidden}
+.borne-c.range{--dv:.5s;transform:translateY(calc(100% + 32px));opacity:0;visibility:hidden}
 .borne-c .c-ecran{overflow:auto;overscroll-behavior:contain;padding:24px;border-radius:24px;background:#fff}
-.borne-c .c-corps{display:grid;grid-template-rows:1fr;flex:0 1 auto;min-height:0;transition:grid-template-rows .45s cubic-bezier(.2,.9,.25,1),visibility .45s}
+.borne-c .c-corps{display:grid;grid-template-rows:1fr;flex:0 1 auto;min-height:0;transition:grid-template-rows .45s cubic-bezier(.2,.9,.25,1),visibility 0s var(--dc,0s)}
 .borne-c .c-corps>div{display:flex;min-height:0;overflow:hidden;border-radius:24px}
 .borne-c .c-corps .c-ecran{flex:1;min-width:0}
 .borne-c .c-socle{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 16px;border-radius:24px;background:none;text-align:left}
@@ -42,8 +42,8 @@
 /* Repliée : en bas, plus haut sur l'accueil (css/accueil.css) pour laisser libre le bouton « Réserver » */
 .borne-c.plie{width:208px;padding:4px}
 .borne-c.plie.monte{translate:0 -136px}/* un bouton de la page passe dessous : elle se pousse au-dessus */
-.borne-c.plie.discrete{opacity:0;visibility:hidden}/* téléphone et tablette : effacée pendant qu'on remplit le formulaire */
-.borne-c.plie .c-corps{grid-template-rows:0fr;visibility:hidden}
+.borne-c.plie.discrete{--dv:.3s;opacity:0;visibility:hidden}/* téléphone et tablette : effacée pendant qu'on remplit le formulaire */
+.borne-c.plie .c-corps{--dc:.45s;grid-template-rows:0fr;visibility:hidden}
 .borne-c.plie .c-socle{padding-left:8px}
 .borne-c.plie .c-socle::after{transform:rotate(180deg)}
 .borne-c.plie .c-socle .marque{display:none}.borne-c.plie .c-socle .biscuit,.borne-c.plie .c-socle .invite{display:block}
