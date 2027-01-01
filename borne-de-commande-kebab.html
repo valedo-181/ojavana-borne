@@ -28,7 +28,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/pied.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle borne de commande choisir pour un kebab ?", "acceptedAnswer": {"@type": "Answer", "text": "Une borne qui laisse le client composer lui-même son kebab, qui accepte TWINT et les cartes, et qui envoie la commande en cuisine sans ressaisie. La borne KioskPOS a un écran tactile de 23,8 pouces et se pose sur pied ou sur comptoir."}}, {"@type": "Question", "name": "Le client peut-il demander « sans oignons » ou « sauce à part » ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il fait ses choix lui-même à l'écran et les vérifie avant de payer. La cuisine reçoit exactement ce qu'il a choisi."}}, {"@type": "Question", "name": "Mon local est petit. La borne passe-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle existe sur pied ou sur comptoir. Pendant la démo, on regarde votre espace avec vous pour vérifier qu'elle convient."}}, {"@type": "Question", "name": "La borne remplace-t-elle le comptoir ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les clients qui préfèrent commander au comptoir peuvent continuer. La borne prend une partie des commandes, et vous gardez du temps pour cuisiner et accueillir."}}, {"@type": "Question", "name": "Fonctionne-t-elle avec ma caisse actuelle ?", "acceptedAnswer": {"@type": "Answer", "text": "La borne fonctionne avec la caisse O'javana : un seul système et une seule carte à gérer. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana."}}, {"@type": "Question", "name": "Combien coûte une borne de commande pour un kebab ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement commence à CHF 49.– par mois, hors TVA. Le matériel, l'installation et les frais de carte s'ajoutent. On vous explique tout pendant la démo, qui est gratuite et sans engagement."}}, {"@type": "Question", "name": "En combien de temps est-elle installée ?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.kioskpos.ch/"}, {"@type": "ListItem", "position": 2, "name": "Borne de commande pour kebab", "item": "https://www.kioskpos.ch/borne-de-commande-kebab"}]}]</script>
+<script src="/js/cookies.js"></script>
 <script src="/js/source.js"></script>
 <script src="/js/visite.js" defer></script>
 <script src="/js/meta-pixel.js" defer></script>
@@ -171,12 +173,10 @@
 
 </main>
 
-<footer>
-<div class="wrap">
-<span><strong>KioskPOS by O'javana</strong> · <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a> · Bornes et caisses installées et suivies dans toute la Suisse</span>
-<span>Borne de commande : <a href="/borne-de-commande-pizzeria">Pizzeria</a> · <a href="/borne-de-commande-burger-fast-food">Burger et fast-food</a> · <a href="/borne-de-commande-sushi-asiatique">Sushi et restaurant asiatique</a> · <a href="/borne-de-commande-boulangerie-tea-room">Boulangerie et tea-room</a> · <a href="/borne-de-commande-food-truck">Food truck</a> · <a href="/borne-de-commande-bar-cafe">Bar et café</a> · <a href="/borne-de-commande-restaurant-plage-camping">Plage et camping</a> · <a href="/borne-de-commande-poulet-frit-tacos">Poulet frit et tacos</a> · <a href="/borne-de-commande-prix">Prix</a></span>
-<span><a href="/kioskpos/mentions-legales">Mentions légales</a> · <a href="/kioskpos/confidentialite">Confidentialité</a></span>
-</div>
+<footer class="pied">
+<div class="ligne"><a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>
+<nav aria-label="Informations légales"><a href="/kioskpos/mentions-legales">Mentions légales</a><a href="/kioskpos/confidentialite">Confidentialité</a><button type="button" class="b-cookie" data-cookies>Gérer les cookies</button></nav></div>
+<div class="geant" role="img" aria-label="KioskPOS"></div>
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">

@@ -1,10 +1,12 @@
 /* Pixel Meta (Facebook) de KioskPOS.
    Mettre l'identifiant du pixel (Gestionnaire d'événements Meta) entre les guillemets.
-   Tant qu'il est vide, ce fichier ne charge rien et n'envoie rien à Meta. */
+   Tant qu'il est vide, ce fichier ne charge rien et n'envoie rien à Meta.
+   Ne démarre qu'avec l'accord de la personne (js/cookies.js, chargé avant). */
 (function () {
   var PIXEL_ID = '3330166367192835';
   window.kpTrack = function () {};
-  if (!PIXEL_ID) return;
+  if (!PIXEL_ID || !window.kpConsent) return;
+  kpConsent.quand('meta', function () {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -19,4 +21,5 @@
     var a = e.target.closest && e.target.closest('a[href*="reserver"], a[href*="calendar.app.google"], a[href="#demo"]');
     if (a) fbq('trackCustom', 'ClicReserver');
   }, true);
+  });
 })();

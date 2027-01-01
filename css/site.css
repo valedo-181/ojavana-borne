@@ -101,11 +101,7 @@ section{padding:120px 0}
 .faq details[open] summary::after{transform:rotate(180deg)}
 .faq details p{padding:0 48px 24px 0;color:var(--texte)}
 .faq .more{margin-top:40px;font-size:1.0938rem}
-/* Pied de page */
-footer{background:var(--nuit);color:var(--clair-2);padding:56px 0 128px;font-size:.9688rem;line-height:1.9}
-footer .wrap{display:grid;gap:24px}
-footer strong{color:#fff;font-weight:650}
-footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+/* Pied de page et cookies : css/pied.css */
 /* Barre du bas */
 .bar{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));z-index:40;width:calc(100% - 16px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 24px;border-radius:32px;background:rgba(12,13,14,.88);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 40px -16px rgba(12,13,14,.6);color:#fff;transform:translate(-50%,calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .5s var(--spring),opacity .3s,visibility .5s}
 .bar.on{transform:translate(-50%,0);opacity:1;visibility:visible}

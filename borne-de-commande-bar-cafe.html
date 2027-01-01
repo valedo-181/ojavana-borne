@@ -28,7 +28,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/pied.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Une borne de commande est-elle utile dans un bar ou un café ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, si vous avez des moments où tout le monde commande en même temps : midi, l'apéro, un match, un concert. Le reste du temps, le comptoir fonctionne comme avant."}}, {"@type": "Question", "name": "Et pour la vente d'alcool ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre équipe garde le contrôle : elle remet la boisson en main propre et vérifie l'âge du client avant de servir, comme aujourd'hui."}}, {"@type": "Question", "name": "Chacun peut-il payer sa part ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le plus simple est que chacun passe sa propre commande à la borne et la paie directement."}}, {"@type": "Question", "name": "Mon local est petit. La borne passe-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle existe sur pied ou sur comptoir. Pendant la démo, on regarde votre espace avec vous pour vérifier qu'elle convient."}}, {"@type": "Question", "name": "La borne remplace-t-elle le comptoir ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les clients qui préfèrent commander au comptoir peuvent continuer. La borne prend une partie des commandes, et vous gardez du temps pour cuisiner et accueillir."}}, {"@type": "Question", "name": "Fonctionne-t-elle avec ma caisse actuelle ?", "acceptedAnswer": {"@type": "Answer", "text": "La borne fonctionne avec la caisse O'javana : un seul système et une seule carte à gérer. Si vous avez une autre caisse, on vous montre en démo comment passer à O'javana."}}, {"@type": "Question", "name": "Combien coûte une borne de commande pour un bar ou un café ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement commence à CHF 49.– par mois, hors TVA. Le matériel, l'installation et les frais de carte s'ajoutent. On vous explique tout pendant la démo, qui est gratuite et sans engagement."}}, {"@type": "Question", "name": "En combien de temps est-elle installée ?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 48 heures et 5 jours. On programme votre carte, on installe la borne et on forme votre équipe."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.kioskpos.ch/"}, {"@type": "ListItem", "position": 2, "name": "Borne de commande pour bar et café", "item": "https://www.kioskpos.ch/borne-de-commande-bar-cafe"}]}]</script>
+<script src="/js/cookies.js"></script>
 <script src="/js/source.js"></script>
 <script src="/js/visite.js" defer></script>
 <script src="/js/meta-pixel.js" defer></script>
@@ -156,12 +158,10 @@
 
 </main>
 
-<footer>
-<div class="wrap">
-<span><strong>KioskPOS by O'javana</strong> · <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a> · Bornes et caisses installées et suivies dans toute la Suisse</span>
-<span>Borne de commande : <a href="/borne-de-commande-kebab">Kebab</a> · <a href="/borne-de-commande-pizzeria">Pizzeria</a> · <a href="/borne-de-commande-burger-fast-food">Burger et fast-food</a> · <a href="/borne-de-commande-sushi-asiatique">Sushi et restaurant asiatique</a> · <a href="/borne-de-commande-boulangerie-tea-room">Boulangerie et tea-room</a> · <a href="/borne-de-commande-food-truck">Food truck</a> · <a href="/borne-de-commande-restaurant-plage-camping">Plage et camping</a> · <a href="/borne-de-commande-poulet-frit-tacos">Poulet frit et tacos</a> · <a href="/borne-de-commande-prix">Prix</a></span>
-<span><a href="/kioskpos/mentions-legales">Mentions légales</a> · <a href="/kioskpos/confidentialite">Confidentialité</a></span>
-</div>
+<footer class="pied">
+<div class="ligne"><a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>
+<nav aria-label="Informations légales"><a href="/kioskpos/mentions-legales">Mentions légales</a><a href="/kioskpos/confidentialite">Confidentialité</a><button type="button" class="b-cookie" data-cookies>Gérer les cookies</button></nav></div>
+<div class="geant" role="img" aria-label="KioskPOS"></div>
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
