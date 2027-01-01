@@ -15,7 +15,7 @@
   if (Date.now() >= Date.UTC(2027, 0, 31, 23)) { var promo = $('#promo'); if (promo) promo.remove(); }
 
   /* ----- Ouverture : le mot, l'écran du client et les couleurs changent ensemble ----- */
-  var ouv = $('#top');
+  var ouv = $('#top'), nav = $('.nav'), epingle = function () { return false; };
   (function () {
     var F = [
       { img: 'curtis', chez: 'Curtis, Courtelary', c: ['#f6ecde', '#e0b77a', '#ecd9bd', '#e3c9a4', '#8a5426', '#33241a'] },
@@ -27,7 +27,7 @@
     var src = function (f) { return '/img/ecran-' + f.img + '.webp'; };
     var kio = $('.kio', ouv), sol = $('.sol2', ouv), dessous = $('.dessous', ouv), dessus = $('.dessus', ouv);
     var mots = $$('.mot svg', ouv), pts = $$('.pts2 button', ouv), chez = $('#chez');
-    var i = 0, auto = !calme, minuterie;
+    var i = 0, auto = !calme, minuterie, base = 0, cran = 0;
     // Les écrans suivants sont chargés après la page
     function charger() { F.forEach(function (f) { new Image().src = src(f); }); }
     if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
@@ -43,7 +43,7 @@
     }
     if (document.fonts && document.fonts.load) document.fonts.load('100px Anton', mots.map(function (s) { return s.textContent; }).join('')).then(poser, poser); else poser();
     function montrer(n, clic) {
-      if (clic) { auto = false; ouv.classList.add('fige'); }
+      if (clic) { auto = false; ouv.classList.add('fige'); base = (n - cran + F.length) % F.length; }
       if (n === i) return;
       var v = i, f = F[n]; i = n;
       N.forEach(function (k, j) { document.documentElement.style.setProperty(k, f.c[j]); });
@@ -61,9 +61,9 @@
     pts.forEach(function (b, j) { b.addEventListener('click', function () { montrer(j, true); }); });
     armer();
     // La borne voyage d'un panneau à l'autre
-    var L = function (a, b, t) { return a + (b - a) * t; }, p2 = $('.p2', ouv), p3 = $('.p3', ouv), liste = $('ul', p3);
+    var L = function (a, b, t) { return a + (b - a) * t; }, p2 = $('.p2', ouv), p3 = $('.p3', ouv), liste = $('ul', p3), p1 = $('.p1', ouv), retenue = defiler();
     suivre(function () {
-      var h = innerHeight, w = document.documentElement.clientWidth, t = Math.max(0, Math.min(2, scrollY / p2.offsetTop));
+      var h = innerHeight, w = document.documentElement.clientWidth, t = Math.max(0, Math.min(2, (scrollY - retenue()) / p1.offsetHeight));
       if (scrollY > ouv.offsetHeight) return;
       var C = w <= 860 ? [[0, 0, 1, 5], [w * .27, h * .05, 1, -5], [0, liste.offsetTop + liste.offsetHeight + 18 - kio.offsetTop + .18 * kio.offsetHeight, 1.4, 0]]
         : [[w * -.012, 0, 1, 5], [w * .095, h * .02, 1.04, -5], [w * .01, h * .45, 1.66, 0]];
@@ -72,6 +72,92 @@
       sol.style.transform = 'translateX(' + L(a[0], b[0], e) + 'px)';
       sol.style.opacity = t > 1 ? .48 * (1 - e) : '';
     });
+
+    // Le premier panneau reste en place tant que les quatre cuisines ne sont pas passées : un geste, une cuisine.
+    // Renvoie de combien de pixels le panneau est retenu. Mouvement réduit : pas de retenue, les traits de droite suffisent.
+    function defiler() {
+      if (calme) return function () { return 0; };
+      var piste = document.createElement('div'), reperes = [], n = F.length - 1;
+      piste.className = 'p1-piste';
+      p1.parentNode.insertBefore(piste, p1); piste.appendChild(p1);
+      // Au doigt, le navigateur s'arrête sur chaque repère (scroll-snap, css/accueil.css)
+      F.forEach(function (_, j) { var r = document.createElement('i'); r.style.setProperty('--n', j); reperes.push(piste.appendChild(r)); });
+      var lieu = function (j) { return Math.round(reperes[j].getBoundingClientRect().top + scrollY); };
+      var pas = function () { return reperes[2].offsetTop - reperes[1].offsetTop; };
+      var aller = function (j) { scrollTo({ top: lieu(j), behavior: 'instant' }); };
+      var ici = function () { var p = pas(); return p ? Math.max(0, Math.min(n, 1 + Math.round((scrollY - lieu(1)) / p))) : 0; };
+      var retenu = function () { return Math.round(p1.getBoundingClientRect().top - piste.getBoundingClientRect().top); };
+      epingle = function () { return piste.offsetHeight > p1.offsetHeight && scrollY <= lieu(n) + 4; };
+      var cible = null, doigt = null, repos;
+      suivre(function () {
+        if (!epingle()) cible = null;
+        var c = cible === null ? ici() : cible;
+        if (c === cran) return;
+        // La première cuisine du parcours est celle affichée quand on commence à défiler : on les voit toutes
+        if (auto) { auto = false; clearTimeout(minuterie); base = i; ouv.classList.add('fige'); }
+        cran = c; montrer((base + c) % F.length);
+      });
+      /* Au doigt : dès que le geste est net, la cuisine suivante s'affiche, même si le geste est petit */
+      addEventListener('touchstart', function (e) {
+        doigt = e.touches.length === 1 && epingle() && ouv.contains(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, c: cran } : null;
+      }, { passive: true });
+      addEventListener('touchmove', function (e) {
+        if (!doigt) return;
+        var dy = doigt.y - e.touches[0].clientY, c = doigt.c + (dy > 0 ? 1 : -1);
+        if (Math.abs(dy) < 24 || Math.abs(dy) < Math.abs(doigt.x - e.touches[0].clientX) || c < 0 || c > n || !epingle()) return;
+        cible = c; demander();
+      }, { passive: true });
+      function lever(e) { if (!e.touches.length) { doigt = null; poserApres(); } }
+      addEventListener('touchend', lever, { passive: true });
+      addEventListener('touchcancel', lever, { passive: true });
+      // Page immobile : on cale la position sur la cuisine affichée (invisible, le panneau est retenu).
+      // Sur la dernière, on lâche l'aimant (scroll-snap) : le moindre geste fait descendre la page.
+      function poserApres() {
+        clearTimeout(repos);
+        repos = setTimeout(function () {
+          if (doigt) return;
+          if (cible !== null) { if (epingle() && ici() !== cible) aller(cible); cible = null; }
+          document.documentElement.classList.toggle('passe', scrollY >= lieu(n) - 2);
+        }, 120);
+      }
+      suivre(poserApres);
+      // Un cran vers le bas ou le haut. Faux : le navigateur défile normalement.
+      function avancer(sens) {
+        var c = ici();
+        if (!epingle() || (sens > 0 ? c === n : c === 0)) return false;
+        aller(c + sens); return true;
+      }
+
+      /* Molette et pavé tactile : l'élan d'un même geste ne compte qu'une fois */
+      var dernier = 0, verrou = 0, libre = true, dehors = false, force = [];
+      addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+        var t = e.timeStamp, d = Math.abs(e.deltaY) * (e.deltaMode ? 33 : 1), sens = e.deltaY > 0 ? 1 : -1;
+        var neuf = t - dernier > 160;
+        dernier = t;
+        if (neuf) { force = []; libre = dehors = !epingle(); verrou = 0; }
+        // Molette tournée sans pause (force égale) ou nouvel élan (force qui remonte) : nouveau geste
+        var der = force.slice(-3), relance = der.length === 3 && (d >= 50 && der.every(function (x) { return x === d; }) || d > 12 && d > 1.4 * Math.max.apply(null, der));
+        force.push(d); if (force.length > 3) force.shift();
+        if (!epingle() || !ouv.contains(e.target)) return;
+        if (libre) {
+          // On remonte depuis le bas de la page : arrêt sur la dernière cuisine
+          if (dehors && sens < 0) { e.preventDefault(); aller(n); libre = dehors = false; verrou = t + 700; }
+          return;
+        }
+        if (t < verrou || !(neuf || relance)) { e.preventDefault(); return; }
+        if (avancer(sens)) { e.preventDefault(); verrou = t + 700; } else libre = true;
+      }, { passive: false });
+
+      /* Clavier : flèches, Page suivante / précédente et espace avancent d'une cuisine ; Fin et Début restent libres */
+      addEventListener('keydown', function (e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || nav.contains(e.target) || $('dialog[open]')) return;
+        var sens = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+        if (!sens || e.key === ' ' && e.target.closest('a,button,summary') || e.target.closest('input,select,textarea')) return;
+        if (avancer(sens)) e.preventDefault();
+      });
+      return retenu;
+    }
   })();
 
   /* ----- Métiers : bandeau qui défile seul, s'arrête au survol, se tire au doigt ou à la souris ----- */
@@ -199,7 +285,7 @@
   })();
 
   /* ----- Réservation intégrée : hauteur auto, et remontée en haut à chaque étape ----- */
-  var cadre = $('#bookFrame'), demo = $('#demo'), nav = $('.nav'), btn = $('#menuBtn');
+  var cadre = $('#bookFrame'), demo = $('#demo'), btn = $('#menuBtn');
   addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || !e.data.kp) return;
     if (e.data.kp === 'h' && e.data.h > 200) cadre.style.height = Math.ceil(e.data.h) + 'px';
@@ -213,12 +299,12 @@
       var y = scrollY, vh = innerHeight, dr = demo.getBoundingClientRect(), fr = cadre.getBoundingClientRect(), bas = ouv.getBoundingClientRect().bottom;
       var ouvert = btn.getAttribute('aria-expanded') === 'true';
       // Dans l'ouverture : la barre s'efface quand on descend et revient quand on remonte
-      if (y < 40 || bas < 90) cache = false; else if (y > avant + 4) cache = true; else if (y < avant - 4) cache = false;
+      if (y < 40 || bas < 90 || epingle()) cache = false; else if (y > avant + 4) cache = true; else if (y < avant - 4) cache = false;
       if (Math.abs(y - avant) > 4) avant = y;
       // Téléphone et tablette : rangée pendant qu'on remplit le formulaire, pour ne pas cacher les champs
       var saisie = innerWidth <= 980 && fr.top < 76 && fr.bottom > 76;
       nav.classList.toggle('tuck', (cache || saisie) && !ouvert && !nav.contains(document.activeElement));
-      nav.classList.toggle('libre', y < 40 && !ouvert);
+      nav.classList.toggle('libre', (y < 40 || epingle()) && !ouvert);
       // Barre du bas (téléphone) : après l'ouverture, cachée sur la réservation et quand un autre bouton « Réserver » est à l'écran
       var voir = bas < vh * .3 && !(dr.top < vh && dr.bottom > 0) && !boutons.some(function (b) { var r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; });
       if (voir !== bar.classList.contains('on')) { bar.classList.toggle('on', voir); bar.setAttribute('aria-hidden', String(!voir)); $('a', bar).tabIndex = voir ? 0 : -1; }
