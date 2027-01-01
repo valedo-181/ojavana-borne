@@ -148,6 +148,16 @@ export function nettoyerHtml(html) {
 
 // ---------- lecture des articles ----------
 
+/**
+ * Photo premium préparée pour l'article ; elle passe avant celle d'Altiseo :
+ *   blog/photos/<slug>.jpg               pour un article précis
+ *   blog/photos/sujets/<mot-cle>.jpg     pour un sujet du calendrier (mot-clé de l'article, sans accents, avec des tirets)
+ */
+export function photoChoisie(slug, motCle, dossier = DOSSIER_BLOG) {
+  const cle = String(motCle ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return [`photos/${slug}.jpg`, cle && `photos/sujets/${cle}.jpg`].find((f) => f && existsSync(join(dossier, f))) ?? null;
+}
+
 export function lireArticles(dossier = DOSSIER_ARTICLES) {
   if (!existsSync(dossier)) return { articles: [], erreurs: [] };
   const articles = [];
@@ -188,10 +198,7 @@ export function lireArticles(dossier = DOSSIER_ARTICLES) {
       description: description.trim(),
       date,
       maj: maj && maj > date ? maj : null,
-      // Photo choisie à la main (blog/photos/<slug>.jpg) : elle passe avant celle d'Altiseo.
-      image: existsSync(join(DOSSIER_BLOG, "photos", `${slug}.jpg`))
-        ? `photos/${slug}.jpg`
-        : typeof a.image === "string" && a.image.trim() ? adresseSure(a.image, true) : null,
+      image: photoChoisie(slug, a.keyword) ?? (typeof a.image === "string" && a.image.trim() ? adresseSure(a.image, true) : null),
       imageAlt: typeof a.imageAlt === "string" ? a.imageAlt.trim() : "",
       html,
       minutes: minutesDeLecture(html),
