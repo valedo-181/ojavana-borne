@@ -1,21 +1,21 @@
-/* « Me faire rappeler » : icône de téléphone flottante et sa fenêtre (appel ou WhatsApp, nom, téléphone, moment facultatif).
+/* « Me faire rappeler » : icône de téléphone flottante et sa fenêtre (nom, téléphone, moment facultatif).
    Envoie à /api/rappelez-moi, comme l'option du formulaire de démo (reserver.html). Styles : css/rappel.css.
    Heures : à changer aussi dans reserver.html et api/rappelez-moi.js. */
 (function () {
   if (!window.HTMLDialogElement) return;
   var T = {
-    fr: { b: 'Me faire rappeler', p: 'Gratuit, sans engagement. Comment préférez-vous être contacté ?', nom: 'Prénom et nom', tel: 'Votre numéro de téléphone', q: 'Quand vous joindre ? (facultatif)',
-      m: ['Matin', '9h–11h'], s: ['Entre les services', '14h30–17h30'], go: 'Rappelez-moi', n: 'Uniquement pour vous recontacter.', c: 'Confidentialité', x: 'Fermer', eNom: 'Indiquez votre nom.', eTel: 'Ce numéro semble incomplet. Vérifiez-le.',
-      envoi: 'Envoi…', echec: 'Votre demande n\'est pas partie. Réessayez, ou écrivez-nous à info@kioskpos.ch.', ok: 'C\'est noté.', vite: 'Nous vous appelons dès que possible à ce numéro :', choisi: 'Nous vous appelons au moment choisi :', ap: 'Appel', goW: 'Écrivez-moi', viteW: 'Nous vous écrivons sur WhatsApp dès que possible à ce numéro :', choisiW: 'Nous vous écrivons sur WhatsApp au moment choisi :' },
-    es: { b: 'Quiero que me llamen', p: 'Gratis y sin compromiso. ¿Cómo prefiere que le contactemos?', nom: 'Nombre y apellido', tel: 'Su número de teléfono', q: '¿Cuándo le contactamos? (opcional)',
-      m: ['Mañana', '9–11 h'], s: ['Entre servicios', '14:30–17:30 h'], go: 'Llámenme', n: 'Solo para contactarle.', c: 'Privacidad (en francés)', x: 'Cerrar', eNom: 'Indique su nombre.', eTel: 'Este número parece incompleto. Revíselo.',
-      envoi: 'Enviando…', echec: 'Su solicitud no se ha enviado. Inténtelo de nuevo o escríbanos a info@kioskpos.ch.', ok: 'Anotado.', vite: 'Le llamaremos lo antes posible a este número:', choisi: 'Le llamaremos en el horario elegido:', ap: 'Llamada', goW: 'Escríbanme', viteW: 'Le escribiremos por WhatsApp lo antes posible a este número:', choisiW: 'Le escribiremos por WhatsApp en el horario elegido:' },
-    it: { b: 'Farsi richiamare', p: 'Gratis e senza impegno. Come preferite essere contattati?', nom: 'Nome e cognome', tel: 'Il vostro numero di telefono', q: 'Quando contattarvi? (facoltativo)',
-      m: ['Mattina', '9–11'], s: ['Tra un servizio e l\'altro', '14.30–17.30'], go: 'Richiamatemi', n: 'Solo per ricontattarvi.', c: 'Privacy (in francese)', x: 'Chiudi', eNom: 'Indicate il vostro nome.', eTel: 'Questo numero sembra incompleto. Controllatelo.',
-      envoi: 'Invio…', echec: 'La vostra richiesta non è partita. Riprovate o scriveteci a info@kioskpos.ch.', ok: 'Ricevuto.', vite: 'Vi chiamiamo appena possibile a questo numero:', choisi: 'Vi chiamiamo nella fascia oraria scelta:', ap: 'Chiamata', goW: 'Scrivetemi', viteW: 'Vi scriviamo su WhatsApp appena possibile a questo numero:', choisiW: 'Vi scriviamo su WhatsApp nella fascia oraria scelta:' },
-    tr: { b: 'Beni arayın', p: 'Ücretsiz, hiçbir yükümlülük yok. Size nasıl ulaşalım?', nom: 'Ad ve soyad', tel: 'Telefon numaranız', q: 'Size ne zaman ulaşalım? (isteğe bağlı)',
-      m: ['Sabah', '9.00–11.00'], s: ['Servisler arasında', '14.30–17.30'], go: 'Beni arayın', n: 'Yalnızca size ulaşmak için.', c: 'Gizlilik (Fransızca)', x: 'Kapat', eNom: 'Adınızı yazın.', eTel: 'Bu numara eksik görünüyor. Kontrol edin.',
-      envoi: 'Gönderiliyor…', echec: 'Talebiniz gönderilemedi. Tekrar deneyin veya info@kioskpos.ch adresine yazın.', ok: 'Not aldık.', vite: 'Sizi en kısa sürede bu numaradan arayacağız:', choisi: 'Sizi seçtiğiniz saatlerde arayacağız:', ap: 'Telefon', goW: 'Bana yazın', viteW: 'En kısa sürede bu numaraya WhatsApp\'tan yazacağız:', choisiW: 'Seçtiğiniz saatlerde WhatsApp\'tan yazacağız:' }
+    fr: { b: 'Me faire rappeler', p: 'Laissez votre numéro : on vous appelle pour répondre à vos questions. Gratuit, sans engagement.', nom: 'Prénom et nom', tel: 'Votre numéro de téléphone', q: 'Quand vous appeler ? (facultatif)',
+      m: ['Matin', '9h–11h'], s: ['Entre les services', '14h30–17h30'], go: 'Rappelez-moi', n: 'Votre nom et votre numéro servent uniquement à vous rappeler.', c: 'Confidentialité', x: 'Fermer', eNom: 'Indiquez votre nom.', eTel: 'Ce numéro semble incomplet. Vérifiez-le.',
+      envoi: 'Envoi…', echec: 'Votre demande n\'est pas partie. Réessayez, ou écrivez-nous à info@kioskpos.ch.', ok: 'C\'est noté.', vite: 'Nous vous appelons dès que possible à ce numéro :', choisi: 'Nous vous appelons au moment choisi :' },
+    es: { b: 'Quiero que me llamen', p: 'Deje su número y le llamamos para responder a sus preguntas. Gratis y sin compromiso.', nom: 'Nombre y apellido', tel: 'Su número de teléfono', q: '¿Cuándo le llamamos? (opcional)',
+      m: ['Mañana', '9–11 h'], s: ['Entre servicios', '14:30–17:30 h'], go: 'Llámenme', n: 'Su nombre y su número solo se usan para llamarle.', c: 'Privacidad (en francés)', x: 'Cerrar', eNom: 'Indique su nombre.', eTel: 'Este número parece incompleto. Revíselo.',
+      envoi: 'Enviando…', echec: 'Su solicitud no se ha enviado. Inténtelo de nuevo o escríbanos a info@kioskpos.ch.', ok: 'Anotado.', vite: 'Le llamaremos lo antes posible a este número:', choisi: 'Le llamaremos en el horario elegido:' },
+    it: { b: 'Farsi richiamare', p: 'Lasciate il vostro numero: vi chiamiamo per rispondere alle vostre domande. Gratis e senza impegno.', nom: 'Nome e cognome', tel: 'Il vostro numero di telefono', q: 'Quando chiamarvi? (facoltativo)',
+      m: ['Mattina', '9–11'], s: ['Tra un servizio e l\'altro', '14.30–17.30'], go: 'Richiamatemi', n: 'Il vostro nome e il vostro numero servono solo a richiamarvi.', c: 'Privacy (in francese)', x: 'Chiudi', eNom: 'Indicate il vostro nome.', eTel: 'Questo numero sembra incompleto. Controllatelo.',
+      envoi: 'Invio…', echec: 'La vostra richiesta non è partita. Riprovate o scriveteci a info@kioskpos.ch.', ok: 'Ricevuto.', vite: 'Vi chiamiamo appena possibile a questo numero:', choisi: 'Vi chiamiamo nella fascia oraria scelta:' },
+    tr: { b: 'Beni arayın', p: 'Numaranızı bırakın, sorularınızı yanıtlamak için sizi arayalım. Ücretsiz, hiçbir yükümlülük yok.', nom: 'Ad ve soyad', tel: 'Telefon numaranız', q: 'Sizi ne zaman arayalım? (isteğe bağlı)',
+      m: ['Sabah', '9.00–11.00'], s: ['Servisler arasında', '14.30–17.30'], go: 'Beni arayın', n: 'Adınız ve numaranız yalnızca sizi aramak için kullanılır.', c: 'Gizlilik (Fransızca)', x: 'Kapat', eNom: 'Adınızı yazın.', eTel: 'Bu numara eksik görünüyor. Kontrol edin.',
+      envoi: 'Gönderiliyor…', echec: 'Talebiniz gönderilemedi. Tekrar deneyin veya info@kioskpos.ch adresine yazın.', ok: 'Not aldık.', vite: 'Sizi en kısa sürede bu numaradan arayacağız:', choisi: 'Sizi seçtiğiniz saatlerde arayacağız:' }
   };
   var lg = document.documentElement.lang, t = T[lg] || T.fr, deja = {};
   function svg(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -32,14 +32,13 @@
   document.body.appendChild(b);
 
   /* ----- La fenêtre, créée au premier clic ----- */
-  var f = null, quand = '', wa = false;
+  var f = null, quand = '';
   function creer() {
     f = document.createElement('dialog');
     f.className = 'rp-f'; f.setAttribute('aria-labelledby', 'rp-h');
     var moment = function (v, x) { return '<button type="button" data-q="' + v + '" aria-pressed="false"><b>' + x[0] + '</b>' + x[1] + '</button>'; };
     f.innerHTML = '<h2 id="rp-h" tabindex="-1" autofocus>' + t.b + '</h2>' +
-      '<form novalidate><p id="rp-p">' + t.p + '</p>' +
-      '<div class="v" role="group" aria-labelledby="rp-p"><button type="button" data-v="" aria-pressed="true">' + t.ap + '</button><button type="button" data-v="1" aria-pressed="false">WhatsApp</button></div>' +
+      '<form novalidate><p>' + t.p + '</p>' +
       '<label for="rp-n">' + t.nom + '</label><input id="rp-n" name="nom" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="rp-en"><span class="e" id="rp-en" aria-live="polite"></span>' +
       '<label for="rp-t">' + t.tel + '</label><input id="rp-t" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" maxlength="20" placeholder="079 123 45 67" required aria-describedby="rp-et"><span class="e" id="rp-et" aria-live="polite"></span>' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -62,36 +61,34 @@
     }
     form.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid')) { var r = regles[e.target.name]; if (r[0](e.target.value.trim())) verifier(e.target.name); } });
     E.nom.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (verifier('nom')) E.phone.focus(); } });
-    function moyen(x) { wa = x; f.querySelectorAll('[data-v]').forEach(function (e) { e.setAttribute('aria-pressed', String(!!e.dataset.v === wa)); }); $('form .go').textContent = wa ? t.goW : t.go; }
     // Clic à côté de la fenêtre, croix ou « Fermer »
     f.addEventListener('click', function (e) {
       var q = e.target.closest('[data-q]');
       if (q) { quand = quand === q.dataset.q ? '' : q.dataset.q; f.querySelectorAll('[data-q]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.q === quand)); }); return; }
-      var m = e.target.closest('[data-v]'); if (m) { moyen(!!m.dataset.v); return; }
       var r = f.getBoundingClientRect();
       if (e.target.closest('[data-x]') || (e.target === f && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))) f.close();
     });
     // Après un envoi, la fenêtre repart vide à la prochaine ouverture
     f.addEventListener('close', function () {
-      if (!$('.fin').hidden) { form.reset(); moyen(false); if (quand) $('[data-q="' + quand + '"]').click(); form.hidden = false; $('.fin').hidden = true; $('h2').textContent = t.b; }
+      if (!$('.fin').hidden) { form.reset(); if (quand) $('[data-q="' + quand + '"]').click(); form.hidden = false; $('.fin').hidden = true; $('h2').textContent = t.b; }
       b.focus({ preventScroll: true }); placer();
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var go = $('form .go'); if (go.disabled) return;
       var a = verifier('nom'), c = verifier('phone'); if (!a || !c) { E[a ? 'phone' : 'nom'].focus(); return; }
-      var tel = E.phone.value.trim(), choix = quand && (quand === 'matin' ? t.m : t.s), par = wa;
+      var tel = E.phone.value.trim(), choix = quand && (quand === 'matin' ? t.m : t.s);
       go.disabled = true; go.textContent = t.envoi; $('#rp-er').textContent = '';
-      fetch('/api/rappelez-moi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: E.nom.value.trim(), phone: tel, quand: quand, moyen: wa ? 'whatsapp' : 'appel', website: E.website.value, lang: lg, page: location.pathname,
+      fetch('/api/rappelez-moi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nom: E.nom.value.trim(), phone: tel, quand: quand, website: E.website.value, lang: lg, page: location.pathname,
         source: window.kpSource ? kpSource() : '', origine: window.kpSourceData ? kpSourceData() : null }) })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           suivi('Lead', true); suivi('RappelDemande');
-          $('h2').textContent = t.ok; $('.fin p').textContent = choix ? (par ? t.choisiW : t.choisi) : (par ? t.viteW : t.vite); $('.fin .t').textContent = tel + (choix ? ' · ' + choix.join(', ') : '');
+          $('h2').textContent = t.ok; $('.fin p').textContent = choix ? t.choisi : t.vite; $('.fin .t').textContent = tel + (choix ? ' · ' + choix.join(', ') : '');
           form.hidden = true; $('.fin').hidden = false; $('h2').focus({ preventScroll: true });
         })
         .catch(function () { $('#rp-er').textContent = t.echec; suivi('ErreurRappel'); })
-        .then(function () { go.disabled = false; go.textContent = wa ? t.goW : t.go; });
+        .then(function () { go.disabled = false; go.textContent = t.go; });
     });
     // Le clavier du téléphone pousse la fenêtre vers le haut au lieu de la couvrir
     var v = window.visualViewport;

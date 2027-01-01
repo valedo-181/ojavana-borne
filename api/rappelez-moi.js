@@ -1,4 +1,4 @@
-// POST /api/rappelez-moi  →  formulaire « Rappelez-moi » (nom, téléphone, appel ou WhatsApp) : alerte immédiate par e-mail à KioskPOS
+// POST /api/rappelez-moi  →  formulaire « Rappelez-moi » (nom et téléphone) : alerte immédiate par e-mail à KioskPOS
 // et événement « À rappeler » dans Google Agenda, marqué « Disponible » : il ne bloque jamais une démo (calendarEvents l'ignore).
 // Si ni l'e-mail ni l'agenda ne marchent, le visiteur voit une erreur, jamais une fausse confirmation.
 const crypto = require('crypto');
@@ -14,17 +14,6 @@ const QUAND = {
 };
 const RESTE = 30; // minutes : aujourd'hui compte encore s'il reste au moins ce temps dans le créneau
 let recent = [];
-
-// Numéro au format wa.me : indicatif sans « + » ni zéros. Sans indicatif, le numéro est suisse.
-function waNumber(phone) {
-  let d = phone.replace(/\D/g, '');
-  if (!phone.startsWith('+')) {
-    if (d.startsWith('00')) d = d.slice(2);
-    else if (d.startsWith('0')) d = '41' + d.slice(1);
-    else if (d.length === 9) d = '41' + d;
-  }
-  return d.replace(/^(41|33)0(?=\d{9}$)/, '$1'); // « +41 (0)79 … »
-}
 
 function sameSite(req) {
   try { return new URL(req.headers.origin).host === req.headers.host; } catch (e) { return false; }
@@ -52,7 +41,6 @@ module.exports = async (req, res) => {
   const X = L[lang(b.lang)];
   const nom = clean(b.nom, 80), phone = clean(b.phone, 20), digits = phone.replace(/\D/g, '');
   const quand = Object.hasOwn(QUAND, b.quand) ? QUAND[b.quand].nom : '';
-  const wa = b.moyen === 'whatsapp', par = wa ? ' (WhatsApp)' : '';
   const fields = {};
   if (nom.length < 2) fields.nom = X.err.nom;
   if (!/^[+0-9 ().\/-]+$/.test(phone) || digits.length < 9 || digits.length > 15) fields.phone = X.err.phone;
@@ -69,7 +57,7 @@ module.exports = async (req, res) => {
   const tel = (phone.startsWith('+') ? '+' : '') + digits;
   const page = clean(b.page, 120) || 'inconnue', source = clean(b.source, 120) || 'Direct ou inconnu', origin = originRows(b.origine);
   // Même personne, même heure : un seul e-mail et un seul événement, même si elle touche deux fois le bouton.
-  const cle = crypto.createHash('sha256').update(`${digits}|${nom.toLowerCase()}|${quand}${wa ? '|wa' : ''}|${Math.floor(now / 3600000)}`).digest('hex').slice(0, 40);
+  const cle = crypto.createHash('sha256').update(`${digits}|${nom.toLowerCase()}|${quand}|${Math.floor(now / 3600000)}`).digest('hex').slice(0, 40);
 
   // Agenda : sans choix, le prochain matin.
   const creneau = quand ? QUAND[b.quand] : QUAND.matin;
@@ -80,9 +68,9 @@ module.exports = async (req, res) => {
     await gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events', {
       method: 'POST',
       body: JSON.stringify({
-        id: 'rappel' + cle, summary: `À rappeler${par} : ${nom}, ${phone}`, start: at(creneau.de), end: at(creneau.a), colorId: '5',
+        id: 'rappel' + cle, summary: `À rappeler : ${nom}, ${phone}`, start: at(creneau.de), end: at(creneau.a), colorId: '5',
         transparency: 'transparent', reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 0 }] },
-        description: [`Téléphone : ${phone}`, `Préfère : ${wa ? 'WhatsApp, https://wa.me/' + waNumber(phone) : 'un appel'}`, `Moment choisi : ${quand || 'pas de préférence'}`, `Langue : ${X.nom}`, `Demandé : ${when}`, `Page : ${page}`, `Source : ${source}`,
+        description: [`Téléphone : ${phone}`, `Moment choisi : ${quand || 'pas de préférence'}`, `Langue : ${X.nom}`, `Demandé : ${when}`, `Page : ${page}`, `Source : ${source}`,
           ...origin.map(([k, v]) => `  ${k} : ${v}`), '', 'Marqué « Disponible » : ne bloque pas les démos.'].join('\n'),
       }),
     }).catch(e => { if (!/Google Agenda : 409/.test(e.message)) throw e; }); // 409 : déjà inscrit
@@ -90,14 +78,13 @@ module.exports = async (req, res) => {
     agenda = `${jour}, ${hhmm(creneau.de)}–${hhmm(creneau.a)}`;
   } catch (e) { console.error('Rappel, agenda :', e.message); }
 
-  const bouton = (href, texte) => `<p style="margin:0 0 24px"><a href="${href}" style="display:inline-block;padding:16px 24px;border-radius:16px;background:#211634;color:#fff;font-size:18px;font-weight:700;text-decoration:none">${texte}</a></p>`;
-  const html = mailLayout(`${esc(nom)} veut être ${wa ? 'recontacté(e) sur WhatsApp' : 'rappelé(e)'}`,
-    `${wa ? bouton('https://wa.me/' + waNumber(phone), 'Écrire sur WhatsApp') + `<p style="margin:0 0 24px;font-size:15px"><a href="tel:${tel}" style="color:#211634">Ou appeler le ${esc(phone)}</a></p>` : bouton('tel:' + tel, `Appeler le ${esc(phone)}`)}
-<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${row('Préfère', wa ? 'WhatsApp' : 'Un appel')}${row('Moment', quand || 'Pas de préférence')}${row('Agenda', agenda || 'Non inscrit (agenda indisponible)')}${row('Demandé', when)}${row('Langue', X.nom)}${row('Page', page)}${row('Source', source)}${origin.map(small).join('')}</table>`);
+  const html = mailLayout(`${esc(nom)} veut être rappelé(e)`,
+    `<p style="margin:0 0 24px"><a href="tel:${tel}" style="display:inline-block;padding:16px 24px;border-radius:16px;background:#211634;color:#fff;font-size:18px;font-weight:700;text-decoration:none">Appeler le ${esc(phone)}</a></p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${row('À appeler', quand || 'Pas de préférence')}${row('Agenda', agenda || 'Non inscrit (agenda indisponible)')}${row('Demandé', when)}${row('Langue', X.nom)}${row('Page', page)}${row('Source', source)}${origin.map(small).join('')}</table>`);
   let mail = false;
   try {
     const to = process.env.NOTIFY_EMAIL;
-    const r = to ? await sendEmail(to, `À rappeler${par}${quand ? ' ' + quand.replace(/^./, c => c.toLowerCase()) : ''} : ${nom}, ${phone}`, html, undefined, 'rappel-' + cle) : {};
+    const r = to ? await sendEmail(to, `À rappeler${quand ? ' ' + quand.replace(/^./, c => c.toLowerCase()) : ''} : ${nom}, ${phone}`, html, undefined, 'rappel-' + cle) : {};
     mail = !!r.ok || r.status === 409; // 409 : déjà parti
   } catch (e) { console.error('Rappel, e-mail :', e.message); }
   if (!mail && !agenda) return send(res, 502, { error: 'Demande non enregistrée.' });
