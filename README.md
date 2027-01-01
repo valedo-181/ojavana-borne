@@ -21,3 +21,4 @@ Fichiers pour les moteurs et les IA : `llms.txt` (résumé du site, à mettre à
 - `outils/vitesse.mjs` ne tourne que sur Vercel : styles écrits dans la page, scripts compactés et différés, `width`/`height` et `srcset` ajoutés aux images. Les fichiers du dépôt restent lisibles : on les modifie comme avant. En ligne, le code source des pages est donc différent de celui du dépôt.
 - Tester : copier le site dans un dossier, puis `node outils/vitesse.mjs <copie>` (jamais sur le dépôt).
 - Nouvelle photo : la mettre dans `img/`, lancer `python3 outils/images.py` (crée les versions légères dans `img/l/`), et donner un `sizes` à la balise. Une photo remplacée doit changer de nom : le navigateur la garde un an.
+- Borne de l'accueil (`ecran-*`) : petite version au premier affichage, puis version nette chargée par `affiner()` (`js/accueil.js`) quand elle quitte le premier panneau, avant le zoom. Le `sizes` de la balise et du `preload` doivent rester identiques.
