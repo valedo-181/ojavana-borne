@@ -32,6 +32,7 @@
 <script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.className+=" embed";</script>
 <title>Kiosku kendi yerinizde görün · KioskPOS</title>
 <link rel="stylesheet" href="/css/pied.css">
+<link rel="stylesheet" href="/css/rappel.css">
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Archivo;src:url(/fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113}
@@ -134,24 +135,12 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 .alert{margin-top:16px;padding:16px 16px;border-radius:16px;background:#fde8e6;color:var(--err);font-weight:600;font-size:.9375rem}
 /* Réserver ou être rappelé */
 .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:480px;margin-bottom:16px;padding:8px;border-radius:24px;background:rgba(23,24,26,.07)}
-.choix button{min-height:48px;padding:8px;border:0;border-radius:16px;background:transparent;color:var(--ink-2);font:600 1rem/1.2 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
-.choix button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.choix button{min-height:48px;padding:8px;border:0;border-radius:16px;background:transparent;color:var(--ink);font:600 1rem/1.2 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.choix svg{margin-right:8px;vertical-align:-4px}
+.choix .ici{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
 .choix button:focus-visible{outline:3px solid var(--violet-l);outline-offset:2px}
 .embed main{display:flex;flex-direction:column}
 .embed .choix{order:-1;width:100%}
-.embed .top:has(.steps[hidden]){display:none}
-.quand-t{margin:0 0 8px;font-weight:600}
-.quand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.quand button{display:grid;align-content:center;justify-items:center;gap:0;min-height:72px;padding:8px;border:0;border-radius:16px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:400 .875rem/1.25 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .4s var(--spring)}
-.quand b{font-size:.9375rem;font-weight:600}
-.quand span{color:var(--ink-2)}
-.quand button[aria-pressed="true"]{background:var(--plum);color:var(--on-dark);box-shadow:none}
-.quand button[aria-pressed="true"] span{color:var(--on-dark-2)}
-.quand button:active{transform:scale(.97);transition:transform .1s ease-out}
-.quand button:focus-visible{outline:3px solid var(--violet-l);outline-offset:2px}
-#rappel .legend2{margin-bottom:8px}
-#rappelOk .when{text-wrap:balance}
-#rappel .intro{margin:0 0 24px}
 /* Done */
 .done{text-align:center;padding:56px 24px}
 .check{width:72px;height:72px;margin:0 auto 24px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;animation:pop .6s var(--spring)}
@@ -176,16 +165,13 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 }
 @media (max-width:620px){
   .actions .btn:not(.ghost){flex:1 1 auto;min-width:0}
-  .actions.solo{flex-direction:column-reverse;align-items:stretch;gap:16px}
-  .actions.solo .note{margin:0;text-align:center}
-  .actions.solo .btn{flex:none;width:100%}
   .done .btn{width:100%}
   .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .types label:last-child{grid-column:1/-1}
   .types span{display:flex;justify-content:center;text-align:center;padding:8px 8px;line-height:1.2}
   .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (max-width:319px){.btn,.btn.ghost{padding:0 16px;font-size:.9375rem}.actions .btn::before,.actions:not(.solo) .btn::after{display:none}.types span{font-size:.875rem}}
+@media (max-width:319px){.btn,.btn.ghost{padding:0 16px;font-size:.9375rem}.actions .btn::before,.actions .btn::after{display:none}.types span{font-size:.875rem}}
 @media (min-width:560px){.embed .steps li span{display:inline}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.15s!important}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--plum);-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -209,6 +195,7 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 </style>
 <script src="/js/cookies.js"></script>
 <script src="/js/source.js"></script>
+<script src="/js/rappel.js" data-icone="non" defer></script>
 <script src="/js/meta-pixel.js" defer></script>
 <script src="/js/google-tag.js" defer></script>
 <script src="/js/tiktok-pixel.js" defer></script>
@@ -235,40 +222,10 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
 </div>
 
 <div class="choix" id="choix" role="group" aria-label="Randevu alın veya aranmayı isteyin">
-<button type="button" id="cDemo" aria-pressed="true">Demo randevusu al</button>
-<button type="button" id="cRappel" aria-pressed="false">Beni arayın</button>
+<button type="button" id="cDemo" class="ici">Demo randevusu al</button>
+<button type="button" id="cRappel" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Beni arayın</button>
 </div>
 
-<!-- RAPPELEZ-MOI : nom et téléphone seulement (api/rappelez-moi.js) -->
-<form class="panel" id="rappel" novalidate hidden>
-<p class="legend2">Sizi arayalım.</p>
-<p class="intro">Numaranızı bırakın, sorularınızı yanıtlamak için sizi arayalım. Ücretsiz, hiçbir yükümlülük yok.</p>
-<div class="grid">
-<div class="f"><div class="fl"><input id="r-nom" name="nom" placeholder=" " autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="80" aria-describedby="m-rnom"><label for="r-nom">Ad ve soyad</label></div><span class="msg" id="m-rnom" aria-live="polite"></span></div>
-<div class="f"><div class="fl"><input id="r-phone" name="phone" placeholder="079 123 45 67" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" required maxlength="20" aria-describedby="m-rphone"><label for="r-phone">Telefon numaranız</label></div><span class="msg" id="m-rphone" aria-live="polite"></span></div>
-<label class="hp" aria-hidden="true">Doldurmayın<input name="website" tabindex="-1" autocomplete="off"></label>
-<div class="full"><p class="quand-t" id="quandT">Sizi ne zaman arayalım? (isteğe bağlı)</p>
-<div class="quand" role="group" aria-labelledby="quandT">
-<button type="button" data-quand="matin" aria-pressed="false"><b>Sabah</b> <span>9.00–11.00</span></button>
-<button type="button" data-quand="entre-services" aria-pressed="false"><b>Servisler arasında</b> <span>14.30–17.30</span></button>
-</div></div>
-</div>
-<div class="alert" id="errR" role="alert" hidden></div>
-<div class="actions solo">
-<p class="note">Adınız ve numaranız yalnızca sizi aramak için kullanılır. <a hreflang="fr" href="/kioskpos/confidentialite">Gizlilik (Fransızca)</a></p>
-<button class="btn" type="submit" id="rEnvoi">Beni arayın</button>
-</div>
-<div hidden><span id="tNom">Adınızı yazın.</span><span id="tPhone">Bu numara eksik görünüyor. Kontrol edin.</span><span id="tEnvoi">Gönderiliyor…</span><span id="tEchec">Talebiniz gönderilemedi. Tekrar deneyin veya info@kioskpos.ch adresine yazın.</span></div>
-</form>
-<section class="panel done" id="rappelOk" hidden tabindex="-1" aria-live="polite">
-<div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-<h2>Not aldık.</h2>
-<p id="rVite">Sizi en kısa sürede bu numaradan arayacağız:</p>
-<p id="rChoisi" hidden>Sizi seçtiğiniz saatlerde arayacağız:</p>
-<span class="when" id="rTel"></span>
-<p>Demo saatini kendiniz mi seçmek istersiniz?</p>
-<p style="margin-top:24px"><button class="btn ghost" type="button" id="rDemo">Demo randevusu al</button></p>
-</section>
 
 <!-- ÉTAPE 1 -->
 <form class="panel" id="step1" novalidate>
@@ -387,17 +344,14 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
   function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich'}).format(new Date());}
   function frLong(s){return new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(parse(s)).replace(',','');}
   var pA=document.getElementById('p1a'),pB=document.getElementById('p1b'),A_FIELDS=['type','restaurant','address','npa','ville'];
-  var etape=1,mode='demo',fR=document.getElementById('rappel'),okR=document.getElementById('rappelOk'),choix=document.getElementById('choix');
+  var etape=1,choix=document.getElementById('choix');
   function afficher(){
-    var n=mode==='demo'?etape:0;
+    var n=etape;
     f1.hidden=n!==1&&n!==2;pA.hidden=n!==1;pB.hidden=n!==2;s2.hidden=n!==3;s3.hidden=n!==4;
-    fR.hidden=mode!=='rappel';okR.hidden=mode!=='rappelOk';
-    document.querySelector('.steps').hidden=!n;choix.hidden=n===4||mode==='rappelOk';
-    document.getElementById('cDemo').setAttribute('aria-pressed',String(!!n));document.getElementById('cRappel').setAttribute('aria-pressed',String(!n));
+    choix.hidden=n===4||!window.HTMLDialogElement;
   }
   function step(n){
     etape=n;afficher();
-    if(mode!=='demo')return;
     ['st1','st2','st3','st4'].forEach(function(id,i){var li=document.getElementById(id);li.classList.toggle('done',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
     if(EMBED)parent.postMessage({kp:'step',n:n},location.origin);else window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -457,47 +411,11 @@ legend{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)
     track('Lead',SRC);
     step(3);if(!weekStart){weekStart=monday(today());loadWeek();}
   });
-  // --- Rappelez-moi : ce qui est déjà saisi d'un côté est repris de l'autre ---
-  var txt=function(id){return document.getElementById(id).textContent;};
-  function changer(m){
-    mode=m;
-    if(m==='rappel'){
-      if(!fR.elements.nom.value)fR.elements.nom.value=(f1.elements.prenom.value.trim()+' '+f1.elements.nom.value.trim()).trim();
-      if(!fR.elements.phone.value)fR.elements.phone.value=f1.elements.phone.value.trim();
-      track('RappelVu',SRC,true);
-    }else if(m==='demo'&&!f1.elements.phone.value)f1.elements.phone.value=fR.elements.phone.value.trim();
-    afficher();
-  }
-  document.getElementById('cDemo').addEventListener('click',function(){changer('demo');});
-  document.getElementById('cRappel').addEventListener('click',function(){changer('rappel');});
-  document.getElementById('rDemo').addEventListener('click',function(){changer('demo');step(etape);});
-  // Moment du rappel : facultatif, un second appui l'enlève
-  var quand='',bQ=[].slice.call(fR.querySelectorAll('[data-quand]'));
-  bQ.forEach(function(b){b.addEventListener('click',function(){quand=quand===b.dataset.quand?'':b.dataset.quand;bQ.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.quand===quand));});});});
-  var reglesR={nom:function(v){return v.length>=2||txt('tNom');},
-    phone:function(v){var n=v.replace(/\D/g,'').length;return /^[+0-9 ().\/-]+$/.test(v)&&n>=9&&n<=15||txt('tPhone');}};
-  function msgR(k,m){var i=fR.elements[k];document.getElementById('m-r'+k).textContent=m||'';if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');i.closest('.f').classList.toggle('bad',!!m);}
-  function verifR(k){var r=reglesR[k](fR.elements[k].value.trim());msgR(k,r===true?'':r);return r===true;}
-  fR.addEventListener('input',function(e){var k=e.target.name;if(reglesR[k]&&e.target.getAttribute('aria-invalid')&&reglesR[k](e.target.value.trim())===true)msgR(k,'');});
-  fR.elements.nom.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(verifR('nom'))fR.elements.phone.focus();}});
-  fR.addEventListener('submit',function(e){
-    e.preventDefault();
-    var bt=document.getElementById('rEnvoi'),er=document.getElementById('errR');if(bt.disabled)return;
-    var a=verifR('nom'),b=verifR('phone');if(!a||!b){fR.elements[a?'phone':'nom'].focus();return;}
-    var nomBt=bt.textContent,tel=fR.elements.phone.value.trim();
-    bt.disabled=true;bt.textContent=txt('tEnvoi');er.hidden=true;
-    fetch('/api/rappelez-moi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom:fR.elements.nom.value.trim(),phone:tel,quand:quand,website:fR.elements.website.value,lang:LANG,
-      page:EMBED?parent.location.pathname:location.pathname,source:window.kpSource?window.kpSource():'',origine:window.kpSourceData?window.kpSourceData():null})})
-      .then(function(r){if(!r.ok)throw new Error(r.status);
-        var bq=fR.querySelector('[data-quand][aria-pressed="true"]');
-        document.getElementById('rTel').textContent=tel+(bq?' · '+bq.querySelector('b').textContent+', '+bq.querySelector('span').textContent:'');
-        document.getElementById('rVite').hidden=!!bq;document.getElementById('rChoisi').hidden=!bq;
-        track('Lead',Object.assign({content_name:'rappel'},SRC));track('RappelDemande',SRC,true);
-        if(mode!=='rappel')return;
-        mode='rappelOk';afficher();okR.focus({preventScroll:true});
-        if(EMBED)parent.postMessage({kp:'step',n:4},location.origin);else window.scrollTo({top:0,behavior:'smooth'});})
-      .catch(function(){er.textContent=txt('tEchec');er.hidden=false;track('ErreurRappel',SRC,true);})
-      .then(function(){bt.disabled=false;bt.textContent=nomBt;});
+  // --- Rappelez-moi : la même fenêtre que l'icône de téléphone (js/rappel.js), ouverte sur la page entière ; ce qui est déjà saisi est repris ---
+  document.getElementById('cDemo').addEventListener('click',function(){var v=[].filter.call(f1.elements,function(e){return e.name&&e.type!=='radio'&&e.offsetWidth&&!e.value;})[0];if(v)v.focus();});
+  document.getElementById('cRappel').addEventListener('click',function(){
+    var o=f1.elements,w=EMBED&&parent.kpRappel?parent:window,d={etablissement:o.restaurant.value.trim(),prenom:o.prenom.value.trim(),nom:o.nom.value.trim(),phone:o.phone.value.trim()};
+    if(w.kpRappel)w.kpRappel(d,this);
   });
   // --- Étape 2 : calendrier ---
   var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots'),err=document.getElementById('err2'),confirmBtn=document.getElementById('confirm');
