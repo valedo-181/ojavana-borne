@@ -22,6 +22,7 @@
 .rp-f *{box-sizing:border-box}
 .rp-f [hidden]{display:none}
 .rp-f h2{margin:0;padding-right:56px;font:400 1.75rem/1.12 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;color:inherit;outline:0}
+.rp-f h2:focus-visible{outline:0}
 .rp-f p{margin:8px 0 0;color:#55575b}
 .rp-f a{color:#17181a;text-underline-offset:4px}
 .rp-f .x{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:24px;background:#efefef;color:#17181a;cursor:pointer}
