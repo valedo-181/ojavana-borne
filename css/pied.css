@@ -20,8 +20,8 @@
 .b-cookie:hover .biscuit{transform:rotate(-24deg)}
 .b-cookie:hover .croc:nth-of-type(2),.miam .croc{transform:scale(1)}
 .miam .croc:nth-of-type(3){transition-delay:.2s}.miam .croc:nth-of-type(4){transition-delay:.4s}
-/* Bandeau : une petite borne de commande, repliée sur son socle à l'arrivée ; l'écran se déplie quand on touche le socle */
-.borne-c{position:fixed;right:24px;bottom:24px;z-index:60;width:416px;max-width:calc(100% - 16px);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;box-sizing:border-box;padding:8px 8px 0;border-radius:32px;background:#0c0d0e;color:#17181a;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 32px 64px -24px rgba(12,13,14,.7);font:400 1rem/1.5 Archivo,system-ui,sans-serif;text-align:left;transition:translate .35s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),bottom .45s cubic-bezier(.2,.9,.25,1),padding .45s,transform .5s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility .5s}
+/* Bandeau : une petite borne de commande, ouverte à l'arrivée ; l'écran se replie et se déplie quand on touche le socle */
+.borne-c{position:fixed;left:24px;bottom:24px;z-index:60;width:416px;max-width:calc(100% - 16px);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;box-sizing:border-box;padding:8px 8px 0;border-radius:32px;background:#0c0d0e;color:#17181a;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 32px 64px -24px rgba(12,13,14,.7);font:400 1rem/1.5 Archivo,system-ui,sans-serif;text-align:left;transition:translate .35s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),bottom .45s cubic-bezier(.2,.9,.25,1),padding .45s,transform .5s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility .5s}
 .borne-c *{box-sizing:border-box}
 .borne-c.range{transform:translateY(calc(100% + 32px));opacity:0;visibility:hidden}
 .borne-c .c-ecran{overflow:auto;overscroll-behavior:contain;padding:24px;border-radius:24px;background:#fff}
@@ -33,7 +33,7 @@
 .borne-c .c-socle span{flex:1}.borne-c .c-socle .marque{font-weight:750;font-stretch:125%;font-size:.875rem;letter-spacing:-.01em}
 .borne-c .c-socle::after{content:"";flex:none;width:24px;height:24px;background:currentColor;--v:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");-webkit-mask:var(--v) center/contain no-repeat;mask:var(--v) center/contain no-repeat;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
 .borne-c .c-socle :is(.biscuit,.invite){display:none}
-/* Repliée : en bas à droite, plus haut sur l'accueil (css/accueil.css) pour laisser libre le bouton « Réserver » */
+/* Repliée : en bas, plus haut sur l'accueil (css/accueil.css) pour laisser libre le bouton « Réserver » */
 .borne-c.plie{width:208px;padding:4px}
 .borne-c.plie.monte{translate:0 -136px}/* un bouton de la page passe dessous : elle se pousse au-dessus */
 .borne-c.plie.discrete{opacity:0;visibility:hidden}/* téléphone et tablette : effacée pendant qu'on remplit le formulaire */
@@ -73,7 +73,7 @@
   .pied .ligne{display:grid;grid-template-columns:1fr auto;gap:0 16px}
   .pied nav{display:contents}.pied nav>*{grid-column:2;justify-self:end;text-align:right}
   .pied nav .b-cookie{grid-column:1/-1;margin-top:8px}
-  .borne-c{right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+  .borne-c{left:auto;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
   .borne-c.plie{width:136px}
   body:has(.bar.on) .borne-c.plie{bottom:calc(80px + env(safe-area-inset-bottom))}
   .borne-c.plie .c-socle::after{display:none}

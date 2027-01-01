@@ -140,7 +140,7 @@
     ouvrir = function (demande) {
       if (!el) creer();
       if (demande) retourA = document.activeElement;
-      plier(!demande);
+      plier(false);
       vue(demande ? 2 : 1, false);
       el.offsetHeight; // position de départ de l'animation
       el.classList.remove('range');
