@@ -26,10 +26,16 @@
 .une-b .meta-b{margin-top:0}
 .une-b h2{margin:24px 0 16px;font:400 clamp(2rem,3.6vw,3.25rem)/1.12 var(--titre);text-transform:uppercase;letter-spacing:0}
 .une-b div>p:last-child{font-size:1.125rem}
-/* Choisir sa cuisine : chaque pastille a la couleur du plat */
-.metiers-b{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.metiers-b a{display:flex;align-items:center;min-height:56px;padding:0 24px;border-radius:16px;background:var(--c2);color:var(--fonce);font-weight:600;text-decoration:none;transition:background .25s}
-.metiers-b a:hover{background:var(--mot)}
+/* Choisir sa cuisine : barre défilante, chaque pastille a l'icône et la couleur du plat */
+.metiers-b{overflow:hidden}
+.metiers-b .m-tete{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:40px}
+.metiers-b .m-pause{border-color:var(--trait);color:var(--encre)}
+.metiers-b .m-pause:hover{background:var(--encre);color:#fff}
+.metiers-b li{padding-left:16px}
+.metiers-b li a{display:flex;align-items:center;gap:16px;min-height:88px;padding:0 32px 0 24px;border-radius:24px;background:var(--c2);color:var(--fonce);font-weight:650;font-size:1.25rem;white-space:nowrap;text-decoration:none;transition:background .25s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.metiers-b li a:hover{background:var(--mot)}
+.metiers-b li a:focus-visible{outline-offset:-4px}
+.metiers-b svg{flex:none;width:40px;height:40px}
 /* Article : sommaire à gauche, lecture sur environ 70 caractères */
 .article-b{background:var(--blanc)}
 .article-b header{padding:128px 0 72px}
@@ -134,6 +140,10 @@
   .sommaire-b a{display:flex;align-items:center;min-height:48px}
 }
 @media (max-width:640px){
+  .metiers-b .m-tete{margin-bottom:24px}
+  .metiers-b li{padding-left:8px}
+  .metiers-b li a{gap:8px;min-height:72px;padding:0 24px 0 16px;font-size:1.125rem}
+  .metiers-b svg{width:32px;height:32px}
   .liste-b{grid-template-columns:1fr;gap:56px}.une-b+.liste-b{margin-top:56px}
   .article-b header{padding:104px 0 56px}
   .article-b h1{font-size:clamp(2rem,9vw,2.5rem)}

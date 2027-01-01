@@ -108,3 +108,13 @@ test("chaque article reçoit l'appel à réserver et le formulaire, sans rien é
   assert.match(page, /tabindex="-1">Réserver votre démo/);
   assert.doesNotMatch(pageListe(modele, articles), /#demo|bookFrame/);
 });
+
+test("la barre des métiers défile sur la liste et dans chaque article, avec une icône par métier", () => {
+  const { articles } = lire(base);
+  for (const page of [pageListe(modele, articles), pageArticle(modele, articles[0], articles)]) {
+    const barre = page.match(/<div class="m-vue"[\s\S]*?<\/section>/)[0];
+    assert.equal(barre.match(/<li /g).length, 9);
+    assert.equal(barre.match(/<svg /g).length, 9);
+    assert.match(page, /js\/bandeau\.js/);
+  }
+});
