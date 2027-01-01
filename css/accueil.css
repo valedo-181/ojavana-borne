@@ -45,6 +45,21 @@
 .kio .om{position:absolute;inset:0;filter:drop-shadow(-26px 34px 26px rgba(40,26,16,.4))}
 .sol2{position:absolute;left:50%;bottom:2.2vh;width:440px;height:34px;margin-left:-220px;opacity:.48;background:radial-gradient(closest-side,var(--fonce),transparent)}
 @media (prefers-reduced-motion:no-preference){.kio .om{animation:arr 1.2s cubic-bezier(.16,.8,.24,1) both}@keyframes arr{from{transform:translateY(12vh) rotate(7deg)}}}
+/* Offre Nouvelle Année (jusqu'au 31 janvier 2027) */
+.promo{background:var(--c1);color:var(--fonce);overflow:hidden;padding:0}
+.promo .wrap{position:relative;padding:110px 0}
+.promo .bloc{width:min(600px,56%)}
+.promo .etq{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--fonce);color:#fff;font-weight:600;font-size:1rem;margin-bottom:26px}
+.promo .prix{display:flex;align-items:baseline;gap:16px;margin:26px 0 22px;font-weight:650;font-size:1.5rem}
+.promo .prix b{font:400 clamp(6rem,12vw,10rem)/1.1 var(--titre)}
+.promo .fin{font-weight:600;font-size:1.1875rem}
+.promo .btn{margin-top:30px;background:var(--fonce)}
+.promo .btn:hover{background:#fff;color:var(--fonce);box-shadow:none}
+.promo .pt{margin-top:24px;font-size:.9375rem;max-width:36em}
+.promo .k{position:absolute;right:5%;top:60px;height:1240px;width:auto;max-width:none;filter:drop-shadow(-26px 34px 26px rgba(40,26,16,.35))}
+@media (max-width:900px){.promo .wrap{padding:72px 0 0}.promo .bloc{width:auto}.promo .k{position:static;height:900px;margin:44px auto -480px}}
+@media (min-width:901px) and (max-width:1100px){.promo .bloc{width:50%}}
+@media (max-width:380px){.promo .prix{gap:10px}.promo .prix b{font-size:5rem}}
 /* La borne et le film */
 .objet{padding-top:150px}.objet h2{text-align:center;margin-inline:auto}
 .deux{display:grid;grid-template-columns:1fr 1fr;max-width:1000px;margin:46px auto 84px;color:var(--texte)}
