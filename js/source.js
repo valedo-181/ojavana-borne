@@ -1,12 +1,14 @@
 /* Origine des visiteurs KioskPOS : retient d'où vient la personne (pub Meta, Google Ads, TikTok, reel, flyer, carte…)
    pour l'inscrire dans le rendez-vous de démo et dans l'e-mail « Nouvelle démo ».
    Rien n'est envoyé ailleurs : c'est gardé dans ce navigateur 30 jours, puis joint à la réservation.
+   Sans accord (js/cookies.js), rien n'est gardé : l'origine ne vaut que pour la page ouverte et son formulaire intégré.
    On garde la dernière visite qui a une origine connue (lien tagué, clic de pub, autre site) ;
    une visite directe ne l'efface pas. */
 (function () {
-  var KEY = 'kp_source', DAYS = 30;
-  function read() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && Date.now() - s.t < DAYS * 864e5 ? s : null; } catch (e) { return null; } }
-  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  var KEY = 'kp_source', DAYS = 30, mem = null;
+  var permis = function () { return !!window.kpConsent && kpConsent.ok('origine'); };
+  function read() { if (!permis()) return mem; try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && Date.now() - s.t < DAYS * 864e5 ? s : null; } catch (e) { return null; } }
+  function save(s) { mem = s; if (permis()) try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   var q = new URLSearchParams(location.search);
   var raw = function (k, n) { return (q.get(k) || '').trim().slice(0, n || 100); };
   var g = function (k) { return raw(k).toLowerCase(); };
@@ -46,9 +48,15 @@
   }
 
   function label(r) { return r && r.group ? r.group + (r.detail ? ' · ' + r.detail : '') : 'Direct ou inconnu'; }
-  window.kpSource = function () { return label(read()); };
+  // Accord donné après l'arrivée : on garde l'origine déjà lue.
+  if (window.kpConsent && !permis()) kpConsent.quand('origine', function () { if (mem) save(mem); });
+  // Formulaire intégré sans accord : l'origine est celle de la page qui le contient.
+  var page = null;
+  try { if (parent !== window && /[?&]embed=1\b/.test(location.search) && parent.kpSourceData) page = parent; } catch (e) {}
+  window.kpSource = function () { return page && !permis() ? page.kpSource() : label(read()); };
   // Détail complet envoyé avec la réservation.
   window.kpSourceData = function () {
+    if (page && !permis()) return page.kpSourceData();
     var r = read() || {};
     return { label: label(r), utm_source: r.utm_source || '', utm_medium: r.utm_medium || '', utm_campaign: r.utm_campaign || '',
       utm_content: r.utm_content || '', utm_term: r.utm_term || '', gclid: r.gclid || '', fbclid: r.fbclid || '', ttclid: r.ttclid || '',

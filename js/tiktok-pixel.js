@@ -1,10 +1,12 @@
 /* Pixel TikTok de KioskPOS (mesure des publicités TikTok).
    Mettre l'identifiant du pixel (TikTok Ads Manager > Gestionnaire d'événements) entre les guillemets.
-   Tant qu'il est vide, ce fichier ne charge rien et n'envoie rien à TikTok. */
+   Tant qu'il est vide, ce fichier ne charge rien et n'envoie rien à TikTok.
+   Ne démarre qu'avec l'accord de la personne (js/cookies.js, chargé avant). */
 (function () {
   var PIXEL_ID = 'DCKS3V3C77U8OOFE9KO0';  // pixel « KioskPos site web », compte KioskPos_adv
   window.kpTikTok = function () {};
-  if (!PIXEL_ID) return;
+  if (!PIXEL_ID || !window.kpConsent) return;
+  kpConsent.quand('tiktok', function () {
   !function (w, d, t) {
     w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
     ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
@@ -26,4 +28,5 @@
   // Aucune donnée du formulaire n'est envoyée.
   var EVENTS = { Lead: 'Contact', Schedule: 'Schedule' };
   window.kpTikTok = function (name) { if (EVENTS[name]) window.ttq.track(EVENTS[name]); };
+  });
 })();

@@ -9,6 +9,7 @@
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
 <meta name="theme-color" content="#0c0d0e">
+<link rel="stylesheet" href="/css/pied.css">
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Archivo;src:url(/fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113}
@@ -18,7 +19,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--day);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .top{background:var(--plum)}
-header,main,footer .in{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header,main{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
 .logo{text-decoration:none;color:#fff;font-stretch:125%;font-weight:750;font-size:1.125rem}
 header a.back{color:var(--butter);font-weight:600;text-decoration:none}
@@ -33,12 +34,9 @@ dt{font-weight:600}
 dd{margin:0}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{color:var(--ink)}
-footer{background:var(--plum);color:#a9acb1;font-size:.9rem}
-footer .in{padding-block:28px 40px;display:flex;gap:18px;flex-wrap:wrap}
-footer a{color:var(--butter)}
-footer a:hover{text-decoration:none}
 @media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
 </style>
+<script src="/js/cookies.js"></script>
 <script src="/js/meta-pixel.js" defer></script>
 <script src="/js/google-tag.js" defer></script>
 <script src="/js/tiktok-pixel.js" defer></script>
@@ -47,7 +45,7 @@ footer a:hover{text-decoration:none}
 <div class="top"><header><a class="logo" href="/" aria-label="KioskPOS, accueil">KioskPOS</a><a class="back" href="/">← Retour au site</a></header></div>
 <main>
 <h1>Politique de confidentialité</h1>
-<p class="meta">Dernière mise à jour : 22 décembre 2026</p>
+<p class="meta">Dernière mise à jour : 1er janvier 2027</p>
 <p>Cette politique explique quelles données personnelles nous traitons quand vous visitez ce site ou réservez une démo, et pourquoi. Elle suit la loi fédérale suisse sur la protection des données (LPD).</p>
 
 <h2>Responsable du traitement</h2>
@@ -55,27 +53,29 @@ footer a:hover{text-decoration:none}
 
 <h2>Quand vous visitez le site</h2>
 <p>Notre hébergeur, Vercel, enregistre des données techniques à chaque visite : adresse IP, date et heure, page demandée, navigateur et système. Ces journaux servent à faire fonctionner le site et à le protéger. Ils sont conservés pendant une durée limitée par Vercel.</p>
-<p>Les polices de caractères du site sont chargées depuis Google Fonts (Google). Votre navigateur transmet alors votre adresse IP à Google.</p>
+<p>Les polices de caractères sont hébergées sur notre site. Seule la carte de visite en ligne (page « carte ») les charge depuis Google Fonts : votre navigateur transmet alors votre adresse IP à Google.</p>
 <h2>Quand vous ouvrez un lien que nous vous avons envoyé</h2>
 <p>Les liens de nos messages de prospection (WhatsApp ou e-mail) contiennent le nom de votre établissement. Quand vous ouvrez ce lien, nous recevons un e-mail avec le nom de l'établissement, le canal, la date et l'heure de la visite. Cela nous aide à savoir qui recontacter. Le site note aussi dans votre navigateur que l'alerte a été envoyée. L'e-mail est envoyé par notre prestataire Resend. Vous pouvez vous y opposer en nous écrivant à <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>.</p>
-<h2>Pixel Meta (publicités Facebook et Instagram)</h2>
-<p>Ce site utilise le pixel Meta de Meta Platforms Ireland Ltd. Il enregistre les pages que vous consultez, vos clics sur les boutons de réservation et le fait qu'une démo a été demandée ou réservée. Nous l'utilisons pour mesurer l'efficacité de nos publicités sur Facebook et Instagram et pour montrer nos annonces aux personnes qui ont déjà visité le site. Meta peut relier ces informations à votre compte Facebook ou Instagram, selon ses propres règles.</p>
-<p>Les données que vous saisissez dans le formulaire de réservation (nom, restaurant, téléphone, e-mail, adresse) ne sont pas transmises à Meta.</p>
-<p>Vous pouvez refuser ce suivi en bloquant les cookies tiers dans votre navigateur, ou dans les paramètres publicitaires de votre compte Meta.</p>
-<h2>Balise Google Ads</h2>
-<p>Ce site utilise la balise Google Ads de Google Ireland Ltd. Elle enregistre les pages que vous consultez et le fait qu'une démo a été demandée ou réservée. Nous l'utilisons pour mesurer l'efficacité de nos annonces Google et pour montrer nos annonces aux personnes qui ont déjà visité le site (remarketing). Google peut relier ces informations à votre compte Google, selon ses propres règles.</p>
-<p>Les données que vous saisissez dans le formulaire de réservation ne sont pas transmises à Google Ads. Vous pouvez refuser ce suivi en bloquant les cookies tiers dans votre navigateur ou sur <a href="https://myadcenter.google.com/">myadcenter.google.com</a>.</p>
-<h2>Pixel TikTok</h2>
-<p>Ce site utilise le pixel TikTok de TikTok Technology Limited (Irlande). Il enregistre les pages que vous consultez et le fait qu'une démo a été demandée ou réservée. Nous l'utilisons pour mesurer l'efficacité de nos publicités sur TikTok et pour montrer nos annonces aux personnes qui ont déjà visité le site. TikTok peut relier ces informations à votre compte TikTok, selon ses propres règles.</p>
-<p>Les données que vous saisissez dans le formulaire de réservation ne sont pas transmises à TikTok. Vous pouvez refuser ce suivi en bloquant les cookies tiers dans votre navigateur, ou dans les paramètres publicitaires de votre compte TikTok. Ce site n'utilise pas d'autre outil de mesure d'audience.</p>
+<h2 id="cookies">Cookies et publicité</h2>
+<p>À votre première visite, un bandeau vous demande votre accord. Tant que vous n'avez pas accepté, ni Meta, ni Google Ads, ni TikTok ne sont chargés et aucune donnée ne leur est envoyée. Vous pouvez accepter ou refuser chaque service séparément, et le site fonctionne de la même façon si vous refusez tout.</p>
+<p>Vous pouvez changer d'avis à tout moment avec le bouton « Gérer les cookies » en bas de chaque page. Si vous retirez votre accord, nous effaçons les cookies publicitaires posés sur notre site. Pour ceux que Meta, Google et TikTok posent sur leurs propres domaines, utilisez les réglages de votre navigateur ou de votre compte chez eux.</p>
+<ul>
+<li><b>Le nécessaire (sans accord).</b> Votre choix de cookies (kp_cookies), gardé 6 mois dans votre navigateur. Si vous ouvrez un lien de prospection, une note indique que l'alerte a été envoyée (kp_visite).</li>
+<li><b>Meta (avec votre accord).</b> Pixel de Meta Platforms Ireland Ltd. Cookies _fbp et _fbc, et cookies de Facebook.</li>
+<li><b>Google Ads (avec votre accord).</b> Balise de Google Ireland Ltd. Cookies _gcl_au et _gcl_aw, gardés 90 jours, et cookies de Google sur ses propres domaines, gardés jusqu'à 24 mois.</li>
+<li><b>TikTok (avec votre accord).</b> Pixel de TikTok Technology Limited (Irlande). Cookies _ttp, ttcsid et ttclid, gardés 13 mois après la dernière utilisation.</li>
+<li><b>Votre provenance (avec votre accord).</b> La publicité, le lien ou le site qui vous a amené chez nous et votre page d'arrivée (kp_source), gardés 30 jours dans votre navigateur. Cette information est jointe à votre demande de démo et n'est transmise à aucune régie publicitaire. Sans votre accord, elle n'est pas gardée : elle ne sert que si vous réservez depuis la page où vous êtes arrivé.</li>
+</ul>
+<p>Meta, Google et TikTok enregistrent les pages que vous consultez et le fait qu'une démo a été demandée ou réservée. Meta enregistre aussi vos clics sur les boutons de réservation, votre avancée dans le formulaire et le type d'établissement choisi (par exemple « Pizzeria »). Nous utilisons ces données pour mesurer l'efficacité de nos publicités et pour montrer nos annonces aux personnes qui ont déjà visité le site. Ces entreprises peuvent relier ces informations à votre compte chez elles, selon leurs propres règles.</p>
+<p>Les données que vous saisissez dans le formulaire de réservation (nom, restaurant, téléphone, e-mail, adresse) ne sont transmises ni à Meta, ni à Google Ads, ni à TikTok. Ce site n'utilise pas d'autre outil de mesure d'audience.</p>
 
 <h2>Quand vous réservez une démo</h2>
-<p>Le formulaire de réservation vous demande le type et le nom de votre établissement, son adresse, vos nom et prénom, votre numéro de téléphone, votre adresse e-mail et, si vous le souhaitez, un message. Ces données sont inscrites dans notre agenda Google avec le créneau choisi, et servent à vous envoyer un e-mail de confirmation. Nous les utilisons uniquement pour organiser et préparer la démonstration, vous recontacter à son sujet et vous envoyer une offre si vous la demandez.</p>
+<p>Le formulaire de réservation vous demande le type et le nom de votre établissement, son adresse, vos nom et prénom, votre numéro de téléphone, votre adresse e-mail et, si vous le souhaitez, un message. Ces données sont inscrites dans notre agenda Google avec le créneau choisi, et servent à vous envoyer un e-mail de confirmation et un rappel. Votre adresse est aussi transmise à un service de cartes (Google Maps, ou OpenStreetMap et OSRM) pour calculer notre temps de trajet et vous proposer des heures réalistes. Nous les utilisons uniquement pour organiser et préparer la démonstration, vous recontacter à son sujet et vous envoyer une offre si vous la demandez.</p>
 <p>Nous conservons ces données tant que nécessaire pour ces échanges, puis nous les supprimons, sauf si vous devenez client ou si la loi nous oblige à les garder plus longtemps.</p>
 <p>Nous ne vendons pas vos données et nous ne transmettons pas les données du formulaire à des tiers à des fins publicitaires.</p>
 
 <h2>Prestataires et transfert à l'étranger</h2>
-<p>Nous faisons appel à Google (Google Agenda, Google Fonts), à Vercel (hébergement), à Resend (envoi des e-mails de confirmation), à Meta (pixel Meta), à Google (balise Google Ads) et à TikTok (pixel TikTok). Ces prestataires peuvent traiter des données aux États-Unis ou dans d'autres pays. Ces transferts reposent sur des garanties reconnues, comme le Swiss-U.S. Data Privacy Framework ou des clauses contractuelles types.</p>
+<p>Nous faisons appel à Google (Google Agenda, Google Maps), à Vercel (hébergement), à OpenStreetMap et OSRM (calcul du trajet), à Resend (envoi des e-mails) et, avec votre accord, à Meta (pixel Meta), à Google (balise Google Ads) et à TikTok (pixel TikTok). Ces prestataires peuvent traiter des données aux États-Unis ou dans d'autres pays. Ces transferts reposent sur des garanties reconnues, comme le Swiss-U.S. Data Privacy Framework ou des clauses contractuelles types.</p>
 
 <h2>Vos droits</h2>
 <p>Vous pouvez demander à tout moment l'accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur traitement. Écrivez-nous à <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT).</p>
@@ -83,6 +83,10 @@ footer a:hover{text-decoration:none}
 <h2>Modifications</h2>
 <p>Nous pouvons adapter cette politique. La version publiée sur cette page fait foi.</p>
 </main>
-<footer><div class="in"><span>KioskPOS by O'javana · <a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a></span><a href="/kioskpos/mentions-legales">Mentions légales</a><a href="/kioskpos/confidentialite">Confidentialité</a></div></footer>
+<footer class="pied">
+<div class="ligne"><a href="mailto:info@kioskpos.ch">info@kioskpos.ch</a>
+<nav aria-label="Informations légales"><a href="/kioskpos/mentions-legales">Mentions légales</a><a href="/kioskpos/confidentialite">Confidentialité</a><button type="button" class="b-cookie" data-cookies>Gérer les cookies</button></nav></div>
+<div class="geant" role="img" aria-label="KioskPOS"></div>
+</footer>
 </body>
 </html>

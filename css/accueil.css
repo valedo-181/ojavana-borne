@@ -224,3 +224,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 @media (max-width:389px){.ticket{right:24px;width:calc(100% - 48px)}.paper{padding-inline:16px;font-size:.875rem}.paper .t-total{font-size:.9375rem}}
 @media (max-width:339px){.paper{font-size:.75rem}.paper li a{gap:8px}}
 @media (max-width:339px){#offre .l{grid-template-columns:minmax(0,1fr) auto}#offre .l h3{font-size:1.1875rem}#offre .m b{font-size:1.875rem}#offre .m span{font-size:.875rem}}
+/* Cookies repliés (css/pied.css) : au-dessus du texte et du bouton de l'ouverture */
+body .borne-c.plie{bottom:224px}
+@media (max-width:980px){body .borne-c.plie,body:has(.bar.on) .borne-c.plie{bottom:232px}}

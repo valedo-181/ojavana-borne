@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<link rel="stylesheet" href="/css/pied.css">
 <style>
 :root{--plum:#211634;--butter:#FFEEBD;--violet:#7556FF;--lilac:#A895FF;--ink:#211634}
 *{box-sizing:border-box}
@@ -58,6 +59,7 @@ h1{font:800 clamp(2rem,9vw,2.6rem)/1.02 "Bricolage Grotesque",sans-serif;letter-
 footer{text-align:center;font-size:13px;color:#cfc3e6}
 footer a{color:var(--butter)}
 </style>
+<script src="/js/cookies.js"></script>
 <script src="/js/source.js"></script>
 <script src="/js/meta-pixel.js" defer></script>
 <script src="/js/google-tag.js" defer></script>
@@ -88,7 +90,7 @@ footer a{color:var(--butter)}
     <p><b>Montrez ce code</b>Votre interlocuteur le scanne avec son appareil photo et ouvre cette carte.</p>
   </div>
   <button class="share" id="share" type="button" hidden>Partager ma carte</button>
-  <footer>KioskPOS · <a href="/kioskpos/mentions-legales">Mentions légales</a></footer>
+  <footer>KioskPOS · <a href="/kioskpos/mentions-legales">Mentions légales</a> · <a href="/kioskpos/confidentialite">Confidentialité</a><br><br><button type="button" class="b-cookie" data-cookies>Gérer les cookies</button></footer>
 </main>
 <script>
 (function(){var b=document.getElementById('share');if(!navigator.share)return;b.hidden=false;
