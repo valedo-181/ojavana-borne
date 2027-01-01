@@ -9,6 +9,7 @@ Site statique (HTML, images, vidéos). Déployé sur Vercel, qui sert `index.htm
 - Photo premium : déposer `blog/photos/<slug>.jpg` (1600 × 900). Elle remplace l'image d'Altiseo pour cet article. Photos prêtes d'avance par sujet : `blog/photos/sujets/<mot-clé>.jpg`, d'après le mot-clé de l'article (sans accents, avec des tirets).
 - Partage : boutons WhatsApp, Facebook, LinkedIn, Instagram et « Copier le lien » sur chaque article (`partage()` dans `outils/blog.mjs`, `js/partage.js`), sans script des réseaux. Instagram : menu de partage du téléphone, ou lien copié sur ordinateur.
 - Réservation : chaque article reçoit tout seul un bloc « Réserver ma démo gratuite » après l'introduction, un second au milieu s'il est long, et le formulaire à la fin (`avecAppels()` et `reservation` dans `outils/blog.mjs`). Rien à écrire dans le JSON.
+- Barre défilante des métiers (icône, couleur, lien) : sur la liste et au bas de chaque article, d'après `METIERS` dans `outils/blog.mjs`. Mécanique `js/bandeau.js`, commune avec l'accueil.
 - Style : `css/blog.css`. Modèle de page : `outils/modele-blog.html`. Tests : `node --test outils/blog.test.mjs`.
 - Ne pas modifier à la main les fichiers générés (`blog/*.html`, `blog/rss.xml`).
 

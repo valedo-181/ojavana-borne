@@ -210,16 +210,26 @@ export function lireArticles(dossier = DOSSIER_ARTICLES) {
 
 // ---------- métiers : la couleur vient du plat, comme sur le reste du site ----------
 
+// Icônes : Lucide (licence ISC), comme sur le reste du site ; broche, sushi et fenêtre du food truck dessinés dans le même style.
 const METIERS = [
-  { re: /kebab/, classe: "", page: "/borne-de-commande-kebab", nom: "Kebab" },
-  { re: /pizz/, classe: "m-pizzeria", page: "/borne-de-commande-pizzeria", nom: "Pizzeria" },
-  { re: /tacos|poulet/, classe: "m-tacos", page: "/borne-de-commande-poulet-frit-tacos", nom: "Poulet frit et tacos" },
-  { re: /burger|fast-?food/, classe: "m-burger", page: "/borne-de-commande-burger-fast-food", nom: "Burger et fast-food" },
-  { re: /sushi|asiati/, classe: "m-sushi", page: "/borne-de-commande-sushi-asiatique", nom: "Sushi et restaurant asiatique" },
-  { re: /boulangerie|tea-?room/, classe: "m-boulangerie", page: "/borne-de-commande-boulangerie-tea-room", nom: "Boulangerie et tea-room" },
-  { re: /food-?truck/, classe: "m-truck", page: "/borne-de-commande-food-truck", nom: "Food truck" },
-  { re: /\b(bar|cafe)\b/, classe: "m-bar", page: "/borne-de-commande-bar-cafe", nom: "Bar et café" },
-  { re: /plage|camping|estival/, classe: "m-plage", page: "/borne-de-commande-restaurant-plage-camping", nom: "Plage et camping" },
+  { re: /kebab/, classe: "", page: "/borne-de-commande-kebab", nom: "Kebab",
+    icone: '<path d="M12 2v3M12 19v3M7.5 5h9a1 1 0 0 1 1 1.2l-2.3 12a1 1 0 0 1-1 .8H9.8a1 1 0 0 1-1-.8L6.5 6.2a1 1 0 0 1 1-1.2zM7.3 9.7l9.4-1.4M8.2 14.3l7.6-1.2"/>' },
+  { re: /pizz/, classe: "m-pizzeria", page: "/borne-de-commande-pizzeria", nom: "Pizzeria",
+    icone: '<path d="m12 14-1 1"/><path d="m13.75 18.25-1.25 1.42"/><path d="M17.775 5.654a15.68 15.68 0 0 0-12.121 12.12"/><path d="M18.8 9.3a1 1 0 0 0 2.1 7.7"/><path d="M21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z"/>' },
+  { re: /tacos|poulet/, classe: "m-tacos", page: "/borne-de-commande-poulet-frit-tacos", nom: "Poulet frit et tacos",
+    icone: '<path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/>' },
+  { re: /burger|fast-?food/, classe: "m-burger", page: "/borne-de-commande-burger-fast-food", nom: "Burger et fast-food",
+    icone: '<path d="M12 16H4a2 2 0 1 1 0-4h16a2 2 0 1 1 0 4h-4.25"/><path d="M5 12a2 2 0 0 1-2-2 9 7 0 0 1 18 0 2 2 0 0 1-2 2"/><path d="M5 16a2 2 0 0 0-2 2 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 2 2 0 0 0-2-2"/><path d="m6.67 12 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2"/>' },
+  { re: /sushi|asiati/, classe: "m-sushi", page: "/borne-de-commande-sushi-asiatique", nom: "Sushi et restaurant asiatique",
+    icone: '<path d="M2.5 13c0-4 4.200-7 9.5-7s9.5 3 9.5 7c0 1-.9 1.5-1.800 1.200-4.900-1.5-10.5-1.5-15.400 0-.9.3-1.800-.2-1.800-1.200z"/><path d="M5 14.5V16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1.5"/><path d="m9.5 6.3-2 3.700M14 6.3 12.200 10M18 8l-1.3 2.5"/>' },
+  { re: /boulangerie|tea-?room/, classe: "m-boulangerie", page: "/borne-de-commande-boulangerie-tea-room", nom: "Boulangerie et tea-room",
+    icone: '<path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487"/><path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132"/><path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42"/><path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14"/><path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676"/>' },
+  { re: /food-?truck/, classe: "m-truck", page: "/borne-de-commande-food-truck", nom: "Food truck",
+    icone: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/><path d="M5 8h6v4H5z"/>' },
+  { re: /\b(bar|cafe)\b/, classe: "m-bar", page: "/borne-de-commande-bar-cafe", nom: "Bar et café",
+    icone: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>' },
+  { re: /plage|camping|estival/, classe: "m-plage", page: "/borne-de-commande-restaurant-plage-camping", nom: "Plage et camping",
+    icone: '<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>' },
 ];
 
 /** Métier de l'article d'après son adresse (slug), ou null pour un sujet général. */
@@ -333,13 +343,13 @@ ${image}
 </article>`;
 }
 
-const choixMetiers = `<section>
-<div class="wrap">
-<div class="head"><h2>La borne pour votre cuisine.</h2></div>
-<ul class="metiers-b">
-${METIERS.map((m) => `<li${m.classe ? ` class="${m.classe}"` : ""}><a href="${m.page}">${m.nom}</a></li>`).join("\n")}
-</ul>
-</div>
+// Barre défilante (js/bandeau.js), sur la liste et au bas de chaque article.
+const choixMetiers = `<section class="metiers-b" aria-label="La borne pour votre cuisine">
+<div class="wrap m-tete"><h2>La borne pour votre cuisine.</h2>
+<button class="m-pause" type="button" aria-pressed="false" aria-label="Mettre le défilement en pause" hidden><i></i></button></div>
+<div class="m-vue" data-vitesse="40"><div class="m-piste"><ul>
+${METIERS.map((m) => `<li${m.classe ? ` class="${m.classe}"` : ' class="m-base"'}><a href="${m.page}" draggable="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m.icone}</svg>${m.nom}</a></li>`).join("\n")}
+</ul></div></div>
 </section>`;
 
 const appel = `<section class="appel-b">
@@ -456,7 +466,9 @@ ${partage(url, a.titre, true)}
 </div>
 </article>
 
-${reservation}${
+${reservation}
+
+${choixMetiers}${
     autres.length
       ? `
 

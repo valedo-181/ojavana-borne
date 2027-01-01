@@ -91,6 +91,19 @@ section{padding:120px 0}
 .check{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:16px}
 .check li{display:flex;gap:16px;align-items:flex-start;font-size:1.0938rem}
 .check svg{flex:none;margin-top:0}
+/* Bandeau défilant des métiers (js/bandeau.js) : accueil et blog. Sans script ou en mouvement réduit, il se fait glisser à la main. */
+.m-pause{flex:none;width:56px;height:56px;padding:0;border:1.5px solid var(--trait-n);border-radius:50%;background:none;color:#fff;cursor:pointer;transition:background .25s,color .25s}
+.m-pause[hidden]{display:none}
+.m-pause:hover{background:#fff;color:var(--encre)}
+.m-pause i{display:block;margin:auto;content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i-pause) center/contain no-repeat;mask:var(--i-pause) center/contain no-repeat}
+.m-vue{overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.m-pause[aria-pressed=true] i{-webkit-mask-image:var(--i-lire);mask-image:var(--i-lire)}
+.m-vue::-webkit-scrollbar{display:none}
+.m-piste{display:flex;width:max-content}
+.m-piste ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.m-vue.anime{overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}
+.m-vue.anime .m-piste{will-change:transform}
+.m-vue.tire,.m-vue.tire a{cursor:grabbing}
 /* Questions */
 .faq{max-width:900px}
 .faq h2{margin-bottom:48px}
