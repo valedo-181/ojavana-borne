@@ -1,0 +1,46 @@
+# KioskPOS
+
+> KioskPOS est une borne de commande en libre-service pour restaurants en Suisse : fast-foods, kebabs, pizzerias, burgers, snacks, restaurants asiatiques et cafés. Les clients commandent et paient eux-mêmes à l'écran, et la commande part directement en cuisine, sans ressaisie. La démo est gratuite, dans le restaurant, et se réserve en ligne.
+
+KioskPOS by O'javana est une marque de MetaPlexus Sàrl, Rue des Saars 115, 2000 Neuchâtel, Suisse. L'équipe de support est basée à Boudry (canton de Neuchâtel).
+
+- Matériel : écran tactile de 23,8 pouces, sur pied ou sur comptoir, avec terminal de paiement sur le côté, lecteur de fidélité sous l'écran et ticket avec numéro de commande.
+- Caisse : la borne fonctionne avec la caisse O'javana. Les deux forment un seul système, avec une seule carte à gérer. Pour un restaurant qui a une autre caisse, le passage à O'javana est expliqué pendant la démo.
+- Paiements acceptés : TWINT, Visa, Mastercard et PostFinance.
+- Cuisine : les commandes sortent sur l'imprimante de la cuisine ou s'affichent sur un écran de cuisine, en option.
+- Installation : entre 48 heures et 5 jours, avec programmation de la carte et formation de l'équipe.
+- Prix : abonnement dès CHF 49.– par mois, hors TVA. Le matériel, l'installation et les frais de carte s'ajoutent et figurent dans une offre écrite.
+- Zone : toute la Suisse. Support en français, allemand, anglais et italien.
+- Démo : gratuite et sans engagement, 45 minutes dans le restaurant.
+- Clients : Pizza'Fun et Bao Boys à Neuchâtel, Big Boss Snack Bar à La Neuveville, Curtis à Courtelary, Krousty et Giga Tacos à Lausanne.
+- Contact : info@kioskpos.ch
+
+## Pages principales
+
+- [Accueil](https://www.kioskpos.ch/): fonctionnement de la borne, calculateur de chiffre d'affaires, clients équipés et questions fréquentes
+- [Réserver une démo gratuite](https://www.kioskpos.ch/reserver): choix de la date et de l'heure pour une démo dans le restaurant
+- [Prix d'une borne de commande](https://www.kioskpos.ch/borne-de-commande-prix): matériel, abonnements et mise en place expliqués poste par poste
+
+## La borne par métier
+
+- [Kebab et snack](https://www.kioskpos.ch/borne-de-commande-kebab): choix de la viande, des crudités et de la sauce à l'écran
+- [Pizzeria](https://www.kioskpos.ch/borne-de-commande-pizzeria): choix de la pizza, de la taille et des suppléments
+- [Burger et fast-food](https://www.kioskpos.ch/borne-de-commande-burger-fast-food): composition du menu par le client
+- [Sushi et restaurant asiatique](https://www.kioskpos.ch/borne-de-commande-sushi-asiatique): chaque plat présenté en photo
+- [Poulet frit et tacos](https://www.kioskpos.ch/borne-de-commande-poulet-frit-tacos): choix de la taille, des viandes, des sauces et du menu
+- [Boulangerie et tea-room](https://www.kioskpos.ch/borne-de-commande-boulangerie-tea-room): sandwichs, cafés et menus de midi
+- [Food truck](https://www.kioskpos.ch/borne-de-commande-food-truck): commande et paiement à l'écran pendant que l'équipe cuisine
+- [Bar et café](https://www.kioskpos.ch/borne-de-commande-bar-cafe): boissons et petite restauration
+- [Restaurant de plage, buvette et camping](https://www.kioskpos.ch/borne-de-commande-restaurant-plage-camping): gestion des pics de l'été
+
+## Autres langues
+
+- [Español](https://www.kioskpos.ch/es): le site en espagnol
+- [Italiano](https://www.kioskpos.ch/it): le site en italien
+- [Türkçe](https://www.kioskpos.ch/tr): le site en turc
+
+## Informations légales et plan du site
+
+- [Mentions légales](https://www.kioskpos.ch/kioskpos/mentions-legales): éditeur du site et droit applicable
+- [Confidentialité](https://www.kioskpos.ch/kioskpos/confidentialite): données personnelles et cookies
+- [Plan du site](https://www.kioskpos.ch/sitemap.xml): toutes les adresses, dans les quatre langues
