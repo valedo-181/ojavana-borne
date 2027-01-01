@@ -1,17 +1,33 @@
-// POST /api/rappelez-moi  →  formulaire « Rappelez-moi » (nom et téléphone) : alerte immédiate par e-mail à KioskPOS.
-// L'e-mail est la seule trace de la demande : s'il ne part pas, le visiteur voit une erreur, jamais une fausse confirmation.
+// POST /api/rappelez-moi  →  formulaire « Rappelez-moi » (nom et téléphone) : alerte immédiate par e-mail à KioskPOS
+// et événement « À rappeler » dans Google Agenda, marqué « Disponible » : il ne bloque jamais une démo (calendarEvents l'ignore).
+// Si ni l'e-mail ni l'agenda ne marchent, le visiteur voit une erreur, jamais une fausse confirmation.
 const crypto = require('crypto');
-const { TZ, send, readJson, esc } = require('./_lib');
+const { CONFIG, TZ, zurich, hhmm, localDateTime, todayZurich, addDays, weekday, holidays, gcal, send, readJson, esc } = require('./_lib');
 const { L, lang } = require('./_i18n');
 const { clean, sendEmail, mailLayout, originRows } = require('./_mail');
 
 const MAX_PER_HOUR = 20; // garde-fou contre les abus, par instance
 // Moments proposés par le formulaire (mêmes heures que dans reserver.html).
-const QUAND = { matin: 'Matin (9h–11h)', 'entre-services': 'Entre les services (14h30–17h30)' };
+const QUAND = {
+  matin: { nom: 'Matin (9h–11h)', de: 9 * 60, a: 11 * 60 },
+  'entre-services': { nom: 'Entre les services (14h30–17h30)', de: 14 * 60 + 30, a: 17 * 60 + 30 },
+};
+const RESTE = 30; // minutes : aujourd'hui compte encore s'il reste au moins ce temps dans le créneau
 let recent = [];
 
 function sameSite(req) {
   try { return new URL(req.headers.origin).host === req.headers.host; } catch (e) { return false; }
+}
+
+// Prochain jour ouvert (lundi à samedi, hors jours fériés) où ce créneau n'est pas déjà passé.
+async function jourRappel(creneau, now) {
+  const today = todayZurich(), feries = await holidays(today, addDays(today, 14));
+  for (let i = 0; i <= 14; i++) {
+    const d = addDays(today, i);
+    if (!CONFIG.openDays.includes(weekday(d)) || (feries.has(d) && !CONFIG.openHolidays.includes(d))) continue;
+    if (zurich(d, creneau.a - RESTE).getTime() >= now) return d;
+  }
+  return addDays(today, 1);
 }
 
 module.exports = async (req, res) => {
@@ -24,14 +40,12 @@ module.exports = async (req, res) => {
 
   const X = L[lang(b.lang)];
   const nom = clean(b.nom, 80), phone = clean(b.phone, 20), digits = phone.replace(/\D/g, '');
-  const quand = Object.hasOwn(QUAND, b.quand) ? QUAND[b.quand] : '';
+  const quand = Object.hasOwn(QUAND, b.quand) ? QUAND[b.quand].nom : '';
   const fields = {};
   if (nom.length < 2) fields.nom = X.err.nom;
   if (!/^[+0-9 ().\/-]+$/.test(phone) || digits.length < 9 || digits.length > 15) fields.phone = X.err.phone;
   if (Object.keys(fields).length) return send(res, 422, { error: X.err.check, fields });
 
-  const to = process.env.NOTIFY_EMAIL;
-  if (!to || !process.env.RESEND_API_KEY) { console.error('Rappel : RESEND_API_KEY ou NOTIFY_EMAIL manquant'); return send(res, 503, { error: 'Alerte non configurée.' }); }
   const now = Date.now();
   recent = recent.filter(t => now - t < 3600000);
   if (recent.length >= MAX_PER_HOUR) return send(res, 429, { error: 'Trop de demandes.' });
@@ -41,17 +55,38 @@ module.exports = async (req, res) => {
   const row = (k, v) => `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;font-weight:700;word-break:break-word">${esc(v)}</td></tr>`;
   const small = ([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d63;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-size:13px;word-break:break-all">${esc(v)}</td></tr>`;
   const tel = (phone.startsWith('+') ? '+' : '') + digits;
+  const page = clean(b.page, 120) || 'inconnue', source = clean(b.source, 120) || 'Direct ou inconnu', origin = originRows(b.origine);
+  // Même personne, même heure : un seul e-mail et un seul événement, même si elle touche deux fois le bouton.
+  const cle = crypto.createHash('sha256').update(`${digits}|${nom.toLowerCase()}|${quand}|${Math.floor(now / 3600000)}`).digest('hex').slice(0, 40);
+
+  // Agenda : sans choix, le prochain matin.
+  const creneau = quand ? QUAND[b.quand] : QUAND.matin;
+  let agenda = '';
+  try {
+    const d = await jourRappel(creneau, now);
+    const at = (min) => ({ dateTime: localDateTime(d, min), timeZone: TZ });
+    await gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: 'rappel' + cle, summary: `À rappeler : ${nom}, ${phone}`, start: at(creneau.de), end: at(creneau.a), colorId: '5',
+        transparency: 'transparent', reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 0 }] },
+        description: [`Téléphone : ${phone}`, `Moment choisi : ${quand || 'pas de préférence'}`, `Langue : ${X.nom}`, `Demandé : ${when}`, `Page : ${page}`, `Source : ${source}`,
+          ...origin.map(([k, v]) => `  ${k} : ${v}`), '', 'Marqué « Disponible » : ne bloque pas les démos.'].join('\n'),
+      }),
+    }).catch(e => { if (!/Google Agenda : 409/.test(e.message)) throw e; }); // 409 : déjà inscrit
+    const jour = new Intl.DateTimeFormat('fr-CH', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')).replace(',', '');
+    agenda = `${jour}, ${hhmm(creneau.de)}–${hhmm(creneau.a)}`;
+  } catch (e) { console.error('Rappel, agenda :', e.message); }
+
   const html = mailLayout(`${esc(nom)} veut être rappelé(e)`,
     `<p style="margin:0 0 24px"><a href="tel:${tel}" style="display:inline-block;padding:16px 24px;border-radius:16px;background:#211634;color:#fff;font-size:18px;font-weight:700;text-decoration:none">Appeler le ${esc(phone)}</a></p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${row('À appeler', quand || 'Pas de préférence')}${row('Demandé', when)}${row('Langue', X.nom)}${row('Page', clean(b.page, 120) || 'inconnue')}${row('Source', clean(b.source, 120) || 'Direct ou inconnu')}${originRows(b.origine).map(small).join('')}</table>`);
-  // Même personne, même heure : un seul e-mail, même si elle touche deux fois le bouton.
-  const idem = 'rappel-' + crypto.createHash('sha256').update(`${digits}|${nom.toLowerCase()}|${quand}|${Math.floor(now / 3600000)}`).digest('hex').slice(0, 40);
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${row('À appeler', quand || 'Pas de préférence')}${row('Agenda', agenda || 'Non inscrit (agenda indisponible)')}${row('Demandé', when)}${row('Langue', X.nom)}${row('Page', page)}${row('Source', source)}${origin.map(small).join('')}</table>`);
+  let mail = false;
   try {
-    const r = await sendEmail(to, `À rappeler${quand ? ' ' + quand.replace(/^./, c => c.toLowerCase()) : ''} : ${nom}, ${phone}`, html, undefined, idem);
-    if (!r.ok && r.status !== 409) return send(res, 502, { error: 'Alerte non envoyée.' }); // 409 : déjà partie
-    send(res, 200, { ok: true });
-  } catch (e) {
-    console.error(e);
-    send(res, 502, { error: 'Alerte non envoyée.' });
-  }
+    const to = process.env.NOTIFY_EMAIL;
+    const r = to ? await sendEmail(to, `À rappeler${quand ? ' ' + quand.replace(/^./, c => c.toLowerCase()) : ''} : ${nom}, ${phone}`, html, undefined, 'rappel-' + cle) : {};
+    mail = !!r.ok || r.status === 409; // 409 : déjà parti
+  } catch (e) { console.error('Rappel, e-mail :', e.message); }
+  if (!mail && !agenda) return send(res, 502, { error: 'Demande non enregistrée.' });
+  send(res, 200, { ok: true });
 };
