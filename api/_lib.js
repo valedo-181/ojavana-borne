@@ -183,7 +183,7 @@ async function travelTime(address) {
 const TRIP_RE = /^Trajet\b/;
 function isSiteTrip(e) {
   const p = e.extendedProperties && e.extendedProperties.private;
-  return !!(p && p.kioskTrip) || (TRIP_RE.test(e.summary || '') && /kioskpos\.ch/i.test(e.description || ''));
+  return !!(p && p.kioskTrip) || (TRIP_RE.test(e.summary || '') && /(?:kiosk|caisse)pos\.ch/i.test(e.description || ''));
 }
 // Un lieu utilisable pour un trajet (pas un lien de visio).
 function placeOf(location) {

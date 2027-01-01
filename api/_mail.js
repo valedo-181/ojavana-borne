@@ -3,13 +3,13 @@ const { TZ } = require('./_lib');
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
-async function sendEmail(to, subject, html, replyTo, idem) {
+async function sendEmail(to, subject, html, replyTo, idem, from) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { skipped: true };
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', ...(idem ? { 'Idempotency-Key': idem } : {}) },
-    body: JSON.stringify({ from: process.env.MAIL_FROM || 'KioskPOS <info@kioskpos.ch>', to: [to], subject, html, reply_to: replyTo || process.env.MAIL_REPLY_TO || 'info@kioskpos.ch' }),
+    body: JSON.stringify({ from: from || process.env.MAIL_FROM || 'KioskPOS <info@kioskpos.ch>', to: [to], subject, html, reply_to: replyTo || process.env.MAIL_REPLY_TO || 'info@kioskpos.ch' }),
   });
   if (!r.ok) console.error('Resend', r.status, await r.text());
   return { ok: r.ok, status: r.status };

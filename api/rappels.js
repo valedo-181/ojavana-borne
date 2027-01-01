@@ -1,11 +1,12 @@
 // GET /api/rappels  →  programme l'e-mail de rappel envoyé au client 2 h avant chaque démo du jour.
 // Lancé chaque matin par la tâche planifiée Vercel (vercel.json, "crons"), avant 6 h à Zurich.
-// Lit les démos du jour dans Google Agenda (titre "Démo KioskPOS · …"), retrouve l'e-mail du client
+// Lit les démos du jour dans Google Agenda (titre "Démo KioskPOS · …" ou "Démo CaissePOS · …"), retrouve l'e-mail du client
 // dans la description de l'événement, puis programme l'envoi chez Resend (scheduled_at = début - 2 h).
 // Chaque rappel programmé est noté sur l'événement (extendedProperties) : jamais deux rappels pour une démo.
 // ?test=adresse@exemple.ch&secret=…  →  envoie tout de suite un exemple de rappel à cette adresse.
 const { CONFIG, TZ, gcal, send, esc } = require('./_lib');
 const { L, lang, langFromName } = require('./_i18n');
+const { textes, habiller, expediteur } = require('./_caisse');
 
 const BEFORE_MIN = 120;      // rappel 2 h avant la démo
 const MIN_NOTICE_MIN = 30;   // si la tâche passe en retard : pas de rappel à moins de 30 min de la démo
@@ -23,8 +24,8 @@ function longDay(date, x) {
 }
 
 // --- Template du rappel ------------------------------------------------------
-function reminderMail({ prenom, restaurant, address, start, lg = 'fr' }) {
-  const x = L[lg], r = x.rappel, heure = clock(start, x), jour = longDay(start, x), chez = restaurant || r.vous;
+function reminderMail({ prenom, restaurant, address, start, lg = 'fr', caisse = false }) {
+  const x = caisse ? textes(lg) : L[lg], r = x.rappel, heure = clock(start, x), jour = longDay(start, x), chez = restaurant || r.vous;
   const subject = r.subject(heure);
   const pre = r.pre(chez, heure);
   const mailto = 'mailto:info@kioskpos.ch?subject=' + encodeURIComponent(r.reply(jour, heure));
@@ -66,9 +67,9 @@ function reminderMail({ prenom, restaurant, address, start, lg = 'fr' }) {
     `${r.hello} ${prenom || ''},`, '', r.come(chez), '',
     `${r.quand}${c} ${r.today(jour, heure)}`, `${r.duree}${c} ${r.dureeV(CONFIG.demo)}`, `${r.adresse}${c} ${address || ''}`, '',
     `${r.tips}${c}`, `1. ${r.tip1}`, `2. ${r.tip2}`, '',
-    r.late, '', `${r.by} · kioskpos.ch · info@kioskpos.ch`,
+    r.late, '', caisse ? `${r.by} · caissepos.ch` : `${r.by} · kioskpos.ch · info@kioskpos.ch`,
   ].join('\n');
-  return { subject, html, text };
+  return { subject, html: caisse ? habiller(html) : html, text, ...(caisse ? { from: expediteur() } : {}) };
 }
 
 async function resend(payload, idempotencyKey) {
@@ -97,18 +98,20 @@ module.exports = async (req, res) => {
   const test = url.searchParams.get('test');
   if (test) {
     if (!process.env.CRON_SECRET || !EMAIL_RE.test(test)) return send(res, 400, { error: 'Test : CRON_SECRET et une adresse valide requis.' });
-    const m = reminderMail({ prenom: 'Carlos', restaurant: 'Pizzaphone', address: 'Rue de l\'Église 77, 1680 Romont', start: new Date(Date.now() + BEFORE_MIN * 60000), lg: lang(url.searchParams.get('lang')) });
-    const id = await resend({ to: [test], subject: '[Exemple] ' + m.subject, html: m.html, text: m.text });
+    const m = reminderMail({ prenom: 'Carlos', restaurant: 'Pizzaphone', address: 'Rue de l\'Église 77, 1680 Romont', start: new Date(Date.now() + BEFORE_MIN * 60000), lg: lang(url.searchParams.get('lang')), caisse: url.searchParams.get('produit') === 'CaissePOS' });
+    const id = await resend({ to: [test], ...m, subject: '[Exemple] ' + m.subject });
     return send(res, 200, { ok: true, test: id });
   }
 
   try {
     const now = Date.now();
-    const q = new URLSearchParams({ timeMin: new Date(now).toISOString(), timeMax: new Date(now + 24 * 3600000).toISOString(), singleEvents: 'true', orderBy: 'startTime', q: 'Démo KioskPOS', maxResults: '50' });
-    const j = await gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events?' + q);
+    const demos = async (nom) => { const q = new URLSearchParams({ timeMin: new Date(now).toISOString(), timeMax: new Date(now + 24 * 3600000).toISOString(), singleEvents: 'true', orderBy: 'startTime', q: 'Démo ' + nom, maxResults: '50' });
+      return (await gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events?' + q)).items || []; };
+    const tous = await demos('KioskPOS');
+    tous.push(...(await demos('CaissePOS').catch(e => { console.error('Rappels CaissePOS', e.message); return []; })).filter(e => !tous.some(x => x.id === e.id)));
     const done = [];
-    for (const ev of j.items || []) {
-      if (ev.status === 'cancelled' || !/^Démo KioskPOS/.test(ev.summary || '') || !ev.start || !ev.start.dateTime) continue;
+    for (const ev of tous) {
+      if (ev.status === 'cancelled' || !/^Démo (?:KioskPOS|CaissePOS)/.test(ev.summary || '') || !ev.start || !ev.start.dateTime) continue;
       const priv = (ev.extendedProperties && ev.extendedProperties.private) || {};
       if (priv.rappelMail || /Rappel e-mail programmé/.test(ev.description || '')) { done.push({ event: ev.id, skipped: 'déjà programmé' }); continue; }
       const email = field(ev.description, 'E-mail').toLowerCase();
@@ -123,9 +126,9 @@ module.exports = async (req, res) => {
         prenom: field(ev.description, 'Contact').split(/\s+/)[0],
         restaurant: field(ev.description, 'Établissement').replace(/\s*\([^)]*\)\s*$/, '') || (ev.summary || '').split('·')[1]?.trim(),
         address: ev.location || field(ev.description, 'Adresse'), start,
-        lg: langFromName(field(ev.description, 'Langue')),
+        lg: langFromName(field(ev.description, 'Langue')), caisse: /^Démo CaissePOS/.test(ev.summary || ''),
       });
-      const id = await resend({ to: [email], subject: m.subject, html: m.html, text: m.text, ...(sendAt ? { scheduled_at: sendAt.toISOString() } : {}), tags: [{ name: 'type', value: 'rappel_demo' }] }, 'rappel-' + ev.id);
+      const id = await resend({ to: [email], ...m, ...(sendAt ? { scheduled_at: sendAt.toISOString() } : {}), tags: [{ name: 'type', value: 'rappel_demo' }] }, 'rappel-' + ev.id);
       await gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events/' + encodeURIComponent(ev.id), {
         method: 'PATCH', body: JSON.stringify({ extendedProperties: { private: { ...priv, rappelMail: id } } }),
       });

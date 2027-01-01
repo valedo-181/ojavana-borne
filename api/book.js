@@ -4,6 +4,7 @@
 const { CONFIG, TYPES, TZ, DATE_RE, localDateTime, dayPlans, travelTime, gcal, send, readJson, esc } = require('./_lib');
 const { L, lang } = require('./_i18n');
 const { clean, sendEmail, mailLayout, originRows } = require('./_mail');
+const { TITRE_RE, textes, habiller, expediteur } = require('./_caisse');
 
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
@@ -20,7 +21,8 @@ module.exports = async (req, res) => {
   try { b = await readJson(req); } catch (e) { return send(res, 400, { error: L.fr.err.data }); }
   if (b.website) return send(res, 200, { ok: true }); // piège à robots
 
-  const lg = lang(b.lang), X = L[lg], E = X.err; // langue du client
+  const caisse = b.produit === 'CaissePOS', produit = caisse ? 'CaissePOS' : 'KioskPOS'; // réservation venue du site CaissePOS
+  const lg = lang(b.lang), X = caisse ? textes(lg) : L[lg], E = X.err; // langue du client
   const f = {
     type: clean(b.type, 40), restaurant: clean(b.restaurant, 100), prenom: clean(b.prenom, 60), nom: clean(b.nom, 60),
     phone: clean(b.phone, 20), email: clean(b.email, 120).toLowerCase(), address: clean(b.address, 160), message: clean(b.message, 600),
@@ -28,7 +30,7 @@ module.exports = async (req, res) => {
   };
   const origin = originRows(b.origine);
   const errors = {};
-  if (!TYPES.includes(f.type)) errors.type = E.type;
+  if (caisse ? f.type.length < 2 : !TYPES.includes(f.type)) errors.type = E.type;
   if (f.restaurant.length < 2) errors.restaurant = E.restaurant;
   if (f.prenom.length < 2) errors.prenom = E.prenom;
   if (f.nom.length < 2) errors.nom = E.nom;
@@ -49,7 +51,7 @@ module.exports = async (req, res) => {
     const [h, m] = f.time.split(':').map(Number);
     const demoStart = h * 60 + m, goStart = demoStart - plan.inMin, demoEnd = demoStart + CONFIG.demo, backEnd = demoEnd + plan.outMin;
     const who = `${f.prenom} ${f.nom}`;
-    const label = (a) => a ? `${a.summary.replace(/^Démo KioskPOS · /, '') || 'rendez-vous'} (${a.place})` : 'la maison (Boudry)';
+    const label = (a) => a ? `${a.summary.replace(TITRE_RE, '') || 'rendez-vous'} (${a.place})` : 'la maison (Boudry)';
     const route = (from, to) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}&travelmode=driving`;
     const details = [
       `Établissement : ${f.restaurant} (${f.type})`, `Adresse : ${f.address}`, `Contact : ${who}`,
@@ -58,7 +60,7 @@ module.exports = async (req, res) => {
       `Itinéraire aller : ${route(plan.fromPlace, f.address)}`,
       `Trajet ensuite : ${plan.outMin} min vers ${label(plan.to)}`,
       `Itinéraire ensuite : ${route(f.address, plan.toPlace)}`,
-      '', 'Réservé sur kioskpos.ch', `Source : ${f.source}`,
+      '', `Réservé sur ${caisse ? 'caissepos.ch' : 'kioskpos.ch'}`, `Source : ${f.source}`,
       ...origin.map(([k, v]) => `  ${k} : ${v}`),
     ].filter(x => x !== null).join('\n');
     const ev = (start, end, summary, color, extra) => gcal('/calendars/' + encodeURIComponent(CONFIG.calendarId) + '/events', {
@@ -66,8 +68,8 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ summary, location: f.address, description: details, colorId: color, start: { dateTime: localDateTime(f.date, start), timeZone: TZ }, end: { dateTime: localDateTime(f.date, end), timeZone: TZ }, ...extra }),
     });
     const tripProps = (kind) => ({ extendedProperties: { private: { kioskTrip: kind } } });
-    const demo = await ev(demoStart, demoEnd, `Démo KioskPOS · ${f.restaurant}`, '9', { reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] } });
-    const nextName = plan.to ? plan.to.summary.replace(/^Démo KioskPOS · /, '') : '';
+    const demo = await ev(demoStart, demoEnd, `Démo ${produit} · ${f.restaurant}`, '9', { reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 60 }] } });
+    const nextName = plan.to ? plan.to.summary.replace(TITRE_RE, '') : '';
     await Promise.all([
       ev(goStart, demoStart, `Trajet aller (${plan.inMin} min) · ${f.restaurant}`, '8', { reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 15 }] }, ...tripProps('aller') }),
       plan.to
@@ -81,24 +83,25 @@ module.exports = async (req, res) => {
       .catch(e => console.error('Suppression trajet', t.id, e.message))));
 
     const whenIn = (x) => `${longDate(f.date, x.locale)}${x.at}${x.h(f.time)}`;
-    const rowsIn = (x) => [[x.mail.date, whenIn(x)], [x.mail.duree, x.mail.minutes(CONFIG.demo)], [x.mail.lieu, f.address], [x.mail.etab, `${f.restaurant} (${x.type(f.type)})`]]
+    const rowsIn = (x) => [[x.mail.date, whenIn(x)], [x.mail.duree, x.mail.minutes(CONFIG.demo)], [x.mail.lieu, f.address], [x.mail.etab, `${f.restaurant} (${caisse && x === X && clean(b.typeClient, 40) || x.type(f.type)})`]]
       .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;font-weight:700">${esc(v)}</td></tr>`).join('');
     const when = whenIn(X), whenFr = whenIn(L.fr); // au client dans sa langue, à KioskPOS en français
+    const habit = caisse ? habiller : (h) => h;
     await Promise.all([
-      sendEmail(f.email, X.mail.subject(when), mailLayout(X.mail.title(esc(f.prenom)),
+      sendEmail(f.email, X.mail.subject(when), habit(mailLayout(X.mail.title(esc(f.prenom)),
         `<p style="margin:0 0 20px;font-size:16px;line-height:1.5">${X.mail.intro}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px;margin-bottom:24px">${rowsIn(X)}</table>
-<p style="margin:0 0 8px;font-size:15px;line-height:1.5">${X.mail.change}</p>`, lg)),
-      process.env.NOTIFY_EMAIL ? sendEmail(process.env.NOTIFY_EMAIL, `Nouvelle démo : ${f.restaurant}, ${whenFr}`, mailLayout('Nouvelle démo réservée',
+<p style="margin:0 0 8px;font-size:15px;line-height:1.5">${X.mail.change}</p>`, lg)), undefined, undefined, caisse ? expediteur() : undefined),
+      process.env.NOTIFY_EMAIL ? sendEmail(process.env.NOTIFY_EMAIL, `Nouvelle démo${caisse ? ' CaissePOS' : ''} : ${f.restaurant}, ${whenFr}`, habit(mailLayout(`Nouvelle démo${caisse ? ' CaissePOS' : ''} réservée`,
         `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:15px">${rowsIn(L.fr)}
 <tr><td style="padding:6px 12px 6px 0;color:#4a3d63">Contact</td><td style="padding:6px 0;font-weight:700">${esc(who)} · ${esc(f.phone)} · ${esc(f.email)}</td></tr>
 <tr><td style="padding:6px 12px 6px 0;color:#4a3d63">Langue</td><td style="padding:6px 0;font-weight:700">${X.nom}</td></tr>
 ${f.message ? `<tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Message</td><td style="padding:6px 0">${esc(f.message)}</td></tr>` : ''}
 <tr><td style="padding:6px 12px 6px 0;color:#4a3d63;vertical-align:top">Source</td><td style="padding:6px 0;font-weight:700">${esc(f.source)}</td></tr>
-${origin.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d63;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-size:13px;word-break:break-all">${esc(v)}</td></tr>`).join('')}</table>`), f.email) : null,
+${origin.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4a3d63;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:2px 0;font-size:13px;word-break:break-all">${esc(v)}</td></tr>`).join('')}</table>`)), f.email) : null,
     ]);
 
-    send(res, 200, { ok: true, date: f.date, time: f.time, when, eventId: demo.id });
+    send(res, 200, { ok: true, date: f.date, time: f.time, when, eventId: demo.id, ...(caisse ? { produit } : {}) });
   } catch (e) {
     console.error(e);
     send(res, e.code === 'not_configured' ? 503 : 500, { error: e.code === 'not_configured' ? E.off : E.failed });
