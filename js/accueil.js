@@ -186,7 +186,7 @@
   /* ----- Clients : flèches et villes ----- */
   (function () {
     var gal = $('#gallery'), villes = $$('.villes button'), doux = calme ? 'auto' : 'smooth';
-    $$('.gal-nav button').forEach(function (b) { b.addEventListener('click', function () { gal.scrollBy({ left: ($('figure', gal).getBoundingClientRect().width + 20) * Number(b.dataset.dir), behavior: doux }); }); });
+    $$('.gal-nav button').forEach(function (b) { b.addEventListener('click', function () { gal.scrollBy({ left: ($('figure', gal).getBoundingClientRect().width + parseFloat(getComputedStyle(gal).columnGap)) * Number(b.dataset.dir), behavior: doux }); }); });
     villes.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var v = btn.dataset.ville, premier = null;
@@ -208,7 +208,7 @@
 
   /* ----- Barres du haut et du bas ----- */
   (function () {
-    var bar = $('#bar'), liens = $$('.nav .links a'), rubriques = liens.map(function (a) { return $(a.getAttribute('href')); }), avant = scrollY, cache = false, actif = -1;
+    var bar = $('#bar'), boutons = $$('main .btn').filter(function (b) { return b.closest('noscript') === null; }), liens = $$('.nav .links a'), rubriques = liens.map(function (a) { return $(a.getAttribute('href')); }), avant = scrollY, cache = false, actif = -1;
     suivre(function () {
       var y = scrollY, vh = innerHeight, dr = demo.getBoundingClientRect(), fr = cadre.getBoundingClientRect(), bas = ouv.getBoundingClientRect().bottom;
       var ouvert = btn.getAttribute('aria-expanded') === 'true';
@@ -219,8 +219,8 @@
       var saisie = innerWidth <= 980 && fr.top < 76 && fr.bottom > 76;
       nav.classList.toggle('tuck', (cache || saisie) && !ouvert && !nav.contains(document.activeElement));
       nav.classList.toggle('libre', y < 40 && !ouvert);
-      // Barre du bas : après l'ouverture, cachée sur la réservation
-      var voir = bas < vh * .3 && !(dr.top < vh && dr.bottom > 0);
+      // Barre du bas (téléphone) : après l'ouverture, cachée sur la réservation et quand un autre bouton « Réserver » est à l'écran
+      var voir = bas < vh * .3 && !(dr.top < vh && dr.bottom > 0) && !boutons.some(function (b) { var r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; });
       if (voir !== bar.classList.contains('on')) { bar.classList.toggle('on', voir); bar.setAttribute('aria-hidden', String(!voir)); $('a', bar).tabIndex = voir ? 0 : -1; }
       // Menu : souligne la rubrique en cours
       var l = vh * .35, k = -1;
