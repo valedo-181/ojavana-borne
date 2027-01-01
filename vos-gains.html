@@ -50,7 +50,7 @@ form{flex:1;display:flex}
 .e-debut{background:var(--c1);color:var(--fonce)}
 .e-debut h1{font-size:clamp(2.75rem,6vw,5.25rem)}
 .nom{display:block;margin:32px 0 0;max-width:480px;font-weight:600}
-.nom input{display:block;width:100%;margin-top:8px;height:56px;padding:0 16px;border:1.5px solid currentColor;border-radius:16px;background:#fff;color:var(--encre);font:500 1.0625rem Archivo,sans-serif}
+.nom input{display:block;width:100%;margin-top:8px;height:72px;padding:0 24px;border:1.5px solid currentColor;border-radius:16px;background:#fff;color:var(--encre);font:700 1.5rem Archivo,sans-serif}
 .metiers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .metiers label{position:relative;display:block;border-radius:16px;cursor:pointer;font-weight:600;text-align:center}
 .metiers span{display:block;height:clamp(104px,20vh,176px);margin-bottom:8px;border-radius:16px;background-size:cover;background-position:50%}
@@ -94,7 +94,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 [hidden]{display:none!important}
 /* Résultat */
 .e-res{background:var(--nuit);color:#fff}
-.q{font-size:1.5rem;font-weight:600}
+.e-res h2 span{display:block}.rn{font-size:clamp(2.5rem,5.4vw,4.5rem);line-height:1.1;overflow-wrap:anywhere}.rn:empty{display:none!important}.q{font:600 1.5rem/1.4 Archivo,sans-serif;text-transform:none;margin-top:8px}
 .big{margin:8px 0 0;font:400 clamp(4rem,11vw,9.5rem)/1.1 var(--titre);color:var(--mot);white-space:nowrap}
 .an{font-size:1.5rem}
 .eq{margin-top:16px;color:var(--clair-2)}
@@ -137,6 +137,7 @@ summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 4px;border:solid;
 .e-res .li{max-width:640px;font-size:1.1875rem}.rem{margin-top:24px;font-size:1.25rem;font-weight:600}
 .f.ex .v::before{content:"ex.";margin-right:auto;font-size:.875rem;color:#6f7277}
 @media (min-width:861px) and (max-height:860px){.mois{margin-top:16px;gap:8px}.mois i{height:16px}.mois li{row-gap:4px}.mois b{font-size:1.625rem}.date{margin-top:16px}.src{margin-top:16px}.plans,.gagne{margin-top:16px}.achat{margin-top:12px}.reg{margin-top:0}}
+@media (min-width:861px) and (max-height:860px){.e-res .li{margin-top:16px}.rem,.e-res .fin{margin-top:12px}.rn{font-size:3.5rem}.q{margin-top:0}}
 /* Résumé PDF */
 .e-pdf .deux{grid-template-columns:1fr auto}
 .e-pdf canvas{display:block;height:calc(100vh - 232px);height:calc(100dvh - 232px);min-height:420px;max-height:900px;aspect-ratio:1240/1754;border-radius:8px;box-shadow:0 24px 56px -24px rgba(12,13,14,.5)}
@@ -187,7 +188,7 @@ summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 4px;border:solid;
 <details class="reg"><summary>Réglages</summary><div></div></details></div></section>
 
 <section class="et e-res" data-e="res"><div class="wrap">
-<h2 class="q" id="q" tabindex="-1" style="font-family:inherit;text-transform:none;font-size:1.5rem"></h2>
+<h2 tabindex="-1"><span class="rn" id="rn"></span><span class="q" id="q"></span></h2>
 <p class="big" id="big"></p><p class="an" id="an"></p>
 <ul class="li" id="li"></ul>
 <p class="rem" id="pay"></p>
@@ -253,7 +254,6 @@ $('metiers').innerHTML=METIERS.map(([k,n,s])=>`<label><input type="radio" name="
 
 function remplir(){
   $('nom').value=e.nom;$('p'+e.plan).checked=true;$('m-'+e.m).checked=true;
-  
   for(const[i]of L){$(i).value=ecrit(e.v[i]);if($('r-'+i))$('r-'+i).value=e.v[i]}
   calcul();
 }
@@ -274,7 +274,7 @@ function calcul(){
   $('achat').innerHTML=`<strong>Pour commencer : ${chf(inv)}</strong>, une seule fois. Borne ${chf(v.borne)}, installation et formation ${v.inst?chf(v.inst):'offertes'}${e.plan===3?', création de l\'application CHF 350':''}. Prix hors TVA.`;
   // Résultat
   const net=P+G-pl[1],pos=Math.round(net)>=0,mois=inv/net;
-  $('q').textContent=pos?(e.nom.trim()?e.nom.trim()+' peut gagner':'Vous pouvez gagner'):'Avec ces chiffres, il manque';
+  $('rn').textContent=e.nom.trim();$('q').textContent=pos?(e.nom.trim()?'peut gagner':'Vous pouvez gagner'):'Avec ces chiffres, il manque';
   $('big').textContent=chf(Math.abs(net));
   $('an').textContent='par mois'+(pos?', soit '+chf(Math.round(net)*12)+' par an':'');
   $('gagne').innerHTML=pos?`Avec ${pl[0]}, vous pouvez gagner <b>${chf(net)} par mois</b>`:`Avec ${pl[0]}, il manque <b>${chf(-net)} par mois</b>`;
@@ -283,11 +283,11 @@ function calcul(){
   const rem=net<=0?'La borne n\'est pas remboursée avec ces chiffres':mois<=1?'La borne est payée en moins d\'un mois':'La borne est payée en '+(Math.ceil(mois*2)/2).toString().replace('.',',')+' mois';
   $('pay').textContent=rem;
   const nb=(ca?PRINC:['h']).filter(k=>!e.vu[k]).length,exs=nb?`${nb} chiffre${nb>1?'s sont des exemples':' est un exemple'}, à remplacer par les vôtres.`:'';
-  const hyp=`Calcul avec ${ecrit(v.part)} % des commandes à la borne, CHF ${ecrit(v.cout)} par heure de travail, ${ecrit(v.j)} jours par mois${shop&&ca?`, ${ecrit(v.dir)} % des ventes en direct et ${ecrit(v.liv)} % de frais de livraison`:''}. Le temps libéré devient une économie si vous réduisez les horaires ou évitez une embauche. Hors TVA et frais de carte.`;
+  const hyp=`Calcul avec ${ecrit(v.part)} % des commandes à la borne, CHF ${ecrit(v.cout)} par heure de travail, ${ecrit(v.j)} jours par mois${shop&&ca?`, ${ecrit(v.dir)} % des ventes en direct et ${ecrit(v.liv)} % de frais de livraison`:''}. Le temps libéré devient une économie si vous réduisez les horaires ou évitez une embauche. Hors TVA et frais de carte. Achat de la borne et installation en plus.`;
   $('fin').textContent=`C'est vrai si vous réduisez les heures de travail. Simulation, pas une garantie. ${exs}`.trim();$('hyp').textContent=hyp;
-  const kp=e.plan===3?PLANS[3]:PLANS[2],cmp=[['Un employé à plein temps, dès',4305],...(com?[['Just Eat et Uber Eats',com]]:[]),['Caisse Lightspeed Pro',249],['Caisse Ordero Premium',229],['KioskPOS '+kp[0],kp[1]]],mx=Math.max(...cmp.map(x=>x[1]));
+  const kp=e.plan===3?PLANS[3]:PLANS[2],ailleurs=[['Ordero Premium',229],['Lightspeed Pro',249]],cmp=[['Un employé à plein temps, dès',4305],...(com?[['Just Eat et Uber Eats',com]]:[]),...ailleurs.map(([a,c])=>['Caisse '+a,c]).reverse(),['KioskPOS '+kp[0],kp[1]]],mx=Math.max(...cmp.map(x=>x[1]));
   $('mois').innerHTML=cmp.map(([a,c],i)=>`<li${i===cmp.length-1?' class="k"':''}><strong>${a}</strong><b>${chf(c)}</b><i style="width:${c/mx*100}%"></i></li>`).join('');
-  R={net,pos,lignes,sg,com,ca,pl,shop,inv,rem,exs,hyp};
+  R={net,pos,lignes,sg,pl,exs,hyp,cmp:[['KioskPOS '+kp[0],kp[1]],...ailleurs]};
   etapes();sauve();
 }
 function sauve(){
@@ -351,8 +351,11 @@ function dessine(){
   const fo=C('--fonce');x.fillStyle=C('--c1');x.fillRect(0,0,1240,680);
   x.save();x.translate(80,72);x.scale(34/686,34/686);x.fillStyle=fo;x.fill(LOGO);x.restore();
   if(borne.naturalWidth)x.drawImage(borne,770,64,396,616);
-  T(e.nom.trim()||'Votre restaurant',80,232,[700,34],fo,'left',640);
-  T(R.pos?'CE QUE LA BORNE PEUT':'AVEC CES CHIFFRES,',80,306,[400,54,AN],fo);T(R.pos?'VOUS FAIRE GAGNER':'IL MANQUE',80,372,[400,54,AN],fo);
+  const rn=(e.nom.trim()||'Votre restaurant').toUpperCase(),large=t=>x.measureText(t).width;let tl=96,l2='';
+  x.font=`400 ${tl}px ${AN}`;while(tl>56&&large(rn)>660){tl-=2;x.font=`400 ${tl}px ${AN}`}
+  let l1=rn;if(large(rn)>660&&rn.includes(' ')){const m=rn.split(' ');let k=m.length-1;while(k>1&&large(m.slice(0,k).join(' '))>660)k--;l1=m.slice(0,k).join(' ');l2=m.slice(k).join(' ')}
+  T(l1,80,l2?226:270,[400,tl,AN],fo,'left',660);if(l2)T(l2,80,296,[400,tl,AN],fo,'left',660);
+  T(R.pos?'La borne peut vous faire gagner':'Avec ces chiffres, il manque',80,362,[600,34],fo);
   T(chf(Math.abs(R.net)),76,544,[400,150,AN],fo,'left',660);
   T('par mois'+(R.pos?', soit '+chf(Math.round(R.net)*12)+' par an':''),80,596,[600,28],fo);
   T('Abonnement déduit, hors TVA',80,636,[400,22],fo);
@@ -363,11 +366,12 @@ function dessine(){
   y+=40;T('VOS CHIFFRES',80,y,[400,40,AN],encre);y+=44;
   const ch=[...(v.je?[['Just Eat',chf(v.je),`${ecrit(v.cje)} % pour eux`,!e.vu.je||!e.vu.cje]]:[]),...(v.ue?[['Uber Eats',chf(v.ue),`${ecrit(v.cue)} % pour eux`,!e.vu.ue||!e.vu.cue]]:[]),['Temps à la caisse',ecrit(v.h)+' h','par jour',!e.vu.h]];
   ch.forEach(([a,b,d,ex],i)=>{const px=80+i*360;T(a+(ex?' (exemple)':''),px,y+12,[500,23],gris,'left',330);T(b,px,y+60,[700,38],encre,'left',330);T(d,px,y+94,[400,21],gris,'left',330)});
-  // Formule et achat
-  const h=1338;boite(80,h,1080,172,24,'#0c0d0e');
-  [['Formule '+R.pl[0],chf(R.pl[1]),'par mois'],["Pour commencer",chf(R.inv),`borne, ${v.inst?'installation et formation':'installation offerte'}${e.plan===3?', application':''}`]].forEach(([a,b,d],i)=>{const px=120+i*400;T(a,px,h+46,[600,23],'#fff');T(b,px,h+108,[400,56,AN],C('--mot'));T(d,px,h+144,[400,20],'#c9cbcf','left',600)});
-  T(R.rem+'.',80,1566,[700,26],encre);
-  coupe(`Simulation du ${new Date().toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})}, ni une offre ni une garantie. ${R.exs} ${R.hyp}`.replace(/  +/g,' '),80,1602,1080,[400,17],gris,24);
+  // Prix du logiciel ailleurs, pour la même utilisation
+  const h=1330;T('COMPAREZ LES PRIX',80,h-16,[400,40,AN],encre);boite(80,h+16,1080,172,24,'#0c0d0e');
+  R.cmp.forEach(([a,c],i)=>{const px=120+i*344;T(a,px,h+62,[600,23],'#fff','left',320);T(chf(c),px,h+124,[400,56,AN],i?'#fff':C('--mot'));T('par mois',px,h+160,[400,20],'#c9cbcf')});
+  T("Logiciel avec commande en ligne, sans le matériel. Ordero : abonnement annuel, borne comprise. Lightspeed : borne en supplément.",80,1552,[400,17],gris,'left',1080);
+  T("Prix publics relevés le 1er janvier 2027 sur ordero.ch et lightspeedhq.com/ch.",80,1576,[400,17],gris,'left',1080);
+  coupe(`Simulation du ${new Date().toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'})}, ni une offre ni une garantie. ${R.exs} ${R.hyp}`.replace(/  +/g,' '),80,1616,1080,[400,17],gris,24);
   T('www.kioskpos.ch',80,1718,[700,24],encre);T('info@kioskpos.ch',1160,1718,[700,24],encre,'right');
 }
 async function enPdf(jpg){
