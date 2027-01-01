@@ -166,6 +166,15 @@
       suivre();
     }
   }
+  // Grand nom du bas de page, écrans tactiles : il s'imprime quand il arrive à l'écran ou qu'on le touche, puis redevient blanc.
+  function geant() {
+    var g = document.querySelector('.geant'), fin;
+    if (!g || !window.IntersectionObserver || !matchMedia('(hover:none)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    function imprimer() { clearTimeout(fin); g.classList.add('imprime'); fin = setTimeout(function () { g.classList.remove('imprime'); }, 3000); }
+    new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) imprimer(); }, { threshold: .7 }).observe(g);
+    g.addEventListener('click', imprimer);
+  }
   if (integre) return;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', geant); else geant();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installer); else installer();
 })();
