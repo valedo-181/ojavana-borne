@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { nettoyerHtml, lireArticles, pageArticle, pageListe, majSitemap, majLien, fluxRss, metierDe, avecSommaire } from "./blog.mjs";
+import { nettoyerHtml, lireArticles, pageArticle, pageListe, majSitemap, majLien, fluxRss, metierDe, avecSommaire, photoChoisie } from "./blog.mjs";
 
 const modele = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "modele-blog.html"), "utf8");
 const lire = (...docs) => {
@@ -72,4 +72,10 @@ test("la couleur et le lien suivent le métier, les titres ont une ancre", () =>
   assert.match(page, /<body class="m-pizzeria">/);
   assert.match(page, /href="#s2">Deux/);
   assert.match(page, /href="\/borne-de-commande-pizzeria"><span>/);
+});
+
+test("la photo préparée pour un sujet se trouve par le mot-clé, accents compris", () => {
+  assert.equal(photoChoisie("x", "Réduire attente restaurant"), "photos/sujets/reduire-attente-restaurant.jpg");
+  assert.equal(photoChoisie("x", "sujet sans photo"), null);
+  assert.equal(photoChoisie("x", undefined), null);
 });
