@@ -6,6 +6,7 @@ Site statique (HTML, images, vidéos). Déployé sur Vercel, qui sert `index.htm
 
 - Altiseo écrit chaque article dans `blog/articles/<slug>.json` et son image dans `blog/img/`. Un article avec `"draft": true` n'apparaît pas sur le site.
 - À chaque mise en ligne, `outils/blog.mjs` crée les pages, le flux RSS, le sitemap et le lien « Conseils » du pied de page. Tant qu'il n'y a aucun article publié, ce lien reste caché.
+- Photo premium : déposer `blog/photos/<slug>.jpg` (1600 × 900). Elle remplace l'image d'Altiseo pour cet article.
 - Style : `css/blog.css`. Modèle de page : `outils/modele-blog.html`. Tests : `node --test outils/blog.test.mjs`.
 - Ne pas modifier à la main les fichiers générés (`blog/*.html`, `blog/rss.xml`).
 

@@ -294,7 +294,7 @@
 
   /* ----- Barres du haut et du bas ----- */
   (function () {
-    var bar = $('#bar'), boutons = $$('main .btn').filter(function (b) { return b.closest('noscript') === null; }), liens = $$('.nav .links a'), rubriques = liens.map(function (a) { return $(a.getAttribute('href')); }), avant = scrollY, cache = false, actif = -1;
+    var bar = $('#bar'), boutons = $$('main .btn').filter(function (b) { return b.closest('noscript') === null; }), liens = $$('.nav .links a[href^="#"]'), rubriques = liens.map(function (a) { return $(a.getAttribute('href')); }), avant = scrollY, cache = false, actif = -1;
     suivre(function () {
       var y = scrollY, vh = innerHeight, dr = demo.getBoundingClientRect(), fr = cadre.getBoundingClientRect(), bas = ouv.getBoundingClientRect().bottom;
       var ouvert = btn.getAttribute('aria-expanded') === 'true';
