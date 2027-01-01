@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<title>Vos gains avec la borne</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page de rendez-vous, volontairement cachée : ne pas la lier depuis le site, ni l'ajouter à sitemap.xml, robots.txt ou llms.txt. Aucun cookie ni traceur. -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="/kioskpos/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo-2.woff2) format("woff2");font-weight:300 800;font-stretch:100% 125%}
+@font-face{font-family:Anton;src:url(/fonts/anton.woff2) format("woff2")}
+/* Mêmes règles que kioskpos.ch : multiples de 8, champs 56 px arrondi 16, un seul élément dominant (le gain), couleur du métier. */
+:root{color-scheme:light;--perle:#efefef;--encre:#17181a;--texte:#55575b;--nuit:#0c0d0e;--clair-2:#a9acb1;--trait:rgba(23,24,26,.16);--trait-n:rgba(255,255,255,.17);--c1:#f6ecde;--mot:#e0b77a;--fonce:#33241a;--titre:Anton,Impact,"Arial Narrow",sans-serif;--g:40px}
+.m-pizzeria{--c1:#edf1e6;--mot:#a3bb87;--fonce:#27331d}
+.m-burger{--c1:#fdf3d3;--mot:#f4c02f;--fonce:#211d14}
+.m-sushi{--c1:#fbe9e0;--mot:#f2946f;--fonce:#2b1a16}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--perle);color:var(--encre);font:400 1.0625rem/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,fieldset{margin:0}fieldset{border:0;padding:0}
+h1,h2{font:400 2.5rem/1.12 var(--titre);text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(2.375rem,4.6vw,4rem)}h2{font-size:clamp(1.75rem,2.6vw,2.25rem)}
+.wrap{width:min(1240px,100% - 2*var(--g));margin:0 auto}
+:focus-visible{outline:2.5px solid currentColor;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+/* Cadre : barre du haut, une étape, barre du bas */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:32px;padding:16px var(--g);background:#fff}
+.logo{font-stretch:125%;font-weight:750;font-size:1.1875rem}
+.prog{flex:1;display:flex;gap:8px}
+.prog button{flex:1;height:48px;padding:0;border:0;background:none}
+.prog button::before{content:"";display:block;height:8px;border-radius:8px;background:#d5d6d8;transition:background .25s}
+.prog .fait::before{background:var(--encre)}
+.new{min-height:48px;padding:0 24px;border:1.5px solid var(--encre);border-radius:24px;background:none;font-weight:600;font-size:.9375rem;white-space:nowrap}
+.new:hover{background:var(--encre);color:#fff}
+form{flex:1;display:flex}
+.et{display:none;flex:1;align-items:center;padding:40px 0}
+.et.on{display:flex;animation:entre .35s ease-out}
+@keyframes entre{from{opacity:0;transform:translateX(32px)}}
+.et h1:focus,.et h2:focus{outline:0}
+.et h2{font-size:clamp(2.125rem,4vw,3.5rem)}
+.sous{margin-top:16px;font-size:1.1875rem;color:var(--texte);max-width:38em}
+.deux{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.bas{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--g);background:#fff}
+.bas span{color:var(--texte);font-size:.9375rem}
+.bas button{min-height:56px;padding:0 32px;border-radius:16px;border:1.5px solid transparent;font-weight:600}
+#suiv{background:var(--encre);color:#fff;min-width:200px}#suiv:hover{background:#3b3d42}
+#prec{background:none;border-color:var(--trait)}#prec:hover{border-color:var(--encre)}
+.e-debut{background:var(--c1);color:var(--fonce)}
+.e-debut h1{font-size:clamp(2.75rem,6vw,5.25rem)}
+.nom{display:block;margin:32px 0 0;max-width:480px;font-weight:600}
+.nom input{display:block;width:100%;margin-top:8px;height:56px;padding:0 16px;border:1.5px solid currentColor;border-radius:16px;background:#fff;color:var(--encre);font:500 1.0625rem Archivo,sans-serif}
+.metiers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.metiers label{position:relative;display:block;border-radius:16px;cursor:pointer;font-weight:600;text-align:center}
+.metiers span{display:block;height:clamp(104px,20vh,176px);margin-bottom:8px;border-radius:16px;background-size:cover;background-position:50%}
+.metiers input{position:absolute;opacity:0}
+.metiers input:checked+span{box-shadow:0 0 0 3px var(--c1),0 0 0 6px var(--fonce)}
+.metiers input:focus-visible+span{outline:3px solid var(--encre);outline-offset:8px}
+/* Calcul */
+.sw{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:48px;font-size:.9375rem;font-weight:600;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;width:56px;height:32px;margin:0;border-radius:16px;background:#8b8e93;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";display:block;width:24px;height:24px;margin:4px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--encre)}.sw input:checked::after{transform:translateX(24px)}
+.champs{margin-top:24px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center;padding:16px 0;border-top:1px solid var(--trait)}
+.f label{font-weight:600;line-height:1.35}
+.f small{display:block;font-weight:400;font-size:.875rem;line-height:1.45;color:var(--texte);margin-top:4px}
+.v{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border:1.5px solid var(--trait);border-radius:16px;background:#fff}
+.v:focus-within{border-color:var(--encre)}
+.v input{width:6.6ch;border:0;outline:0;padding:0;background:none;color:inherit;text-align:right;font:700 1.1875rem Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.v i{font-style:normal;font-size:.9375rem;color:var(--texte);white-space:nowrap}
+.f.ex .v{border-style:dashed}.f.ex .v input{font-weight:500;color:var(--texte)}
+.f em{display:none}.f.ex em{display:inline-block;font-style:normal;margin-left:4px;padding:0 8px;border-radius:8px;background:#dcdde0;color:#4a4c50;font-size:.8125rem;font-weight:500;line-height:24px;vertical-align:1px}
+input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:8px;background:linear-gradient(var(--encre),var(--encre)) 0/var(--p) 100% no-repeat,#d5d6d8}
+input[type=range]::-moz-range-track{height:4px;border-radius:8px;background:#d5d6d8}
+input[type=range]::-moz-range-progress{height:4px;border-radius:8px;background:var(--encre)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border-radius:50%;background:var(--encre);border:8px solid #fff;box-shadow:0 0 0 1.5px var(--encre)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--encre);border:8px solid #fff;box-shadow:0 0 0 1.5px var(--encre)}
+.pan{background:var(--nuit);color:#fff;border-radius:32px;padding:40px}
+.pan p:first-child{font-size:1.1875rem;font-weight:600}
+.pan b{display:block;margin:8px 0;font:400 clamp(3rem,5.6vw,5rem)/1.15 var(--titre);color:var(--mot);white-space:nowrap}
+.pan .d{color:#c9cbcf}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+.plans label{position:relative;display:block;padding:16px;border:1.5px solid var(--trait);border-radius:16px;cursor:pointer;font-size:.875rem;line-height:1.4;color:var(--texte)}
+.plans input{position:absolute;opacity:0}
+.plans strong{display:block;color:var(--encre);font-size:1rem}
+.plans b{display:block;margin:4px 0 8px;font:400 2rem/1.2 var(--titre);color:var(--encre)}
+.plans label:has(:checked){border-color:var(--encre);background:var(--encre);color:#d5d6d8}
+.plans :checked~strong,.plans :checked~b{color:#fff}
+.plans label:has(:focus-visible){outline:2.5px solid var(--encre);outline-offset:3px}
+.avis{margin-top:16px;padding:16px 24px;border-radius:16px;background:var(--perle)}
+[hidden]{display:none!important}
+/* Résultat */
+.e-res{background:var(--nuit);color:#fff}
+.q{font-size:1.5rem;font-weight:600}
+.big{margin:8px 0 0;font:400 clamp(4rem,11vw,9.5rem)/1.1 var(--titre);color:var(--mot);white-space:nowrap}
+.an{font-size:1.5rem}
+.eq{margin-top:16px;color:var(--clair-2)}
+.cmp{margin-top:0;display:grid;gap:16px}
+.cmp div{font-size:.9375rem}
+.cmp p{display:flex;justify-content:space-between;gap:16px}.cmp p b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp i{display:block;height:24px;margin-top:8px;border-radius:8px;background:#6a6d72;transition:width .35s}
+.cmp .n i{background:var(--mot)}
+.li{list-style:none;margin:32px 0 0;padding:0;font-size:1rem}
+.li li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--trait-n)}
+.li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pay{margin-top:24px;padding:24px;border-radius:16px;background:rgba(255,255,255,.1)}
+.pay b{display:block;font-size:1.25rem;line-height:1.35}
+.pay span{font-size:.9375rem;color:#c9cbcf}
+.fin{margin-top:24px;max-width:60em;font-size:.875rem;color:var(--clair-2)}
+/* Par mois, et ailleurs */
+.e-mois{background:var(--c1);color:var(--fonce)}.e-mois .sous{color:inherit}
+.mois{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:32px}
+.mois li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
+.mois strong{display:block;font-size:1.25rem}
+.mois b{font:400 clamp(1.75rem,3.6vw,3rem)/1.1 var(--titre);white-space:nowrap}
+.mois i{grid-column:1/-1;height:40px;min-width:8px;border-radius:8px;background:color-mix(in srgb,var(--fonce) 32%,var(--c1));transition:width .35s}
+.mois .k i{background:var(--fonce)}
+.e-conc{background:#fff}
+.off3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:40px}
+.off3 div{padding:32px;border-radius:24px;background:var(--perle)}
+.off3 h3{font-size:1.25rem}.off3 b{display:block;margin:8px 0 16px;font:400 3rem/1.15 var(--titre);white-space:nowrap}
+.off3 .k{background:var(--nuit);color:#fff}.off3 .k b{font-size:clamp(3.5rem,6vw,5rem);color:var(--mot)}
+.date{margin-top:24px;font-size:.9375rem;color:var(--texte)}.date a{color:var(--encre);text-underline-offset:4px}
+/* Sources */
+.src{margin-top:24px}
+summary{min-height:56px;display:flex;align-items:center;font-size:1.1875rem;font-weight:600;cursor:pointer}
+.src ul{margin:8px 0 0;padding-left:24px;max-width:76ch;color:var(--texte)}.src li{margin-bottom:16px}
+.src a{color:var(--encre);text-underline-offset:4px}
+@media (min-width:861px) and (max-height:860px){.et{padding:24px 0}.et h2{font-size:clamp(2rem,3vw,2.75rem)}.champs{margin-top:16px}.f{padding:8px 0}input[type=range]{height:32px}.big{font-size:clamp(4rem,8vw,7rem)}.e-res .deux{margin-top:24px!important}.sous{margin-top:8px}.fin{margin-top:16px}.eq{margin-top:8px}.pay{margin-top:16px;padding:16px 24px}.cmp{gap:8px}.cmp i{height:16px}.li li{padding:8px 0}}
+@media (max-width:1100px){:root{--g:24px}.deux{gap:32px}.top{gap:16px}.pan{padding:32px 24px}}
+@media (max-width:860px){
+  .deux,.off3{grid-template-columns:minmax(0,1fr)}.et{align-items:flex-start;padding:32px 0}.off3 div{padding:24px}
+  .metiers{grid-template-columns:repeat(4,1fr);gap:8px}.plans{grid-template-columns:1fr 1fr}.mois{gap:24px}
+}
+@media (max-width:480px){:root{--g:16px}.top{flex-wrap:wrap;gap:0 16px;padding-block:8px 0}.logo{flex:1}.prog{order:3;flex:1 0 100%;gap:4px}.prog button{height:32px}.new{border:0;padding:0}.new:hover{background:none;color:inherit}
+  .metiers{grid-template-columns:1fr 1fr}.metiers span{height:88px}.f{gap:8px 12px}.v{padding:0 12px}.plans label{padding:16px 12px}.bas{padding-block:8px}.bas span{display:none}.bas button{padding:0 24px}#suiv{flex:1}}
+@media (prefers-reduced-motion:reduce){.et.on{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">KioskPOS</span><nav class="prog" id="prog" aria-label="Étapes"></nav><button class="new" id="raz" type="button">Nouveau client</button></div>
+
+<form id="f">
+<section class="et e-debut" data-e="debut"><div class="wrap deux">
+<div><h1 tabindex="-1">Combien la borne peut vous faire gagner&nbsp;?</h1>
+<label class="nom" for="nom">Nom du restaurant<input id="nom" autocomplete="off" maxlength="40"></label></div>
+<fieldset class="metiers" id="metiers" aria-label="Type de restaurant"></fieldset>
+</div></section>
+
+<section class="et" data-e="ca"><div class="wrap deux">
+<div><h2 tabindex="-1">Combien vous vendez par mois&nbsp;?</h2><div class="champs"></div></div>
+<div class="pan"><p>Commissions payées chaque mois</p><b id="p-ca"></b><p class="d" id="d-ca"></p></div>
+</div></section>
+
+<section class="et" data-e="perso"><div class="wrap deux">
+<div><h2 tabindex="-1">Combien de temps à la caisse&nbsp;?</h2><div class="champs"></div></div>
+<div class="pan"><p>Temps libéré par la borne</p><b id="p-perso"></b><p class="d" id="d-perso"></p></div>
+</div></section>
+
+<section class="et" data-e="livr"><div class="wrap deux">
+<div><h2 tabindex="-1">Et si vos clients commandaient en direct&nbsp;?</h2><div class="champs"></div></div>
+<div class="pan"><p>Vous gardez chaque mois</p><b id="p-livr"></b><p class="d" id="d-livr"></p></div>
+</div></section>
+
+<section class="et" data-e="supp"><div class="wrap deux">
+<div><h2 tabindex="-1">Combien rapportent les suppléments&nbsp;?</h2><p class="sous">La borne propose une boisson, un dessert ou une sauce à chaque commande.</p><div class="champs"></div></div>
+<div class="pan"><p>Marge en plus par mois</p><b id="p-supp"></b><p class="d">Seule votre marge est comptée, pas le prix de vente.</p><label class="sw"><input type="checkbox" id="s-supp">Compter dans le résultat</label></div>
+</div></section>
+
+<section class="et" data-e="prix"><div class="wrap">
+<h2 tabindex="-1">Quelle formule vous convient&nbsp;?</h2><p class="sous">Prix par mois, en CHF, hors TVA. Les formules ne s'additionnent pas.</p>
+<div class="plans" id="plans" role="radiogroup" aria-label="Formule"></div>
+<p class="avis" id="avis" hidden>La commande en ligne commence avec la formule Shop. Avec celle-ci, rien n'est compté pour Just Eat et Uber Eats.</p>
+<div class="champs"></div></div></section>
+
+<section class="et e-res" data-e="res"><div class="wrap">
+<h2 class="q" id="q" tabindex="-1" style="font-family:inherit;text-transform:none;font-size:1.5rem"></h2>
+<p class="big" id="big"></p><p class="an" id="an"></p><p class="eq" id="eq"></p>
+<div class="deux" style="margin-top:40px"><ul class="li" id="li" style="margin:0"></ul>
+<div><div class="cmp"><div><p><span>Vos coûts aujourd'hui</span><b id="c0"></b></p><i id="b0"></i></div><div class="n"><p><span>Avec KioskPOS</span><b id="c1"></b></p><i id="b1"></i></div></div>
+<p class="pay"><b id="pay"></b><span id="payd"></span></p></div></div>
+<p class="fin">Simulation faite avec les chiffres saisis ici, par mois et hors TVA. Ce n'est pas une garantie. L'économie de personnel est réelle si vous réduisez les horaires ou évitez une embauche.<span id="exs"></span></p>
+</div></section>
+
+<section class="et e-mois" data-e="mois"><div class="wrap"><h2 tabindex="-1">Ce que ça coûte chaque mois</h2><ul class="mois" id="mois"></ul></div></section>
+
+<section class="et e-conc" data-e="conc"><div class="wrap"><h2 tabindex="-1">Ce que ça coûte ailleurs</h2>
+<p class="sous">Caisse, borne et commande en ligne : le prix du logiciel par mois, sans le matériel.</p>
+<div class="off3">
+<div class="k"><h3>KioskPOS Shop</h3><b>CHF 119</b><p>Borne, commande en ligne, fidélité et réservation de tables comprises.</p></div>
+<div><h3>Ordero Premium</h3><b>CHF 229</b><p>Borne, boutique en ligne et réservation comprises. Abonnement annuel, CHF 249 au mois.</p></div>
+<div><h3>Lightspeed Pro</h3><b>CHF 249</b><p>Commande en ligne et fidélité comprises. La borne est en supplément.</p></div>
+</div>
+<p class="date">Prix publics relevés le 1er janvier 2027 sur <a href="https://ordero.ch/">ordero.ch</a> et <a href="https://www.lightspeedhq.com/ch/caisse/restaurant/pricing/">lightspeedhq.com/ch</a>. KioskPOS et Ordero : hors TVA. Lightspeed ne le précise pas.</p>
+<details class="src"><summary>D'où viennent les chiffres ?</summary><ul>
+<li><strong>Coût d'une heure de travail.</strong> Le minimum 2027 de la convention collective (CCNT) pour une personne sans apprentissage est de CHF 25.11 brut par heure, vacances, jours fériés et 13e salaire compris, pour une semaine de 42 heures. Avec 6,4 % de charges AVS, AI, APG et AC, cela fait CHF 26.72, arrondi à 27. La LPP et l'assurance accident s'ajoutent, et certains cantons ont un salaire minimum plus élevé. <a href="https://gastrosuisse.ch/assets/fr/droit/ccnt/salaires-de-lhotellerie-restauration/gastrosuisse-notice-calcul-salaires-horaires-ccnt-2027.pdf">GastroSuisse, salaires horaires 2027</a> et <a href="https://gastrosuisse.ch/assets/fr/droit/ccnt/salaires-de-lhotellerie-restauration/gastrosuisse-notice-salaires-de-l-hotellerie-restauration-2027.pdf">charges 2027</a>.</li>
+<li><strong>Un employé à plein temps.</strong> CHF 3'735 brut par mois (minimum CCNT 2027, sans apprentissage), 13 fois par an, avec 6,4 % de charges : CHF 4'305 par mois en moyenne, sans la LPP ni l'assurance accident.</li>
+<li><strong>Commission des plateformes.</strong> Environ 30 % quand la plateforme livre, environ 10 % chez Eat.ch (aujourd'hui Just Eat) quand le restaurant livre lui-même, selon <a href="https://www.nau.ch/news/wirtschaft/lieferdienste-zocken-restaurants-und-fahrer-ab-65880924">Nau.ch, mars 2021</a>. Pour Uber Eats, 32 % si Uber livre et 15 % si vous livrez, selon <a href="https://www.codeorder.io/en/guides/uber-eats-commission-switzerland/">CodeOrder, novembre 2026</a>. Votre taux exact est sur votre contrat ou votre décompte.</li>
+<li><strong>Temps de travail.</strong> Un plein temps est compté à 182 heures par mois (semaine de 42 heures, CCNT).</li>
+<li><strong>Tout le reste</strong> (heures au comptoir, part des commandes à la borne, chiffre d'affaires, clients qui passent en direct, suppléments, marge) n'est pas une statistique : ce sont des exemples de départ.</li>
+<li><strong>Non compté :</strong> les frais de carte et de paiement en ligne.</li>
+</ul></details></div></section>
+</form>
+
+<div class="bas"><button type="button" id="prec">Retour</button><span id="num"></span><button type="button" id="suiv">Continuer</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),CLE='kioskpos-gains-2';
+// id, libellé, aide, unité, min, max, pas du curseur, valeur d'exemple
+const CHAMPS={
+ca:[['ca','Chiffre d\'affaires total par mois','Comptoir, livraison et plateformes ensemble.','CHF',0,150000,1000,40000],
+['je','Chiffre d\'affaires Just Eat par mois','','CHF',0,30000,500,4000],
+['cje','Commission Just Eat','','%',0,40,1,30],
+['ue','Chiffre d\'affaires Uber Eats par mois','','CHF',0,30000,500,3000],
+['cue','Commission Uber Eats','','%',0,40,1,30]],
+perso:[['h','Heures par jour à prendre les commandes et encaisser','Toutes les personnes du comptoir ensemble.','h',0,24,.5,6],
+['part','Commandes passées à la borne','Les autres clients continuent au comptoir.','%',0,100,5,50],
+['cout','Coût d\'une heure de travail','Charges de l\'employeur comprises.','CHF',20,50,.5,27],
+['j','Jours d\'ouverture par mois','','jours',1,31,1,26]],
+livr:[['dir','Ventes qui passeront en direct chez vous','Avec votre propre commande en ligne, sans commission.','%',0,100,5,30],
+['liv','Vos frais pour livrer ces commandes','En part de ces ventes. Mettez 0 si le client vient chercher.','%',0,40,1,10]],
+supp:[['cmd','Commandes à la borne par jour','','',0,300,5,40],
+['acc','Clients qui acceptent un supplément','','%',0,50,1,10],
+['ps','Prix du supplément','','CHF',1,15,.5,4],
+['mg','Votre marge sur ce supplément','','%',0,100,5,70]],
+prix:[['borne','Prix de la borne','Une seule fois. Offre valable jusqu\'au 31 janvier 2027.','CHF',0,10000,0,1999],
+['inst','Installation et formation','Une seule fois. Installation offerte en janvier si vous avez déjà une caisse.','CHF',0,10000,0,380]]};
+const FIXES=['borne','inst'];// prix KioskPOS : pas des exemples
+const PLANS=[['Standard',49,'Logiciel, maintenance, support e-mail'],['Fidélité',78,'Standard + programme de fidélité'],['Shop',119,'Fidélité + commande en ligne et réservation'],['Application',189,'Shop + votre application. Création : 350.– une fois']];
+const METIERS=[['kebab','Kebab','/img/metier-kebab.webp'],['pizzeria','Pizzeria','/img/metier-pizzeria.webp'],['burger','Burger','/img/metier-burger.webp'],['sushi','Sushi','/img/metier-sushi.webp']];
+const DEF=()=>({nom:'',m:'kebab',plan:2,et:'debut',supp:false,v:Object.fromEntries(Object.values(CHAMPS).flat().map(c=>[c[0],c[7]])),vu:{}});
+let e=DEF();
+try{const s=JSON.parse(localStorage.getItem(CLE));if(s)e={...e,...s,v:{...e.v,...Object.fromEntries(Object.entries(s.v).filter(([k])=>s.vu[k]))}}}catch(x){}
+const sep=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"'"),chf=n=>(Math.round(n)<0?'−':'')+'CHF '+sep(Math.abs(Math.round(n)));
+const ecrit=n=>n>=1000?sep(n):String(n).replace('.',',');
+const lit=t=>{const n=parseFloat(t.replace(/['’\s]/g,'').replace(',','.'));return n>=0?n:0};
+const L=Object.values(CHAMPS).flat();
+
+for(const b in CHAMPS)document.querySelector(`[data-e=${b}] .champs`).innerHTML=CHAMPS[b].map(([i,l,a,u,mi,ma,p])=>`<div class="f" id="f-${i}"><label for="${i}">${l}<em>Exemple</em>${a?`<small>${a}</small>`:''}</label><span class="v"><input id="${i}" inputmode="decimal" autocomplete="off">${u?`<i>${u}</i>`:''}</span>${p?`<input type="range" id="r-${i}" min="${mi}" max="${ma}" step="${p}" aria-label="${l}" tabindex="-1">`:''}</div>`).join('');
+$('plans').innerHTML=PLANS.map(([n,p,d],i)=>`<label><input type="radio" name="plan" value="${i}" id="p${i}"><strong>${n}</strong><b>${p}.–</b>${d}</label>`).join('');
+$('metiers').innerHTML=METIERS.map(([k,n,s])=>`<label><input type="radio" name="metier" value="${k}" id="m-${k}"><span style="background-image:url(${s})"></span>${n}</label>`).join('');
+
+function remplir(){
+  $('nom').value=e.nom;$('p'+e.plan).checked=true;$('m-'+e.m).checked=true;
+  $('s-supp').checked=e.supp;
+  for(const[i]of L){$(i).value=ecrit(e.v[i]);if($('r-'+i))$('r-'+i).value=e.v[i]}
+  calcul();
+}
+function calcul(){
+  const v=e.v,pl=PLANS[e.plan],shop=e.plan>1,pc=x=>Math.min(v[x],100)/100;
+  document.body.className='m-'+e.m;
+
+  for(const[i,,,,mi,ma]of L){const r=$('r-'+i);if(r)r.style.setProperty('--p',Math.min(100,Math.max(0,(v[i]-mi)/(ma-mi)*100))+'%');$('f-'+i).classList.toggle('ex',!e.vu[i]&&!FIXES.includes(i))}
+
+  // Personnel
+  const hm=v.h*v.j,hl=hm*pc('part'),gp=hl*v.cout;
+  $('p-perso').textContent=Math.round(hl)+' heures';$('d-perso').textContent=`par mois, soit ${chf(gp)} de travail. Votre équipe peut cuisiner et servir pendant ce temps.`;
+  // Plateformes
+  const com=v.je*pc('cje')+v.ue*pc('cue'),ca=v.je+v.ue,dir=ca*pc('dir'),gl=com*pc('dir')-dir*pc('liv'),taux=ca?com/ca-pc('liv'):0;
+  $('p-livr').textContent=chf(gl);$('d-livr').textContent=`Sur ${chf(com)} de commissions. Avec la formule Shop ou Application.`+(taux>0?` Shop est payé dès ${chf(Math.ceil(119/taux))} de ventes en direct par mois.`:'');
+  $('p-ca').textContent=chf(com);$('d-ca').textContent=!ca?'Entrez vos ventes Just Eat et Uber Eats.':ca>v.ca?'Ces ventes dépassent votre total : vérifiez les chiffres.':`Just Eat : ${chf(v.je*pc('cje'))}. Uber Eats : ${chf(v.ue*pc('cue'))}. Les plateformes font ${Math.round(ca/v.ca*100)} % de vos ventes.`;
+  // Suppléments
+  const gs=v.cmd*pc('acc')*v.ps*pc('mg')*v.j;
+  $('p-supp').textContent=chf(gs);
+  $('avis').hidden=shop||!ca;
+  const P=gp,G=shop?gl:0,S=e.supp?gs:0,net=P+G+S-pl[1];
+  const av=hm*v.cout+com,ap=av-P-G+pl[1],mx=Math.max(av,ap,1),pos=Math.round(net)>=0;
+  $('q').textContent=pos?(e.nom.trim()||'Vous')+(e.nom.trim()?' peut gagner':' pouvez gagner')+', abonnement déduit':'Avec ces chiffres, il manque';
+
+  $('big').textContent=chf(Math.abs(net));
+  $('an').textContent='par mois'+(pos?', soit '+chf(Math.round(net)*12)+' par an':'');
+  $('eq').textContent=[pos&&v.ca>0&&ca<=v.ca&&`C'est ${(net/v.ca*100).toFixed(1).replace('.',',')} % de votre chiffre d'affaires.`,hl>0&&`Le temps libéré correspond à ${Math.round(hl/182*100)} % d'un plein temps.`].filter(Boolean).join(' ');
+  const mois3=[['Un employé à plein temps','Salaire minimum 2027 et charges, à partir de',4305],...(com?[['Just Eat et Uber Eats','Vos commissions, selon vos chiffres',com]]:[]),['KioskPOS '+pl[0],'La formule choisie, hors TVA',pl[1]]],m3=Math.max(...mois3.map(x=>x[2]));
+  $('mois').innerHTML=mois3.map(([a,b,c],i)=>`<li${i==mois3.length-1?' class="k"':''}><span><strong>${a}</strong>${b}</span><b>${chf(c)}</b><i style="width:${c/m3*100}%"></i></li>`).join('');
+  $('c0').textContent=chf(av);$('c1').textContent=chf(ap);$('b0').style.width=av/mx*100+'%';$('b1').style.width=Math.max(0,ap/mx*100)+'%';
+  const sg=n=>(Math.round(n)<0?'− ':'+ ')+'CHF '+sep(Math.abs(Math.round(n)));
+  $('li').innerHTML=[['Temps au comptoir',P],shop&&ca>0&&['Commandes en direct',G],e.supp&&['Marge sur les suppléments',S],['Abonnement '+pl[0],-pl[1]]].filter(Boolean).map(([a,b])=>`<li><span>${a}</span><b>${sg(b)}</b></li>`).join('');
+  const inv=v.borne+v.inst+(e.plan===3?350:0),mois=inv/net;
+  $('pay').textContent=net<=0?'L\'achat n\'est pas remboursé avec ces chiffres':mois<=1?'Achat remboursé en moins d\'un mois':'Achat remboursé en '+(Math.ceil(mois*2)/2).toString().replace('.',',')+' mois';
+  $('payd').textContent=`${chf(inv)} à payer une seule fois${e.plan===3?', création de l\'application comprise':''}.`;
+  const suite=ordre().slice(0,-3).flatMap(k=>CHAMPS[k]||[]).filter(c=>!e.vu[c[0]]&&!FIXES.includes(c[0])&&(e.supp||!CHAMPS.supp.includes(c))).length;
+  $('exs').textContent=suite?` ${suite} chiffre${suite>1?'s sont encore des exemples':' est encore un exemple'} de départ.`:'';
+  etapes();sauve();
+}
+function sauve(){
+  try{localStorage.setItem(CLE,JSON.stringify(e))}catch(x){}
+}
+// Étapes : sans ventes par les plateformes, l'étape des commissions disparaît
+function ordre(){return['debut','ca','perso',...(e.v.je+e.v.ue>0?['livr']:[]),'supp','prix','res','mois','conc']}
+const NOMS={debut:'Restaurant',ca:'Chiffre d\'affaires',perso:'Personnel',livr:'Commande en direct',supp:'Suppléments',prix:'Formule',res:'Votre gain',mois:'Coûts par mois',conc:'Ailleurs'};
+function etapes(){
+  const o=ordre();if(!o.includes(e.et))e.et='debut';const n=o.indexOf(e.et);
+  document.querySelectorAll('.et').forEach(x=>x.classList.toggle('on',x.dataset.e===e.et));
+  if($('prog').childElementCount!==o.length)$('prog').innerHTML=o.map(k=>`<button type="button" data-k="${k}" aria-label="${NOMS[k]}" title="${NOMS[k]}"></button>`).join('');
+  [...$('prog').children].forEach((b,i)=>{b.classList.toggle('fait',i<=n);i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  $('num').textContent=`Étape ${n+1} sur ${o.length}`;
+  $('prec').style.visibility=n?'visible':'hidden';$('suiv').style.visibility=n<o.length-1?'visible':'hidden';
+  $('suiv').textContent=n===0?'Commencer':o[n+1]==='res'?'Voir le résultat':'Continuer';
+}
+function va(k){if(!k)return;e.et=k;etapes();sauve();scrollTo(0,0);document.querySelector('.et.on [tabindex="-1"]').focus({preventScroll:true})}
+const pas=d=>{const o=ordre();va(o[o.indexOf(e.et)+d])};
+$('suiv').onclick=()=>pas(1);$('prec').onclick=()=>pas(-1);
+$('prog').onclick=x=>{const b=x.target.closest('button');if(b)va(b.dataset.k)};
+$('f').onsubmit=x=>x.preventDefault();
+addEventListener('keydown',x=>{
+  const champ=x.target.matches('input,summary,a,button');
+  if(x.key==='Enter'&&x.target.matches('input')){x.preventDefault();x.target.blur();pas(1)}
+  else if(!champ&&x.key==='ArrowRight')pas(1);else if(!champ&&x.key==='ArrowLeft')pas(-1);
+});
+addEventListener('input',x=>{
+  const t=x.target,i=t.id;
+  if(i==='nom')e.nom=t.value;
+  else if(t.name==='plan')e.plan=+t.value;
+  else if(t.name==='metier')e.m=t.value;
+  else if(i.startsWith('s-'))e[i.slice(2)]=t.checked;
+  else if(i.startsWith('r-')){const k=i.slice(2);e.v[k]=+t.value;e.vu[k]=1;$(k).value=ecrit(e.v[k])}
+  else if(i in e.v){e.v[i]=lit(t.value);e.vu[i]=1;if($('r-'+i))$('r-'+i).value=e.v[i]}
+  calcul();
+});
+document.addEventListener('focusin',x=>{if(x.target.matches('.v input'))x.target.select()});
+document.addEventListener('focusout',x=>{if(x.target.matches('.v input'))x.target.value=ecrit(e.v[x.target.id])});
+$('raz').onclick=()=>{e=DEF();remplir();va('debut')};
+remplir();
+}
+</script>
+</body>
+</html>
