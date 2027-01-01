@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Conseils KioskPOS</title>
+    <link>https://www.kioskpos.ch/blog</link>
+    <atom:link href="https://www.kioskpos.ch/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Borne de commande, heures de pointe et organisation : les conseils de KioskPOS pour les restaurateurs en Suisse.</description>
+    <language>fr-CH</language>
+
+  </channel>
+</rss>
