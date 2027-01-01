@@ -1,45 +1,96 @@
-/* Rubrique « Conseils » (blog) : s'ajoute à site.css, mêmes cinq règles. Préfixe -b pour ne rien changer ailleurs. */
+/* Rubrique « Conseils » (blog) : s'ajoute à site.css, mêmes cinq règles. Suffixe -b pour ne rien changer ailleurs.
+   La couleur vient du plat : chaque article et chaque carte prennent la palette de leur métier (classes m-…). */
 .liste-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 40px}
+.une-b+.liste-b{margin-top:88px}
 .carte-b{position:relative}
 .carte-b .shot{aspect-ratio:3/2}
-.sans-photo{background:var(--c2)}
-.meta-b{margin-top:24px;font-size:.9375rem;color:var(--texte)}
-.hero-metier .meta-b{color:inherit}
-.carte-b :is(h2,h3){margin:8px 0;font:650 1.375rem/1.3 var(--font);font-stretch:112%;letter-spacing:-.01em;text-transform:none}
+.carte-b .shot img{transition:transform .6s var(--spring)}
+.carte-b:hover .shot img{transform:scale(1.03)}
+/* Sans photo : une borne dessinée, à la couleur du métier */
+.sans-photo{display:grid;place-items:end center;background:var(--c2)}
+.sans-photo span{width:32%;height:76%;margin-bottom:-8px;border:8px solid var(--nuit);border-radius:24px 24px 0 0;background:linear-gradient(var(--mot),var(--mot)) 50% 78%/64% 16% no-repeat,linear-gradient(var(--c3),var(--c3)) 50% 24%/64% 36% no-repeat,#fff;transition:transform .6s var(--spring)}
+.carte-b:hover .sans-photo span{transform:translateY(-8px)}
+.meta-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px;font-size:.9375rem;color:var(--texte)}
+.hero-metier .meta-b{display:block;color:inherit}
+/* Kebab et sujets généraux : la palette de base, même dans la page d'un autre métier */
+.m-base{--c1:#f6ecde;--mot:#e0b77a;--c2:#ecd9bd;--c3:#e3c9a4;--fort:#8a5426;--fonce:#33241a}
+.metier-b{padding:4px 16px;border-radius:16px;background:var(--c2);color:var(--fonce);font-weight:600;font-size:.875rem}
+.carte-b :is(h2,h3){margin:16px 0 8px;font:650 1.375rem/1.3 var(--font);font-stretch:112%;letter-spacing:-.01em;text-transform:none}
 .carte-b :is(h2,h3) a{text-decoration:none}
 .carte-b :is(h2,h3) a::after{content:"";position:absolute;inset:0;border-radius:24px}/* toute la carte se touche */
+.carte-b a:focus-visible{outline:0}.carte-b a:focus-visible::after{outline:2.5px solid currentColor;outline-offset:8px}
 .carte-b:hover :is(h2,h3) a{text-decoration:underline;text-decoration-thickness:1.5px}
-.carte-b>p:last-child{color:var(--texte)}
-/* Article : une colonne de lecture d'environ 70 caractères */
+.carte-b div>p:last-child{color:var(--texte)}
+/* À la une : le dernier article, en grand */
+.une-b{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.une-b .meta-b{margin-top:0}
+.une-b h2{margin:24px 0 16px;font:400 clamp(2rem,3.6vw,3.25rem)/1.12 var(--titre);text-transform:uppercase;letter-spacing:0}
+.une-b div>p:last-child{font-size:1.125rem}
+/* Choisir sa cuisine : chaque pastille a la couleur du plat */
+.metiers-b{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.metiers-b a{display:flex;align-items:center;min-height:56px;padding:0 24px;border-radius:16px;background:var(--c2);color:var(--fonce);font-weight:600;text-decoration:none;transition:background .25s}
+.metiers-b a:hover{background:var(--mot)}
+/* Article : sommaire à gauche, lecture sur environ 70 caractères */
 .article-b{background:var(--blanc)}
 .article-b header{padding:128px 0 72px}
 .article-b h1{max-width:17em;font-size:clamp(2.5rem,4.7vw,4.25rem);overflow-wrap:break-word}
 .article-b .sub{margin-bottom:0}
-.corps-b{width:min(720px,100% - 2*var(--g));margin:0 auto;padding:72px 0 120px;font-size:1.125rem;line-height:1.7;overflow-wrap:break-word}
+.lecture-b{display:grid;grid-template-columns:264px minmax(0,720px);gap:88px;padding:72px 0 120px}
+.cote-b{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;overscroll-behavior:contain}
+.sommaire-b summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:650;cursor:pointer;list-style:none}
+.sommaire-b summary::-webkit-details-marker{display:none}
+.sommaire-b ol{margin:0;padding:0;list-style:none}
+.sommaire-b a{display:block;padding:8px 0 8px 16px;border-left:2px solid var(--trait);color:var(--texte);font-size:.9375rem;line-height:1.4;text-decoration:none}
+.sommaire-b a:hover{color:var(--encre)}
+.sommaire-b a[aria-current]{border-color:var(--fort);color:var(--encre);font-weight:600}
+.cote-b :focus-visible{outline-offset:-2px}
+.demo-b{margin-top:32px;padding:24px;border-radius:24px;background:var(--c1);color:var(--fonce);font-size:.9375rem}
+.demo-b .btn{width:100%;margin-top:16px}
+.corps-b{min-width:0;font-size:1.125rem;line-height:1.7;overflow-wrap:break-word}
 .corps-b .photo-b{margin:0 0 56px}
 .corps-b>*+*{margin-top:24px}
 .corps-b h2{margin-top:72px;font-size:clamp(1.75rem,3vw,2.5rem);scroll-margin-top:96px}
-.corps-b h3{margin-top:48px;scroll-margin-top:96px}
+.corps-b h3{margin-top:48px}
 .corps-b h4{margin:32px 0 0;font-size:1.125rem}
 .corps-b :is(ul,ol){padding-left:24px;margin-bottom:0}
 .corps-b li+li{margin-top:8px}
+.corps-b li::marker{color:var(--fort);font-weight:600}
 .corps-b a{color:var(--fort);font-weight:500}
-.corps-b blockquote{margin:40px 0 0;padding:24px;border-radius:24px;background:var(--c1)}
+.corps-b blockquote{margin:40px 0 0;padding:24px;border-radius:24px;background:var(--c1);color:var(--fonce)}
 .corps-b img{height:auto;border-radius:24px}
 .corps-b .photo-b img{border-radius:0}
 .corps-b hr{margin:56px 0 0;border:0;border-top:1px solid var(--trait)}
 .tableau{overflow-x:auto}
 .corps-b table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
-.corps-b :is(th,td){padding:16px 16px 16px 0;border-bottom:1px solid var(--trait);text-align:left;vertical-align:top;min-width:128px}
+.corps-b :is(th,td){padding:16px 16px 16px 0;border-bottom:1px solid var(--trait);text-align:left;vertical-align:top;min-width:112px}
+.corps-b .suite-b{margin-top:72px}
+.suite-b a{display:block;padding:24px;border-radius:24px;background:var(--c2);color:var(--fonce);font-weight:650;font-size:1.25rem;line-height:1.35;text-decoration:none;transition:background .25s}
+.suite-b a:hover{background:var(--c3)}
+.suite-b span{display:block;margin-bottom:8px;font-weight:400;font-size:.9375rem}
 .appel-b{background:var(--c2);color:var(--fonce)}
 .appel-b .lead{color:inherit}
 .appel-b .btn{margin-top:40px}
-@media (max-width:980px){.liste-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.lecture-b{gap:56px}}
+@media (max-width:980px){
+  .liste-b{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .une-b{grid-template-columns:1fr;gap:24px}
+  .lecture-b{grid-template-columns:minmax(0,720px);gap:40px;justify-content:center;padding-top:40px}
+  .cote-b{position:static;max-height:none;overflow:visible}
+  .demo-b{display:none}
+  .sommaire-b{padding:4px 24px;border-radius:24px;background:var(--c1)}
+  .sommaire-b[open]{padding-bottom:16px}
+  .sommaire-b summary{min-height:56px}
+  .sommaire-b summary::after{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:var(--i-chevron) center/contain no-repeat;mask:var(--i-chevron) center/contain no-repeat;transition:transform .35s var(--spring)}
+  .sommaire-b[open] summary::after{transform:rotate(180deg)}
+  .sommaire-b a{display:flex;align-items:center;min-height:48px}
+}
 @media (max-width:640px){
-  .liste-b{grid-template-columns:1fr;gap:56px}
+  .liste-b{grid-template-columns:1fr;gap:56px}.une-b+.liste-b{margin-top:56px}
   .article-b header{padding:104px 0 56px}
   .article-b h1{font-size:clamp(2rem,9vw,2.5rem)}
-  .corps-b{padding:40px 0 88px;font-size:1.0625rem}
+  .lecture-b{padding-bottom:88px}
+  .corps-b{font-size:1.0625rem}
+  .corps-b .photo-b{margin-bottom:40px}
   .corps-b h2{margin-top:56px}
   .appel-b .btn{width:100%}
 }

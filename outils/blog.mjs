@@ -198,6 +198,34 @@ export function lireArticles(dossier = DOSSIER_ARTICLES) {
   return { articles, erreurs };
 }
 
+// ---------- métiers : la couleur vient du plat, comme sur le reste du site ----------
+
+const METIERS = [
+  { re: /kebab/, classe: "", page: "/borne-de-commande-kebab", nom: "Kebab" },
+  { re: /pizz/, classe: "m-pizzeria", page: "/borne-de-commande-pizzeria", nom: "Pizzeria" },
+  { re: /tacos|poulet/, classe: "m-tacos", page: "/borne-de-commande-poulet-frit-tacos", nom: "Poulet frit et tacos" },
+  { re: /burger|fast-?food/, classe: "m-burger", page: "/borne-de-commande-burger-fast-food", nom: "Burger et fast-food" },
+  { re: /sushi|asiati/, classe: "m-sushi", page: "/borne-de-commande-sushi-asiatique", nom: "Sushi et restaurant asiatique" },
+  { re: /boulangerie|tea-?room/, classe: "m-boulangerie", page: "/borne-de-commande-boulangerie-tea-room", nom: "Boulangerie et tea-room" },
+  { re: /food-?truck/, classe: "m-truck", page: "/borne-de-commande-food-truck", nom: "Food truck" },
+  { re: /\b(bar|cafe)\b/, classe: "m-bar", page: "/borne-de-commande-bar-cafe", nom: "Bar et café" },
+  { re: /plage|camping|estival/, classe: "m-plage", page: "/borne-de-commande-restaurant-plage-camping", nom: "Plage et camping" },
+];
+
+/** Métier de l'article d'après son adresse (slug), ou null pour un sujet général. */
+export const metierDe = (slug) => METIERS.find((m) => m.re.test(slug)) ?? null;
+
+/** Donne une ancre à chaque titre h2 et renvoie la liste pour le sommaire. */
+export function avecSommaire(html) {
+  const titres = [];
+  const sortie = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => {
+    const id = `s${titres.length + 1}`;
+    titres.push({ id, texte: t.replace(/<[^>]*>/g, "").trim() });
+    return `<h2 id="${id}">${t}</h2>`;
+  });
+  return { html: sortie, titres };
+}
+
 // ---------- pages ----------
 
 const imageLocale = (img) => (/^(https:\/\/|\/)/.test(img) ? img : `/blog/${img.replace(/^\.\//, "")}`);
@@ -212,17 +240,29 @@ function jsonLd(objet) {
   return `  <script type="application/ld+json">${JSON.stringify(objet).replace(/</g, "\\u003c")}</script>`;
 }
 
-function carte(a, niveauTitre = "h2") {
+function carte(a, niveauTitre = "h2", une = false) {
+  const metier = metierDe(a.slug);
   const image = a.image
-    ? `<div class="shot"><img src="${echapper(imageLocale(a.image))}" alt="" loading="lazy" decoding="async"></div>`
-    : `<div class="shot sans-photo" aria-hidden="true"></div>`;
-  return `<article class="carte-b">
+    ? `<div class="shot"><img src="${echapper(imageLocale(a.image))}" alt="" ${une ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`
+    : `<div class="shot sans-photo" aria-hidden="true"><span></span></div>`;
+  return `<article class="carte-b${une ? " une-b" : ""} ${metier?.classe || "m-base"}">
 ${image}
-<p class="meta-b"><time datetime="${jourIso(a.date)}">${formatDate.format(a.date)}</time> · ${a.minutes} min de lecture</p>
+<div>
+<p class="meta-b">${metier ? `<b class="metier-b">${metier.nom}</b>` : ""}<span>${a.minutes} min de lecture</span></p>
 <${niveauTitre}><a href="/blog/${a.slug}">${echapper(typo(a.titre))}</a></${niveauTitre}>
-<p>${echapper(a.description)}</p>
+<p>${echapper(typo(a.description))}</p>
+</div>
 </article>`;
 }
+
+const choixMetiers = `<section>
+<div class="wrap">
+<div class="head"><h2>La borne pour votre cuisine.</h2></div>
+<ul class="metiers-b">
+${METIERS.map((m) => `<li${m.classe ? ` class="${m.classe}"` : ""}><a href="${m.page}">${m.nom}</a></li>`).join("\n")}
+</ul>
+</div>
+</section>`;
 
 const appel = `<section class="appel-b">
 <div class="wrap">
@@ -235,7 +275,7 @@ const appel = `<section class="appel-b">
 export function pageListe(modele, articles) {
   const url = `${SITE}/blog`;
   const liste = articles.length
-    ? `<div class="wrap liste-b">\n${articles.map((a) => carte(a)).join("\n")}\n</div>`
+    ? `<div class="wrap">\n${carte(articles[0], "h2", true)}${articles.length > 1 ? `\n<div class="liste-b">\n${articles.slice(1).map((a) => carte(a)).join("\n")}\n</div>` : ""}\n</div>`
     : `<div class="wrap"><p class="lead">Nos premiers conseils arrivent bientôt. En attendant, voyez <a href="/#faq">les questions fréquentes</a> ou <a href="/borne-de-commande-prix">le prix d'une borne</a>.</p></div>`;
   const contenu = `<div class="hero-metier" id="top">
 <section class="hero">
@@ -251,6 +291,8 @@ export function pageListe(modele, articles) {
 ${liste}
 </section>
 
+${choixMetiers}
+
 ${appel}`;
   const ld = {
     "@context": "https://schema.org",
@@ -264,6 +306,7 @@ ${appel}`;
   return remplir(modele, {
     TITRE_PAGE: "Conseils pour restaurateurs : borne et service | KioskPOS",
     DESCRIPTION: echapper("Guides pratiques pour les restaurateurs en Suisse : choisir une borne de commande, réduire l'attente aux heures de pointe, organiser sa carte et ses paiements."),
+    CLASSE: "",
     ROBOTS: articles.length ? "" : '<meta name="robots" content="noindex,follow">\n',
     URL: url,
     OG_TYPE: "website",
@@ -275,7 +318,17 @@ ${appel}`;
 
 export function pageArticle(modele, a, articles) {
   const url = `${SITE}/blog/${a.slug}`;
-  const autres = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+  const metier = metierDe(a.slug);
+  const { html, titres } = avecSommaire(a.html);
+  // D'abord les articles du même métier, puis les plus récents.
+  const autres = articles
+    .filter((x) => x.slug !== a.slug)
+    .sort((x, y) => (metierDe(y.slug) === metier) - (metierDe(x.slug) === metier))
+    .slice(0, 3);
+  const liens = titres.map((t) => `<li><a href="#${t.id}">${t.texte}</a></li>`).join("");
+  const sommaire = titres.length > 1
+    ? `<details class="sommaire-b" open><summary>Dans cet article</summary><ol>${liens}</ol></details>`
+    : "";
   const photo = a.image
     ? `\n<figure class="shot photo-b"><img src="${echapper(imageLocale(a.image))}" alt="${echapper(a.imageAlt)}" fetchpriority="high" decoding="async"></figure>`
     : "";
@@ -289,8 +342,14 @@ export function pageArticle(modele, a, articles) {
 <p class="meta-b">Par l'équipe KioskPOS · <time datetime="${jourIso(a.date)}">${formatDate.format(a.date)}</time>${maj} · ${a.minutes} min de lecture</p>
 </div>
 </header>
+<div class="wrap lecture-b">
+<aside class="cote-b">
+${sommaire}
+<div class="demo-b"><p><b>Démo gratuite</b><br>45 minutes, dans votre restaurant.</p><a class="btn sm" href="/reserver">Réserver</a></div>
+</aside>
 <div class="corps-b">${photo}
-${a.html}
+${html}${metier ? `\n<p class="suite-b"><a href="${metier.page}"><span>À voir aussi</span>La borne de commande pour ${metier.nom.charAt(0).toLowerCase()}${metier.nom.slice(1)}</a></p>` : ""}
+</div>
 </div>
 </article>
 
@@ -338,6 +397,7 @@ ${autres.map((x) => carte(x, "h3")).join("\n")}
     URL: url,
     OG_TYPE: "article",
     OG_IMAGE: echapper(imageAbsolue(a.image)),
+    CLASSE: metier?.classe ? ` class="${metier.classe}"` : "",
     ROBOTS: "",
     JSONLD: ld.map(jsonLd).join("\n"),
     CONTENU: contenu,

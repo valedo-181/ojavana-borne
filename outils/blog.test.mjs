@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { nettoyerHtml, lireArticles, pageArticle, pageListe, majSitemap, majLien, fluxRss } from "./blog.mjs";
+import { nettoyerHtml, lireArticles, pageArticle, pageListe, majSitemap, majLien, fluxRss, metierDe, avecSommaire } from "./blog.mjs";
 
 const modele = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "modele-blog.html"), "utf8");
 const lire = (...docs) => {
@@ -60,4 +60,15 @@ test("sans article : ni lien, ni sitemap, et noindex ; avec : tout apparaît, pu
   assert.equal(majSitemap(plein, articles), plein);
   assert.equal(majLien(avec, []), pied);
   assert.equal(majSitemap(plein, []), plan);
+});
+
+test("la couleur et le lien suivent le métier, les titres ont une ancre", () => {
+  assert.equal(metierDe("borne-de-commande-pizzeria").classe, "m-pizzeria");
+  assert.equal(metierDe("barquettes-et-emballages"), null);
+  assert.equal(avecSommaire("<h2>A <em>b</em></h2><p>x</p><h2>C</h2>").titres[0].texte, "A b");
+  const { articles } = lire({ ...base, slug: "pizzeria-emporter", html: "<h2>Un</h2><p>x</p><h2>Deux</h2><p>y</p>" });
+  const page = pageArticle(modele, articles[0], articles);
+  assert.match(page, /<body class="m-pizzeria">/);
+  assert.match(page, /href="#s2">Deux/);
+  assert.match(page, /href="\/borne-de-commande-pizzeria"><span>/);
 });
