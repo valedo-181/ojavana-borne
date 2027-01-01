@@ -10,3 +10,5 @@ Site statique (HTML, images, vidéos). Déployé sur Vercel, qui sert `index.htm
 - Ne pas modifier à la main les fichiers générés (`blog/*.html`, `blog/rss.xml`).
 
 Statistiques : script Altiseo sans cookies, avant `</head>` de chaque page publique (et dans le modèle du blog).
+
+Fichiers pour les moteurs et les IA : `llms.txt` (résumé du site, à mettre à jour si les prix ou les pages changent) et `f3fee78d9f6a467da4b4364d00733f39.txt` (preuve de propriété IndexNow, utilisée par Altiseo ; ne pas supprimer).
