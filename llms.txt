@@ -1,0 +1,42 @@
+# KioskPOS
+
+> KioskPOS by O'javana propose des bornes de commande self-service pour fast-foods, snacks, cafés et restaurants, partout en Suisse. Les clients commandent et paient eux-mêmes, en TWINT ou par carte, et la commande part en cuisine sans ressaisie.
+
+- Borne et caisse O'javana : un seul système, une seule carte à gérer, pas de double saisie. La borne fonctionne avec la caisse O'javana.
+- Matériel : écran tactile anti-reflet de 23,8 pouces, sur pied ou sur comptoir, avec terminal de paiement, lecteur de fidélité et ticket numéroté.
+- Paiements : TWINT, Visa, Mastercard et PostFinance.
+- Cuisine : les commandes sortent sur l'imprimante de la cuisine ou s'affichent sur un écran de cuisine (en option).
+- Installation : entre 48 heures et 5 jours, avec programmation de la carte et formation de l'équipe.
+- Support : équipe basée à Boudry (Neuchâtel), en français, allemand, anglais et italien.
+- Prix : abonnement dès CHF 49.– par mois, hors TVA. Le matériel, l'installation et les frais de carte s'ajoutent. Prix à jour : https://www.kioskpos.ch/borne-de-commande-prix
+- Démo : gratuite, 45 minutes dans le restaurant, sans engagement.
+- Restaurants équipés : Pizza'Fun et Bao Boys (Neuchâtel), Big Boss Snack Bar (La Neuveville), Curtis (Courtelary), Krousty et Giga Tacos (Lausanne).
+- Contact : info@kioskpos.ch. Éditeur : MetaPlexus Sàrl, Neuchâtel.
+
+## Pages principales
+
+- [Accueil](https://www.kioskpos.ch/): la borne, son fonctionnement et les questions fréquentes
+- [Prix](https://www.kioskpos.ch/borne-de-commande-prix): les abonnements et ce qui s'ajoute
+- [Réserver une démo](https://www.kioskpos.ch/reserver): formulaire et calendrier en ligne
+
+## La borne par métier
+
+- [Kebab](https://www.kioskpos.ch/borne-de-commande-kebab): borne pour kebabs et snacks
+- [Pizzeria](https://www.kioskpos.ch/borne-de-commande-pizzeria): borne pour pizzerias
+- [Burger et fast-food](https://www.kioskpos.ch/borne-de-commande-burger-fast-food): borne pour burgers et fast-foods
+- [Poulet frit et tacos](https://www.kioskpos.ch/borne-de-commande-poulet-frit-tacos): borne pour poulet frit et tacos
+- [Sushi et restaurant asiatique](https://www.kioskpos.ch/borne-de-commande-sushi-asiatique): borne pour sushi et cuisine asiatique
+- [Boulangerie et tea-room](https://www.kioskpos.ch/borne-de-commande-boulangerie-tea-room): borne pour boulangeries et tea-rooms
+- [Bar et café](https://www.kioskpos.ch/borne-de-commande-bar-cafe): borne pour bars et cafés
+- [Food truck](https://www.kioskpos.ch/borne-de-commande-food-truck): borne pour food trucks
+- [Plage et camping](https://www.kioskpos.ch/borne-de-commande-restaurant-plage-camping): borne pour buvettes de plage et campings
+
+## Autres langues
+
+- [Español](https://www.kioskpos.ch/es): página de inicio en español
+- [Italiano](https://www.kioskpos.ch/it): pagina iniziale in italiano
+- [Türkçe](https://www.kioskpos.ch/tr): Türkçe ana sayfa
+
+## Optional
+
+- [Conseils](https://www.kioskpos.ch/blog): guides pratiques pour les restaurateurs
