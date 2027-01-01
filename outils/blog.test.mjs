@@ -56,6 +56,7 @@ test("sans article : ni lien, ni sitemap, et noindex ; avec : tout apparaît, pu
   assert.doesNotMatch(pageListe(modele, articles), /noindex|\{\{/);
   const avec = majLien(pied, articles), plein = majSitemap(plan, articles);
   assert.match(avec, /href="\/blog"/);
+  assert.match(majLien("<ul><!-- blog:lien ticket --><!-- /blog:lien --></ul>", articles), /<li><a href="\/blog">/);
   assert.match(plein, /blog\/a<\/loc>/);
   assert.equal(majSitemap(plein, articles), plein);
   assert.equal(majLien(avec, []), pied);

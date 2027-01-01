@@ -23,10 +23,10 @@
 //   blog/<slug>.html       une page par article
 //   blog/rss.xml           le flux RSS
 //   sitemap.xml            les adresses du blog, entre <!-- blog:debut --> et <!-- blog:fin -->
-//   pages françaises       le lien « Conseils » du pied de page, entre <!-- blog:lien --> et <!-- /blog:lien -->
+//   pages françaises       les liens « Conseils » (barre du haut, menu, pied de page), entre <!-- blog:lien --> et <!-- /blog:lien -->
 //
 // Tant qu'aucun article n'est publié (les brouillons ne comptent pas), la rubrique reste discrète :
-// pas de lien dans le pied de page, pas d'adresse dans le sitemap, et « noindex » sur la liste.
+// pas de lien sur le site, pas d'adresse dans le sitemap, et « noindex » sur la liste.
 //
 // Vercel lance ce script à chaque mise en ligne (vercel.json → buildCommand) : il suffit donc
 // d'ajouter, de modifier ou de supprimer un fichier JSON pour que le blog se mette à jour.
@@ -44,7 +44,7 @@ const MODELE = join(RACINE, "outils", "modele-blog.html");
 const MARQUE_GENEREE = "Page générée par outils/blog.mjs";
 const IMAGE_DEFAUT = `${SITE}/img/partage-2027.jpg`;
 const SLUG_OK = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const RESERVES = new Set(["index", "rss", "articles", "img"]);
+const RESERVES = new Set(["index", "rss", "articles", "img", "photos"]);
 
 // ---------- petits outils ----------
 
@@ -188,7 +188,10 @@ export function lireArticles(dossier = DOSSIER_ARTICLES) {
       description: description.trim(),
       date,
       maj: maj && maj > date ? maj : null,
-      image: typeof a.image === "string" && a.image.trim() ? adresseSure(a.image, true) : null,
+      // Photo choisie à la main (blog/photos/<slug>.jpg) : elle passe avant celle d'Altiseo.
+      image: existsSync(join(DOSSIER_BLOG, "photos", `${slug}.jpg`))
+        ? `photos/${slug}.jpg`
+        : typeof a.image === "string" && a.image.trim() ? adresseSure(a.image, true) : null,
       imageAlt: typeof a.imageAlt === "string" ? a.imageAlt.trim() : "",
       html,
       minutes: minutesDeLecture(html),
@@ -449,9 +452,14 @@ export function majSitemap(sitemap, articles) {
   return sans.replace("</urlset>", () => `${bloc}\n</urlset>`);
 }
 
-/** Lien « Conseils » du pied de page : présent seulement quand il y a au moins un article publié. */
+const LIENS = {
+  "": '<a href="/blog">Conseils</a>', // pied de page et barre du haut
+  " ticket": '<li><a href="/blog">Conseils<i></i><span>blog</span></a></li>', // menu « ticket » de l'accueil
+};
+
+/** Liens « Conseils » du site : présents seulement quand il y a au moins un article publié. */
 export function majLien(page, articles) {
-  return page.replace(/<!-- blog:lien -->[\s\S]*?<!-- \/blog:lien -->/g, `<!-- blog:lien -->${articles.length ? '<a href="/blog">Conseils</a>' : ""}<!-- /blog:lien -->`);
+  return page.replace(/<!-- blog:lien( ticket)? -->[\s\S]*?<!-- \/blog:lien -->/g, (_, ou = "") => `<!-- blog:lien${ou} -->${articles.length ? LIENS[ou] : ""}<!-- /blog:lien -->`);
 }
 
 // ---------- génération ----------
