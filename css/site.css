@@ -149,3 +149,17 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 @media (max-width:339px){.btn:not(.sm){padding:0 14px;font-size:.9375rem}.bar .btn{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 @media (prefers-reduced-transparency:reduce){.nav{background:#fff}.bar{background:var(--nuit)}.nav,.bar{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Offre Nouvelle Année sur les pages métier (jusqu'au 31 janvier 2027) */
+.offre-h{margin:0 0 22px}
+.offre-h a{font-weight:650;font-size:1.1875rem;line-height:1.35}
+.offre-h b{white-space:nowrap}
+.offre-m{background:var(--c2);color:var(--fonce);padding:80px 0}
+.offre-m .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.offre-m .prix{display:flex;align-items:baseline;gap:14px;margin:18px 0 0;font-weight:650;font-size:1.5rem;white-space:nowrap}
+.offre-m .prix b{font:400 clamp(5rem,10vw,8.5rem)/1.1 var(--titre)}
+.offre-m .fin{font-weight:600;font-size:1.1875rem}
+.offre-m .btn{margin-top:26px;background:var(--fonce);color:#fff}
+.offre-m .btn:hover{background:#fff;color:var(--fonce);box-shadow:none}
+.offre-m .pt{margin-top:22px;font-size:.9375rem;max-width:36em}
+@media (max-width:900px){.offre-m{padding:60px 0}.offre-m .wrap{grid-template-columns:1fr;gap:28px}}
