@@ -4,20 +4,20 @@
 (function () {
   if (!window.HTMLDialogElement) return;
   var T = {
-    fr: { b: 'Me faire rappeler', p: 'Laissez votre numéro : on vous appelle. Gratuit, sans engagement.', prenom: 'Prénom', nom: 'Nom', etab: 'Nom de votre établissement', tel: 'Téléphone', q: 'Quand vous appeler ? (facultatif)',
-      auj: 'Aujourd\'hui', dem: 'Demain', autre: 'Autre jour', choix: 'Choisir', eJour: 'Ce moment n\'est plus disponible. Choisissez-en un autre.',
+    fr: { b: 'Me faire rappeler', p: 'Gratuit, sans engagement.', prenom: 'Prénom', nom: 'Nom', etab: 'Nom de votre établissement', tel: 'Téléphone', q: 'Quand vous appeler ? (facultatif)',
+      auj: 'Aujourd\'hui', eJour: 'Ce moment n\'est plus disponible. Choisissez-en un autre.',
       m: ['Matin', '9h–11h'], s: ['Entre les services', '14h30–17h30'], go: 'Rappelez-moi', n: '* Obligatoire. Votre nom et votre numéro servent uniquement à vous rappeler.', c: 'Confidentialité', x: 'Fermer', ePrenom: 'Indiquez votre prénom.', eNom: 'Indiquez votre nom.', eTel: 'Ce numéro semble incomplet. Vérifiez-le.',
       envoi: 'Envoi…', echec: 'Votre demande n\'est pas partie. Réessayez, ou écrivez-nous à info@kioskpos.ch.', ok: 'C\'est noté.', vite: 'Nous vous appelons dès que possible à ce numéro :', choisi: 'Nous vous appelons au moment choisi :' },
-    es: { b: 'Quiero que me llamen', p: 'Deje su número y le llamamos. Gratis y sin compromiso.', prenom: 'Nombre', nom: 'Apellido', etab: 'Nombre de su establecimiento', tel: 'Teléfono', q: '¿Cuándo le llamamos? (opcional)',
-      auj: 'Hoy', dem: 'Mañana', autre: 'Otro día', choix: 'Elegir', eJour: 'Ese momento ya no está disponible. Elija otro.',
+    es: { b: 'Quiero que me llamen', p: 'Gratis y sin compromiso.', prenom: 'Nombre', nom: 'Apellido', etab: 'Nombre de su establecimiento', tel: 'Teléfono', q: '¿Cuándo le llamamos? (opcional)',
+      auj: 'Hoy', eJour: 'Ese momento ya no está disponible. Elija otro.',
       m: ['Por la mañana', '9–11 h'], s: ['Entre servicios', '14:30–17:30 h'], go: 'Llámenme', n: '* Obligatorio. Su nombre y su número solo se usan para llamarle.', c: 'Privacidad (en francés)', x: 'Cerrar', ePrenom: 'Indique su nombre.', eNom: 'Indique su apellido.', eTel: 'Este número parece incompleto. Revíselo.',
       envoi: 'Enviando…', echec: 'Su solicitud no se ha enviado. Inténtelo de nuevo o escríbanos a info@kioskpos.ch.', ok: 'Anotado.', vite: 'Le llamaremos lo antes posible a este número:', choisi: 'Le llamaremos en el horario elegido:' },
-    it: { b: 'Farsi richiamare', p: 'Lasciate il vostro numero: vi chiamiamo. Gratis e senza impegno.', prenom: 'Nome', nom: 'Cognome', etab: 'Nome del vostro locale', tel: 'Telefono', q: 'Quando chiamarvi? (facoltativo)',
-      auj: 'Oggi', dem: 'Domani', autre: 'Altro giorno', choix: 'Scegli', eJour: 'Questo momento non è più disponibile. Sceglietene un altro.',
+    it: { b: 'Farsi richiamare', p: 'Gratis e senza impegno.', prenom: 'Nome', nom: 'Cognome', etab: 'Nome del vostro locale', tel: 'Telefono', q: 'Quando chiamarvi? (facoltativo)',
+      auj: 'Oggi', eJour: 'Questo momento non è più disponibile. Sceglietene un altro.',
       m: ['Mattina', '9–11'], s: ['Tra un servizio e l\'altro', '14.30–17.30'], go: 'Richiamatemi', n: '* Obbligatorio. Il vostro nome e il vostro numero servono solo a richiamarvi.', c: 'Privacy (in francese)', x: 'Chiudi', ePrenom: 'Indicate il vostro nome.', eNom: 'Indicate il vostro cognome.', eTel: 'Questo numero sembra incompleto. Controllatelo.',
       envoi: 'Invio…', echec: 'La vostra richiesta non è partita. Riprovate o scriveteci a info@kioskpos.ch.', ok: 'Ricevuto.', vite: 'Vi chiamiamo appena possibile a questo numero:', choisi: 'Vi chiamiamo nella fascia oraria scelta:' },
-    tr: { b: 'Beni arayın', p: 'Numaranızı bırakın, sizi arayalım. Ücretsiz, hiçbir yükümlülük yok.', prenom: 'Ad', nom: 'Soyad', etab: 'İşletmenizin adı', tel: 'Telefon', q: 'Sizi ne zaman arayalım? (isteğe bağlı)',
-      auj: 'Bugün', dem: 'Yarın', autre: 'Başka gün', choix: 'Seçin', eJour: 'Bu saat artık uygun değil. Başka bir saat seçin.',
+    tr: { b: 'Beni arayın', p: 'Ücretsiz, hiçbir yükümlülük yok.', prenom: 'Ad', nom: 'Soyad', etab: 'İşletmenizin adı', tel: 'Telefon', q: 'Sizi ne zaman arayalım? (isteğe bağlı)',
+      auj: 'Bugün', eJour: 'Bu saat artık uygun değil. Başka bir saat seçin.',
       m: ['Sabah', '9.00–11.00'], s: ['Servisler arasında', '14.30–17.30'], go: 'Beni arayın', n: '* Zorunlu. Adınız ve numaranız yalnızca sizi aramak için kullanılır.', c: 'Gizlilik (Fransızca)', x: 'Kapat', ePrenom: 'Adınızı yazın.', eNom: 'Soyadınızı yazın.', eTel: 'Bu numara eksik görünüyor. Kontrol edin.',
       envoi: 'Gönderiliyor…', echec: 'Talebiniz gönderilemedi. Tekrar deneyin veya info@kioskpos.ch adresine yazın.', ok: 'Not aldık.', vite: 'Sizi en kısa sürede bu numaradan arayacağız:', choisi: 'Sizi seçtiğiniz saatlerde arayacağız:' }
   };
@@ -74,21 +74,17 @@
     [['prenom', 'nom'], ['nom', 'phone'], ['phone', 'etablissement']].forEach(function (x) {
       E[x[0]].addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (verifier(x[0])) E[x[1]].focus(); } });
     });
-    /* Le jour d'abord, puis le moment. Deux jours en un clic (les prochains jours ouverts), les autres dans la liste du téléphone. */
+    /* Le jour d'abord, puis le moment : aujourd'hui s'il est encore temps, et les jours ouverts suivants par leur nom (3 cases). */
     function ecrire(d, o) { o.timeZone = 'UTC'; var x = new Intl.DateTimeFormat(lg === 'fr' || lg === 'it' ? lg + '-CH' : lg, o).format(new Date(d + 'T00:00:00Z')); return lg === 'fr' ? x.replace(/(^| )1 /, '$11er ') : x; }
     function majuscule(x) { return x.charAt(0).toLocaleUpperCase(lg) + x.slice(1); }
     function complet(d) { return ecrire(d, { weekday: 'long', day: 'numeric', month: 'long' }); }
-    function deux(d, auj) {
-      var ecart = Math.round((new Date(d) - new Date(auj)) / 864e5), court = { day: 'numeric', month: 'short' };
-      if (ecart < 2) court.weekday = 'short';
-      return '<b>' + (ecart === 0 ? t.auj : ecart === 1 ? t.dem : majuscule(ecrire(d, { weekday: 'long' }))) + '</b>' + ecrire(d, court);
-    }
+    function deux(d, auj) { return '<b>' + (d === auj ? t.auj : majuscule(ecrire(d, { weekday: 'long' }))) + '</b>' + ecrire(d, { day: 'numeric', month: 'short' }); }
     // Sans réponse du serveur : lundi à samedi, heure suisse ; le serveur refuse ensuite un jour férié.
     function secours() {
       var z = {}, l = [];
       new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (p) { z[p.type] = p.value; });
       var auj = z.year + '-' + z.month + '-' + z.day, min = z.hour * 60 + +z.minute;
-      for (var i = 0; i < 21; i++) {
+      for (var i = 0; i < 8; i++) {
         var x = new Date(auj + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + i);
         var m = i || min <= 630 ? ['matin', 'entre-services'] : min <= 1020 ? ['entre-services'] : [];
         if (x.getUTCDay() && m.length) l.push({ d: x.toISOString().slice(0, 10), m: m });
@@ -96,19 +92,16 @@
       return { today: auj, jours: l };
     }
     function montrer() {
-      var l = jours.jours, auj = jours.today, trouve = l.filter(function (x) { return x.d === jour; })[0];
+      var l = jours.jours.slice(0, 3), auj = jours.today, trouve = l.filter(function (x) { return x.d === jour; })[0];
       if (!trouve) jour = '';
       if (!trouve || trouve.m.indexOf(quand) < 0) quand = '';
-      var loin = l.slice(2), autre = loin.indexOf(trouve) >= 0;
-      $('.j').innerHTML = l.slice(0, 2).map(function (x) { return '<button type="button" data-j="' + x.d + '" aria-pressed="' + (x.d === jour) + '">' + deux(x.d, auj) + '</button>'; }).join('') +
-        (loin.length ? '<label class="a' + (autre ? ' oui' : '') + '"><span aria-hidden="true">' + (autre ? deux(jour, auj) : '<b>' + t.autre + '</b>' + t.choix) + '</span><select aria-label="' + t.autre + '"><option value="">' + t.autre + '</option>' +
-          loin.map(function (x) { return '<option value="' + x.d + '"' + (x.d === jour ? ' selected' : '') + '>' + majuscule(complet(x.d)) + '</option>'; }).join('') + '</select></label>' : '');
+      $('.j').innerHTML = l.map(function (x) { return '<button type="button" data-j="' + x.d + '" aria-pressed="' + (x.d === jour) + '">' + deux(x.d, auj) + '</button>'; }).join('');
       $('.m').hidden = !jour;
       f.querySelectorAll('[data-q]').forEach(function (x) { x.hidden = !trouve || trouve.m.indexOf(x.dataset.q) < 0; x.setAttribute('aria-pressed', String(x.dataset.q === quand)); });
     }
-    function choisir(d, cible) {
-      jour = d; $('#rp-er').textContent = ''; montrer();
-      var x = $(cible) || $('.j select'); if (x) x.focus({ preventScroll: true });
+    function choisir(d) {
+      jour = jour === d ? '' : d; $('#rp-er').textContent = ''; montrer();
+      $('[data-j="' + d + '"]').focus({ preventScroll: true });
       if (jour) $('form .go').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     }
     charger = function (force) {
@@ -117,13 +110,11 @@
       setTimeout(suite, 3000);
       fetch('/api/rappelez-moi').then(function (r) { return r.ok ? r.json() : null; }).then(suite, function () { suite(); });
     };
-    f.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') choisir(e.target.value, '.j select'); });
     // Clic à côté de la fenêtre, croix ou « Fermer »
     f.addEventListener('click', function (e) {
       var q = e.target.closest('[data-q]'), j = e.target.closest('[data-j]');
       if (q) { quand = quand === q.dataset.q ? '' : q.dataset.q; montrer(); return; }
-      if (j) { choisir(jour === j.dataset.j ? '' : j.dataset.j, '[data-j="' + j.dataset.j + '"]'); return; }
-      if (e.target.closest('.a')) return;
+      if (j) { choisir(j.dataset.j); return; }
       var r = f.getBoundingClientRect();
       if (e.target.closest('[data-x]') || (e.target === f && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))) f.close();
     });
