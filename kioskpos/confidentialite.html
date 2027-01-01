@@ -8,54 +8,43 @@
 <link rel="icon" href="/kioskpos/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
-<meta name="theme-color" content="#211634">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<meta name="theme-color" content="#0c0d0e">
 <style>
-:root{--ink:#211634;--mute:#4a3d63;--violet:#7556FF;--link:#5a3fd9;--day:#FFEEBD;--line:#ecd9a0;--plum:#211634;--butter:#FFEEBD}
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113}
+@font-face{font-family:Anton;src:url(/fonts/anton.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Anton;src:url(/fonts/anton-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113}
+:root{--ink:#17181a;--mute:#55575b;--link:#17181a;--day:#fff;--line:#d9dadc;--plum:#0c0d0e;--butter:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--day);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--day);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .top{background:var(--plum)}
 header,main,footer .in{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--butter)}
-.logo i{position:relative;width:34px;height:34px;border-radius:10px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font:normal 800 20px "Bricolage Grotesque",sans-serif}
-.logo i::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--butter)}
-.logo b{font:400 19px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}.logo b span{font-weight:800;color:#A895FF}
+.logo{text-decoration:none;color:#fff;font-stretch:125%;font-weight:750;font-size:1.125rem}
 header a.back{color:var(--butter);font-weight:600;text-decoration:none}
-header a.back:hover{color:#A895FF}
+header a.back:hover{color:#fff}
 main{padding-block:48px 72px}
-h1{font:800 clamp(2rem,6vw,2.8rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0 0 12px}
-h2{font:800 1.3rem/1.2 "Bricolage Grotesque",sans-serif;margin:40px 0 10px}
-p,li{color:#2e2146}
+h1{font:400 clamp(2.25rem,6vw,3.25rem)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+h2{font:650 1.25rem/1.3 Archivo,sans-serif;font-stretch:112%;margin:40px 0 10px}
+p,li{color:#33353a}
 .meta{color:var(--mute);font-size:.92rem}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:16px 0}
 dt{font-weight:600}
 dd{margin:0}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{color:var(--ink)}
-footer{background:var(--plum);color:#cfc3e6;font-size:.9rem}
+footer{background:var(--plum);color:#a9acb1;font-size:.9rem}
 footer .in{padding-block:28px 40px;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--butter)}
-footer a:hover{color:#A895FF}
+footer a:hover{text-decoration:none}
 @media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
-.logo i{animation:kpop .7s cubic-bezier(.2,1.4,.4,1) both}
-.logo i::after{animation:ktap 3.2s ease-in-out 1s infinite}
-.logo i::before{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:kring 3.2s ease-out 1s infinite;box-sizing:border-box}
-.logo:hover i{animation:kwiggle .5s ease-in-out}
-@keyframes kpop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
-@keyframes ktap{0%,70%,100%{transform:scale(1)}78%{transform:scale(.55)}86%{transform:scale(1.35)}}
-@keyframes kring{0%,76%{opacity:0;transform:scale(1)}80%{opacity:.9}100%{opacity:0;transform:scale(3.2)}}
-@keyframes kwiggle{0%,100%{transform:none}30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
-@media (prefers-reduced-motion:reduce){.logo i,.logo i::after,.logo i::before{animation:none}}
 </style>
 <script src="/js/meta-pixel.js" defer></script>
 <script src="/js/google-tag.js" defer></script>
 <script src="/js/tiktok-pixel.js" defer></script>
 </head>
 <body>
-<div class="top"><header><a class="logo" href="/" aria-label="KioskPOS, accueil"><i>K</i><b>Kiosk<span>POS</span></b></a><a class="back" href="/">← Retour au site</a></header></div>
+<div class="top"><header><a class="logo" href="/" aria-label="KioskPOS, accueil">KioskPOS</a><a class="back" href="/">← Retour au site</a></header></div>
 <main>
 <h1>Politique de confidentialité</h1>
 <p class="meta">Dernière mise à jour : 22 décembre 2026</p>
