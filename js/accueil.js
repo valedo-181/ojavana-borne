@@ -32,10 +32,24 @@
     // Même largeur d'image que celle choisie par le navigateur au départ (versions de outils/images.py)
     var large = null, src = function (f) {
       if (large === null) large = (/-(\d+)\.webp$/.exec(dessous.currentSrc) || [, ''])[1];
-      return large ? '/img/l/ecran-' + f.img + '-' + large + '.webp' : '/img/ecran-' + f.img + '.webp';
+      return f.nette || (large ? '/img/l/ecran-' + f.img + '-' + large + '.webp' : '/img/ecran-' + f.img + '.webp');
     };
+    // Sur téléphone la borne est agrandie plus bas dans la page : sa version nette est chargée dès qu'elle quitte le premier panneau
+    var tailles = dessus.getAttribute('srcset');
+    function affiner() {
+      var f = F[i], g;
+      if (!tailles || f.nette !== undefined) return;
+      f.nette = ''; g = new Image();
+      g.sizes = '(max-width:860px) 26vh, min(42vh,474px)';
+      g.srcset = tailles.replace(/ecran-[a-z]+/g, 'ecran-' + f.img);
+      g.decode().then(function () {
+        f.nette = g.currentSrc;
+        if (F[i] !== f) return;
+        mettre(dessus, f); if (!enCours) mettre(dessous, f);
+      }, function () { f.nette = undefined; });
+    }
     function mettre(el, f) { el.src = src(f); el.removeAttribute('srcset'); }
-    var i = 0, auto = !calme, minuterie, base = 0, cran = 0;
+    var i = 0, enCours = false, auto = !calme, minuterie, base = 0, cran = 0;
     // Les écrans suivants sont chargés après la page
     function charger() { F.forEach(function (f) { new Image().src = src(f); }); }
     if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
@@ -59,7 +73,7 @@
       pts.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === n)); });
       chez.textContent = f.chez;
       mettre(dessous, F[v]); mettre(dessus, f);
-      if (!calme && dessus.animate) dessus.animate([{ clipPath: 'inset(25.5% 0 74.5% 0)' }, { clipPath: 'inset(0 0 74.5% 0)' }], { duration: 800, easing: 'cubic-bezier(.7,0,.2,1)' }).onfinish = function () { mettre(dessous, F[i]); };
+      if (!calme && dessus.animate) enCours = true, dessus.animate([{ clipPath: 'inset(25.5% 0 74.5% 0)' }, { clipPath: 'inset(0 0 74.5% 0)' }], { duration: 800, easing: 'cubic-bezier(.7,0,.2,1)' }).onfinish = function () { enCours = false; mettre(dessous, F[i]); };
       armer();
     }
     function armer() {
@@ -73,6 +87,7 @@
     suivre(function () {
       var h = innerHeight, w = document.documentElement.clientWidth, t = Math.max(0, Math.min(2, (scrollY - retenue()) / p1.offsetHeight));
       if (scrollY > ouv.offsetHeight) return;
+      if (t > 0) affiner();
       var C = w <= 860 ? [[0, 0, 1, 5], [w * .27, h * .05, 1, -5], [0, liste.offsetTop + liste.offsetHeight + 18 - kio.offsetTop + .18 * kio.offsetHeight, 1.4, 0]]
         : [[w * -.012, 0, 1, 5], [w * .095, h * .02, 1.04, -5], [w * .01, h * .45, 1.66, 0]];
       var k = Math.min(1, t | 0), a = C[k], b = C[k + 1], e = t - k; e = e * e * (3 - 2 * e);

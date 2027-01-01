@@ -8,7 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 IGNORER = ('partage-', 'pay-', 'hero-krousty', 'interface', 'borne-seule')  # aperçus de lien, logos, anciennes pages
 def largeurs(f, w):
     n = os.path.basename(f)
-    if n.startswith('ecran-'): return [400, 500]
+    if n.startswith('ecran-'): return [260, 400, 500]
     if n.startswith('metier-'): return [240, 380]
     return ([240] if n.startswith('produit-curtis') else []) + [x for x in (480, 720, 960, 1280) if x < w * .9] + [w]
 for f in sorted(glob.glob('img/*.*') + glob.glob('blog/img/*.*') + glob.glob('blog/photos/*.jpg') + glob.glob('blog/photos/sujets/*.jpg') + ['video/film-poster.jpg']):
