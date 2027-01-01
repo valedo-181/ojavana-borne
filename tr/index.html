@@ -27,13 +27,13 @@
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
 <meta name="theme-color" content="#f6ecde">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-2.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/pied.css">
 <link rel="stylesheet" href="/css/rappel.css">
 <link rel="stylesheet" href="/css/accueil.css">
-<link rel="preload" as="image" href="/img/ecran-curtis.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/ecran-curtis.webp" imagesizes="(max-width:860px) 26vh, min(42vh,474px)" type="image/webp" fetchpriority="high">
 <title>İsviçre'de restoranlar için sipariş kiosku | KioskPOS</title>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kullanımı zor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Müşterileriniz akıllı telefondaki gibi büyük görseller ve birkaç dokunuşla seçim yapar. Ekibiniz için arayüz, O'javana kasa ile aynı mantıkta çalışır."}}, {"@type": "Question", "name": "Restoranıma uygun mu?", "acceptedAnswer": {"@type": "Answer", "text": "Kiosk; yoğun saatleri olan fast food, büfe, kebapçı, burgerci, pizzacı ve kafeler için tasarlandı. Ayaklı veya tezgâh üstü modeli var. Demo, mekânınıza uyup uymadığını görmek içindir."}}, {"@type": "Question", "name": "Siparişler mutfağa nasıl ulaşır?", "acceptedAnswer": {"@type": "Answer", "text": "Müşteri öder ödemez doğrudan. Mutfak ekranında (isteğe bağlı) görünür veya mutfak yazıcısından çıkar; yeniden girilmez."}}, {"@type": "Question", "name": "Sipariş kiosku TWINT kabul ediyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kiosk, ekranın yanındaki ödeme terminalinde TWINT, Visa, Mastercard ve PostFinance kabul eder."}}, {"@type": "Question", "name": "Bir restoran için sipariş kiosku ne kadar?", "acceptedAnswer": {"@type": "Answer", "text": "Abonelik aylık CHF 49.–'dan başlar, KDV hariç: kasa ve kiosk yazılımı, bakım ve destek dahildir. Donanım, kurulum ve kart komisyonları ayrıca eklenir. Bağlayıcı olmayan yazılı bir teklif alırsınız."}}, {"@type": "Question", "name": "Kasa sistemimle uyumlu mu?", "acceptedAnswer": {"@type": "Answer", "text": "Kiosk, O'javana kasa ile çalışır. Tek sistem, tek menü ve sıfır çift giriş bu sayede mümkün olur. Başka bir kasanız varsa O'javana'ya nasıl geçeceğinizi demoda gösteririz."}}, {"@type": "Question", "name": "Kurulum ne kadar sürer?", "acceptedAnswer": {"@type": "Answer", "text": "48 saat ile 5 gün arasında. Menünüzü programlar, kiosku kurar ve ekibinizi eğitiriz."}}, {"@type": "Question", "name": "Bir fast food'a neden sipariş kiosku kurmalı?", "acceptedAnswer": {"@type": "Answer", "text": "Yoğun saatte tezgâha personel eklemeden daha çok müşteriye hizmet vermek için. Müşteriler aynı anda sipariş verir, kiosk her siparişte bir ekstra önerir, mutfak da giriş hatası olmayan net siparişler alır."}}, {"@type": "Question", "name": "İsviçre'nin her yerinde hizmet veriyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kiosku İsviçre genelinde kurar ve takip ederiz; destek Fransızca, Almanca, İngilizce ve İtalyancadır. Yerinde demo İsviçre'nin her yerinde çevrimiçi ayarlanır: restoranınızın adresini yazın, önerilen saatler yol süresine göre hesaplanır. Ticino ve en uzak vadiler için info@kioskpos.ch adresine yazın, demoyu birlikte ayarlayalım."}}], "inLanguage": "tr"}, {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "KioskPOS", "description": "KioskPOS, İsviçre genelindeki fast food, büfe ve kafeler için tasarlanmış sipariş kioskudur. Müşterileriniz siparişini kendisi verir, TWINT veya kartla öder; sipariş doğrudan mutfağa gider.", "url": "https://www.kioskpos.ch/tr", "email": "info@kioskpos.ch", "image": "https://www.kioskpos.ch/img/hero-krousty.jpg", "parentOrganization": {"@type": "Organization", "name": "MetaPlexus Sàrl"}, "address": {"@type": "PostalAddress", "streetAddress": "Rue des Saars 115", "postalCode": "2000", "addressLocality": "Neuchâtel", "addressRegion": "NE", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "İsviçre"}, "priceRange": "CHF"}]</script>
 <script src="/js/cookies.js"></script>
@@ -83,7 +83,7 @@
 <main>
 <!-- 1. OUVERTURE : trois panneaux, la borne voyage de l'un à l'autre (js/accueil.js) -->
 <div class="ouv" id="top">
-<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""></div></div></div></div>
+<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"></div></div></div></div>
 <div class="pans">
 <section class="pan p1">
 <div class="mot" aria-hidden="true"><svg class="" viewBox="0 0 220 120" preserveAspectRatio="none"><text>KEBAP</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>BURGER</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>PİZZA</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>TACOS</text></svg></div>
@@ -111,11 +111,11 @@
 <button class="m-pause" type="button" aria-pressed="false" aria-label="Kaymayı duraklat" hidden><i></i></button>
 </div>
 <div class="m-vue"><div class="m-piste"><ul>
-<li><a href="/tr/siparis-kiosku-kebapci" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Kebapçı</span></a></li>
-<li><a href="/tr/siparis-kiosku-pizzaci" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Pizzacı</span></a></li>
-<li><a href="/tr/siparis-kiosku-burger-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Burger</span></a></li>
-<li><a href="/tr/siparis-kiosku-susi-asya" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Suşi</span></a></li>
-<li><a href="/tr/siparis-kiosku-tavuk-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Tacos</span></a></li>
+<li><a href="/tr/siparis-kiosku-kebapci" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Kebapçı</span></a></li>
+<li><a href="/tr/siparis-kiosku-pizzaci" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Pizzacı</span></a></li>
+<li><a href="/tr/siparis-kiosku-burger-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Burger</span></a></li>
+<li><a href="/tr/siparis-kiosku-susi-asya" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Suşi</span></a></li>
+<li><a href="/tr/siparis-kiosku-tavuk-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Tacos</span></a></li>
 </ul></div></div>
 </section>
 
@@ -127,7 +127,7 @@
 <p class="prix"><span>CHF</span> <b>1'999.–</b></p>
 <p class="fin">Zaten bir kasanız mı var? Kurulum ücretsiz.</p><p class="fin">31 Ocak 2027'ye kadar.</p>
 <a class="btn" href="#demo">Ücretsiz demo randevusu al</a>
-</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Ayaklı 23,8 inç sipariş kiosku" loading="lazy"></div>
+</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Ayaklı 23,8 inç sipariş kiosku" loading="lazy" sizes="(max-width:900px) 285px, 393px"></div>
 </section>
 
 <!-- 2. LA BORNE ET LE FILM -->
@@ -135,7 +135,7 @@
 <div class="wrap">
 <h2>Tezgâhta tek bir cihaz.</h2>
 <div class="deux"><p>Yansımasız ekran, ayaklı veya tezgâh üstü. Yanında ödeme terminali, ekranın altında sadakat kartı okuyucusu, sipariş numaralı fiş.</p><p>Kiosk, O'javana kasanın bir parçasıdır. Tek muhatap, yönetilecek tek menü, çift giriş yok.</p></div>
-<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy"><span>Filmi izle (1 dk)</span></button>
+<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy" sizes="(max-width:860px) 120vw, (max-width:1352px) 92vw, 1240px"><span>Filmi izle (1 dk)</span></button>
 </div>
 </section>
 
@@ -158,7 +158,7 @@
 <!-- 4. CINQ GESTES -->
 <section class="nuit dark" id="fonctionnement">
 <div class="wrap">
-<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Ayaklı 23,8 inç sipariş kiosku" loading="lazy">
+<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Ayaklı 23,8 inç sipariş kiosku" loading="lazy" sizes="(max-width:860px) 336px, 495px">
 <div class="d">
 <h2>Sipariş kiosku nasıl çalışır: beş adımda.</h2>
 <ol>
@@ -215,10 +215,10 @@
 </div>
 <div class="pay">
 <span>Kioskta geçerli ödeme yöntemleri</span>
-<img src="/img/pay-twint.png" alt="TWINT" loading="lazy">
-<img src="/img/pay-visa.png" alt="Visa" loading="lazy">
-<img src="/img/pay-mastercard.png" alt="Mastercard" loading="lazy">
-<img src="/img/pay-postfinance.png" alt="PostFinance" loading="lazy">
+<img src="/img/pay-twint.webp" alt="TWINT" loading="lazy">
+<img src="/img/pay-visa.webp" alt="Visa" loading="lazy">
+<img src="/img/pay-mastercard.webp" alt="Mastercard" loading="lazy">
+<img src="/img/pay-postfinance.webp" alt="PostFinance" loading="lazy">
 </div>
 </div>
 </section>
@@ -241,12 +241,12 @@
 <button type="button" data-ville="Lausanne" aria-pressed="false">Lozan</button>
 </div>
 <div class="gallery" id="gallery" tabindex="0" aria-label="İşletmeler, yatay kaydırın">
-<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Neuchâtel'deki Pizza'Fun'da sipariş kiosku" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Neuchâtel'deki Asya restoranı Bao Boys'ta iki sipariş kiosku" loading="lazy" style="object-position:50% 50%"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="La Neuveville'deki Big Boss Snack Bar'da sipariş kiosku" loading="lazy"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
-<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Courtelary'deki Curtis'te sipariş kiosku" loading="lazy"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Lozan'daki Krousty'de iki sipariş kiosku" loading="lazy" style="object-position:0% 50%"><figcaption>Krousty<span>Lozan</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Lozan'daki Giga Tacos'ta sipariş kiosku" loading="lazy"><figcaption>Giga Tacos<span>Lozan</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Neuchâtel'deki Pizza'Fun'da sipariş kiosku" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Neuchâtel'deki Asya restoranı Bao Boys'ta iki sipariş kiosku" loading="lazy" style="object-position:50% 50%" sizes="(max-width:560px) 75vw, 397px"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="La Neuveville'deki Big Boss Snack Bar'da sipariş kiosku" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
+<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Courtelary'deki Curtis'te sipariş kiosku" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Lozan'daki Krousty'de iki sipariş kiosku" loading="lazy" style="object-position:0% 50%" sizes="(max-width:560px) 167vw, 884px"><figcaption>Krousty<span>Lozan</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Lozan'daki Giga Tacos'ta sipariş kiosku" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Giga Tacos<span>Lozan</span></figcaption></figure>
 </div>
 </div>
 </section>

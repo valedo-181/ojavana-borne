@@ -27,13 +27,13 @@
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
 <meta name="theme-color" content="#f6ecde">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-2.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/pied.css">
 <link rel="stylesheet" href="/css/rappel.css">
 <link rel="stylesheet" href="/css/accueil.css">
-<link rel="preload" as="image" href="/img/ecran-curtis.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/ecran-curtis.webp" imagesizes="(max-width:860px) 26vh, min(42vh,474px)" type="image/webp" fetchpriority="high">
 <title>Totem per ordinare per ristoranti in Svizzera | KioskPOS</title>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "È complicato da usare?", "acceptedAnswer": {"@type": "Answer", "text": "No. I vostri clienti scelgono con immagini grandi e pochi tocchi, come su uno smartphone. E per il vostro team l'interfaccia segue la stessa logica della cassa O'javana."}}, {"@type": "Question", "name": "È adatto al mio ristorante?", "acceptedAnswer": {"@type": "Answer", "text": "Il totem è pensato per fast food, snack bar, kebab, hamburgerie, pizzerie e caffè che hanno ore di punta. Esiste su piedistallo o da bancone. La demo serve proprio a verificare che sia adatto al vostro spazio."}}, {"@type": "Question", "name": "Come arrivano gli ordini in cucina?", "acceptedAnswer": {"@type": "Answer", "text": "Direttamente, appena il cliente ha pagato. Appaiono su uno schermo in cucina (opzionale) o escono dalla stampante della cucina, senza ribatterli."}}, {"@type": "Question", "name": "Il totem accetta TWINT?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Il totem accetta TWINT, Visa, Mastercard e PostFinance, sul terminale di pagamento fissato accanto allo schermo."}}, {"@type": "Question", "name": "Quanto costa un totem per ordinare per un ristorante?", "acceptedAnswer": {"@type": "Answer", "text": "L'abbonamento parte da CHF 49.– al mese, IVA esclusa: software della cassa e del totem, manutenzione e assistenza. Si aggiungono il materiale, l'installazione e le commissioni sulle carte. Ricevete un'offerta scritta, senza impegno."}}, {"@type": "Question", "name": "È compatibile con il mio sistema di cassa?", "acceptedAnswer": {"@type": "Answer", "text": "Il totem funziona con la cassa O'javana. È questo che permette un solo sistema, un solo menu e zero doppi inserimenti. Se avete un'altra cassa, durante la demo vi mostriamo come passare a O'javana."}}, {"@type": "Question", "name": "Quanto tempo serve per l'installazione?", "acceptedAnswer": {"@type": "Answer", "text": "Tra 48 ore e 5 giorni. Programmiamo il vostro menu, installiamo il totem e formiamo il vostro team."}}, {"@type": "Question", "name": "Perché installare un totem per ordinare in un fast food?", "acceptedAnswer": {"@type": "Answer", "text": "Per servire più clienti nell'ora di punta senza aggiungere personale al bancone. I clienti ordinano in parallelo, il totem propone un extra a ogni ordine e la cucina riceve ordini chiari, senza errori di battitura."}}, {"@type": "Question", "name": "Lavorate in tutta la Svizzera?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Installiamo e seguiamo il totem in tutta la Svizzera, con assistenza in francese, tedesco, inglese e italiano. La demo da voi si prenota online in tutta la Svizzera: indicate l'indirizzo del vostro ristorante e gli orari proposti terranno conto del tragitto. Per il Ticino e le valli più lontane, scriveteci a info@kioskpos.ch: organizziamo la demo insieme a voi."}}], "inLanguage": "it"}, {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "KioskPOS", "description": "KioskPOS è il totem per ordinare pensato per fast food, snack bar e caffè di tutta la Svizzera. I vostri clienti ordinano e pagano da soli, con TWINT o carta, e l'ordine va dritto in cucina.", "url": "https://www.kioskpos.ch/it", "email": "info@kioskpos.ch", "image": "https://www.kioskpos.ch/img/hero-krousty.jpg", "parentOrganization": {"@type": "Organization", "name": "MetaPlexus Sàrl"}, "address": {"@type": "PostalAddress", "streetAddress": "Rue des Saars 115", "postalCode": "2000", "addressLocality": "Neuchâtel", "addressRegion": "NE", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Svizzera"}, "priceRange": "CHF"}]</script>
 <script src="/js/cookies.js"></script>
@@ -83,7 +83,7 @@
 <main>
 <!-- 1. OUVERTURE : trois panneaux, la borne voyage de l'un à l'autre (js/accueil.js) -->
 <div class="ouv" id="top">
-<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""></div></div></div></div>
+<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"></div></div></div></div>
 <div class="pans">
 <section class="pan p1">
 <div class="mot" aria-hidden="true"><svg class="" viewBox="0 0 220 120" preserveAspectRatio="none"><text>KEBAB</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>BURGER</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>PIZZA</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>TACOS</text></svg></div>
@@ -111,11 +111,11 @@
 <button class="m-pause" type="button" aria-pressed="false" aria-label="Mettere in pausa lo scorrimento" hidden><i></i></button>
 </div>
 <div class="m-vue"><div class="m-piste"><ul>
-<li><a href="/it/totem-ordinare-kebab" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Kebab</span></a></li>
-<li><a href="/it/totem-ordinare-pizzeria" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Pizzeria</span></a></li>
-<li><a href="/it/totem-ordinare-hamburgeria-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Burger</span></a></li>
-<li><a href="/it/totem-ordinare-sushi-asiatico" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Sushi</span></a></li>
-<li><a href="/it/totem-ordinare-pollo-fritto-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Tacos</span></a></li>
+<li><a href="/it/totem-ordinare-kebab" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Kebab</span></a></li>
+<li><a href="/it/totem-ordinare-pizzeria" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Pizzeria</span></a></li>
+<li><a href="/it/totem-ordinare-hamburgeria-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Burger</span></a></li>
+<li><a href="/it/totem-ordinare-sushi-asiatico" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Sushi</span></a></li>
+<li><a href="/it/totem-ordinare-pollo-fritto-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Tacos</span></a></li>
 </ul></div></div>
 </section>
 
@@ -127,7 +127,7 @@
 <p class="prix"><span>CHF</span> <b>1'999.–</b></p>
 <p class="fin">Avete già una cassa? L'installazione è gratuita.</p><p class="fin">Fino al 31 gennaio 2027.</p>
 <a class="btn" href="#demo">Prenoto la mia demo gratuita</a>
-</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Totem per ordinare da 23,8 pollici su piedistallo" loading="lazy"></div>
+</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Totem per ordinare da 23,8 pollici su piedistallo" loading="lazy" sizes="(max-width:900px) 285px, 393px"></div>
 </section>
 
 <!-- 2. LA BORNE ET LE FILM -->
@@ -135,7 +135,7 @@
 <div class="wrap">
 <h2>Un solo oggetto al bancone.</h2>
 <div class="deux"><p>Uno schermo antiriflesso, su piedistallo o sul bancone. Il terminale di pagamento di lato, il lettore fedeltà sotto lo schermo, lo scontrino con il numero d'ordine.</p><p>Il totem fa parte della cassa O'javana. Un solo interlocutore, un solo menu da gestire, nessun doppio inserimento.</p></div>
-<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy"><span>Guarda il film (1 min)</span></button>
+<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy" sizes="(max-width:860px) 120vw, (max-width:1352px) 92vw, 1240px"><span>Guarda il film (1 min)</span></button>
 </div>
 </section>
 
@@ -158,7 +158,7 @@
 <!-- 4. CINQ GESTES -->
 <section class="nuit dark" id="fonctionnement">
 <div class="wrap">
-<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Totem per ordinare da 23,8 pollici su piedistallo" loading="lazy">
+<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Totem per ordinare da 23,8 pollici su piedistallo" loading="lazy" sizes="(max-width:860px) 336px, 495px">
 <div class="d">
 <h2>Come funziona il totem per ordinare, in cinque gesti.</h2>
 <ol>
@@ -215,10 +215,10 @@
 </div>
 <div class="pay">
 <span>Pagamenti accettati sul totem</span>
-<img src="/img/pay-twint.png" alt="TWINT" loading="lazy">
-<img src="/img/pay-visa.png" alt="Visa" loading="lazy">
-<img src="/img/pay-mastercard.png" alt="Mastercard" loading="lazy">
-<img src="/img/pay-postfinance.png" alt="PostFinance" loading="lazy">
+<img src="/img/pay-twint.webp" alt="TWINT" loading="lazy">
+<img src="/img/pay-visa.webp" alt="Visa" loading="lazy">
+<img src="/img/pay-mastercard.webp" alt="Mastercard" loading="lazy">
+<img src="/img/pay-postfinance.webp" alt="PostFinance" loading="lazy">
 </div>
 </div>
 </section>
@@ -241,12 +241,12 @@
 <button type="button" data-ville="Lausanne" aria-pressed="false">Losanna</button>
 </div>
 <div class="gallery" id="gallery" tabindex="0" aria-label="Installazioni, scorrere in orizzontale">
-<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Totem per ordinare da Pizza'Fun a Neuchâtel" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Due totem per ordinare da Bao Boys, ristorante asiatico a Neuchâtel" loading="lazy" style="object-position:50% 50%"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="Totem per ordinare da Big Boss Snack Bar a La Neuveville" loading="lazy"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
-<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Totem per ordinare da Curtis a Courtelary" loading="lazy"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Due totem per ordinare da Krousty a Losanna" loading="lazy" style="object-position:0% 50%"><figcaption>Krousty<span>Losanna</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Totem per ordinare da Giga Tacos a Losanna" loading="lazy"><figcaption>Giga Tacos<span>Losanna</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Totem per ordinare da Pizza'Fun a Neuchâtel" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Due totem per ordinare da Bao Boys, ristorante asiatico a Neuchâtel" loading="lazy" style="object-position:50% 50%" sizes="(max-width:560px) 75vw, 397px"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="Totem per ordinare da Big Boss Snack Bar a La Neuveville" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
+<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Totem per ordinare da Curtis a Courtelary" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Due totem per ordinare da Krousty a Losanna" loading="lazy" style="object-position:0% 50%" sizes="(max-width:560px) 167vw, 884px"><figcaption>Krousty<span>Losanna</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Totem per ordinare da Giga Tacos a Losanna" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Giga Tacos<span>Losanna</span></figcaption></figure>
 </div>
 </div>
 </section>

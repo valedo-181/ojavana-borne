@@ -222,5 +222,5 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 /* Téléphone couché : trop bas pour retenir le panneau en entier */
 @media (max-height:480px){.p1-piste{--pas:0px}.p1-piste>i{scroll-snap-align:none}}
 /* Cookies repliés (css/pied.css) : au-dessus du texte et du bouton de l'ouverture */
-body .borne-c.plie{bottom:224px}
-@media (max-width:980px){body .borne-c.plie,body:has(.bar.on) .borne-c.plie{bottom:232px}}
+html body .borne-c.plie{bottom:224px}
+@media (max-width:980px){html body .borne-c.plie,html body:has(.bar.on) .borne-c.plie{bottom:232px}}

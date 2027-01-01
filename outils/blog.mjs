@@ -261,7 +261,7 @@ const appelTexte = (titre, texte, photo = "") => `<aside class="cta-b" aria-labe
 const APPEL_DEBUT = appelTexte(
   "Voyez la borne tourner chez vous.",
   "On vient avec la borne dans votre restaurant. 45\u00a0minutes, gratuit et sans engagement.",
-  '\n<img src="/img/produit-curtis.jpg" width="675" height="900" alt="Borne de commande installée chez Curtis, à Courtelary" loading="lazy" decoding="async">',
+  '\n<img src="/img/produit-curtis.jpg" width="675" height="900" alt="Borne de commande installée chez Curtis, à Courtelary" loading="lazy" decoding="async" sizes="(max-width:560px) 86vw, 237px">',
 );
 const APPEL_MILIEU = appelTexte(
   "Testez-la comme vos clients.",
@@ -331,7 +331,7 @@ function jsonLd(objet) {
 function carte(a, niveauTitre = "h2", une = false) {
   const metier = metierDe(a.slug);
   const image = a.image
-    ? `<div class="shot"><img src="${echapper(imageLocale(a.image))}" alt="" ${une ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`
+    ? `<div class="shot"><img src="${echapper(imageLocale(a.image))}" alt="" ${une ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="(max-width:980px) 108vw, ${une ? 843 : 640}px"></div>`
     : `<div class="shot sans-photo" aria-hidden="true"><span></span></div>`;
   return `<article class="carte-b${une ? " une-b" : ""} ${metier?.classe || "m-base"}">
 ${image}
@@ -442,7 +442,7 @@ export function pageArticle(modele, a, articles) {
     ? `<details class="sommaire-b" open><summary>Dans cet article</summary><ol>${liens}</ol></details>`
     : "";
   const photo = a.image
-    ? `\n<figure class="shot photo-b"><img src="${echapper(imageLocale(a.image))}" alt="${echapper(a.imageAlt)}" fetchpriority="high" decoding="async"></figure>`
+    ? `\n<figure class="shot photo-b"><img src="${echapper(imageLocale(a.image))}" alt="${echapper(a.imageAlt)}" fetchpriority="high" decoding="async" sizes="(max-width:820px) 92vw, 720px"></figure>`
     : "";
   const maj = a.maj ? ` · mis à jour le <time datetime="${jourIso(a.maj)}">${formatDate.format(a.maj)}</time>` : "";
   const contenu = `<article class="article-b">

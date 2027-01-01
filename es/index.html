@@ -27,13 +27,13 @@
 <link rel="icon" href="/kioskpos/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/kioskpos/apple-touch-icon.png">
 <meta name="theme-color" content="#f6ecde">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-2.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/pied.css">
 <link rel="stylesheet" href="/css/rappel.css">
 <link rel="stylesheet" href="/css/accueil.css">
-<link rel="preload" as="image" href="/img/ecran-curtis.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/ecran-curtis.webp" imagesizes="(max-width:860px) 26vh, min(42vh,474px)" type="image/webp" fetchpriority="high">
 <title>Kiosco de autopedido para restaurantes en Suiza | KioskPOS</title>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es complicado de usar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sus clientes eligen con imágenes grandes y unos pocos toques, como en un smartphone. Y para su equipo, la interfaz sigue la misma lógica que la caja O'javana."}}, {"@type": "Question", "name": "¿Es adecuado para mi restaurante?", "acceptedAnswer": {"@type": "Answer", "text": "El kiosco está pensado para fast-foods, snacks, kebabs, hamburgueserías, pizzerías y cafés con horas punta. Existe con pie o sobre mostrador. La demo sirve precisamente para comprobar que encaja en su espacio."}}, {"@type": "Question", "name": "¿Cómo llegan los pedidos a la cocina?", "acceptedAnswer": {"@type": "Answer", "text": "Directamente, en cuanto el cliente ha pagado. Aparecen en una pantalla de cocina (opcional) o salen por la impresora de la cocina, sin volver a teclearlos."}}, {"@type": "Question", "name": "¿El kiosco acepta TWINT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El kiosco acepta TWINT, Visa, Mastercard y PostFinance, en el terminal de pago fijado junto a la pantalla."}}, {"@type": "Question", "name": "¿Cuánto cuesta un kiosco de autopedido para un restaurante?", "acceptedAnswer": {"@type": "Answer", "text": "La suscripción empieza en CHF 49.– al mes, sin IVA: software de la caja y del kiosco, mantenimiento y soporte. El equipo, la instalación y las comisiones de tarjeta se añaden. Recibe una oferta por escrito, sin compromiso."}}, {"@type": "Question", "name": "¿Es compatible con mi sistema de caja?", "acceptedAnswer": {"@type": "Answer", "text": "El kiosco funciona con la caja O'javana. Eso permite un solo sistema, una sola carta y nada que introducir dos veces. Si tiene otra caja, en la demo le mostramos cómo pasar a O'javana."}}, {"@type": "Question", "name": "¿Cuánto tarda la instalación?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 48 horas y 5 días. Programamos su carta, instalamos el kiosco y formamos a su equipo."}}, {"@type": "Question", "name": "¿Por qué instalar un kiosco de autopedido en un fast-food?", "acceptedAnswer": {"@type": "Answer", "text": "Para atender a más clientes en la hora punta sin añadir personal en el mostrador. Los clientes piden en paralelo, el kiosco propone un extra en cada pedido y la cocina recibe pedidos claros, sin errores al teclear."}}, {"@type": "Question", "name": "¿Trabajan en toda Suiza?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Instalamos y atendemos el kiosco en toda Suiza, con soporte en francés, alemán, inglés e italiano. La demo en su local se reserva en línea en toda Suiza: indique la dirección de su restaurante y las horas propuestas tendrán en cuenta el trayecto. Para el Tesino y los valles más alejados, escríbanos a info@kioskpos.ch: organizamos la demo con usted."}}], "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "KioskPOS", "description": "KioskPOS es el kiosco de autopedido pensado para los fast-foods, snacks y cafés de toda Suiza. Sus clientes piden y pagan ellos mismos, con TWINT o tarjeta, y el pedido va directo a la cocina.", "url": "https://www.kioskpos.ch/es", "email": "info@kioskpos.ch", "image": "https://www.kioskpos.ch/img/hero-krousty.jpg", "parentOrganization": {"@type": "Organization", "name": "MetaPlexus Sàrl"}, "address": {"@type": "PostalAddress", "streetAddress": "Rue des Saars 115", "postalCode": "2000", "addressLocality": "Neuchâtel", "addressRegion": "NE", "addressCountry": "CH"}, "areaServed": {"@type": "Country", "name": "Suiza"}, "priceRange": "CHF"}]</script>
 <script src="/js/cookies.js"></script>
@@ -83,7 +83,7 @@
 <main>
 <!-- 1. OUVERTURE : trois panneaux, la borne voyage de l'un à l'autre (js/accueil.js) -->
 <div class="ouv" id="top">
-<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt=""></div></div></div></div>
+<div class="rail" aria-hidden="true"><div class="calque"><div class="sol2"></div><div class="kio"><div class="om"><img class="dessous" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"><img class="dessus" src="/img/ecran-curtis.webp" width="681" height="2148" alt="" sizes="(max-width:860px) 26vh, min(42vh,474px)"></div></div></div></div>
 <div class="pans">
 <section class="pan p1">
 <div class="mot" aria-hidden="true"><svg class="" viewBox="0 0 220 120" preserveAspectRatio="none"><text>KEBAB</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>BURGER</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>PIZZA</text></svg><svg class="ap" viewBox="0 0 220 120" preserveAspectRatio="none"><text>TACOS</text></svg></div>
@@ -111,11 +111,11 @@
 <button class="m-pause" type="button" aria-pressed="false" aria-label="Pausar el desplazamiento" hidden><i></i></button>
 </div>
 <div class="m-vue"><div class="m-piste"><ul>
-<li><a href="/es/kiosco-autopedido-kebab" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Kebab</span></a></li>
-<li><a href="/es/kiosco-autopedido-pizzeria" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Pizzería</span></a></li>
-<li><a href="/es/kiosco-autopedido-hamburgueseria-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Burger</span></a></li>
-<li><a href="/es/kiosco-autopedido-sushi-asiatico" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Sushi</span></a></li>
-<li><a href="/es/kiosco-autopedido-pollo-frito-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false"><span>Tacos</span></a></li>
+<li><a href="/es/kiosco-autopedido-kebab" draggable="false"><img src="/img/metier-kebab.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Kebab</span></a></li>
+<li><a href="/es/kiosco-autopedido-pizzeria" draggable="false"><img src="/img/metier-pizzeria.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Pizzería</span></a></li>
+<li><a href="/es/kiosco-autopedido-hamburgueseria-fast-food" draggable="false"><img src="/img/metier-burger.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Burger</span></a></li>
+<li><a href="/es/kiosco-autopedido-sushi-asiatico" draggable="false"><img src="/img/metier-sushi.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Sushi</span></a></li>
+<li><a href="/es/kiosco-autopedido-pollo-frito-tacos" draggable="false"><img src="/img/metier-tacos.webp" width="600" height="352" alt="" loading="lazy" draggable="false" sizes="(max-width:766px) 123px, (max-width:1446px) 16vw, 232px"><span>Tacos</span></a></li>
 </ul></div></div>
 </section>
 
@@ -127,7 +127,7 @@
 <p class="prix"><span>CHF</span> <b>1'999.–</b></p>
 <p class="fin">¿Ya tiene una caja? La instalación es gratis.</p><p class="fin">Hasta el 31 de enero de 2027.</p>
 <a class="btn" href="#demo">Reservar mi demo gratuita</a>
-</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Kiosco de autopedido de 23,8 pulgadas con pie" loading="lazy"></div>
+</div><img class="k" src="/img/ecran-curtis.webp" width="681" height="2148" alt="Kiosco de autopedido de 23,8 pulgadas con pie" loading="lazy" sizes="(max-width:900px) 285px, 393px"></div>
 </section>
 
 <!-- 2. LA BORNE ET LE FILM -->
@@ -135,7 +135,7 @@
 <div class="wrap">
 <h2>Un solo objeto en el mostrador.</h2>
 <div class="deux"><p>Una pantalla antirreflejos, con pie o sobre mostrador. El terminal de pago al lado, el lector de fidelidad bajo la pantalla, el tique con el número de pedido.</p><p>El kiosco forma parte de la caja O'javana. Un solo interlocutor, una sola carta que gestionar, nada que introducir dos veces.</p></div>
-<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy"><span>Ver la película (1 min)</span></button>
+<button class="film-btn" type="button" id="open-film"><img src="/video/film-poster.jpg" width="1280" height="720" alt="" loading="lazy" sizes="(max-width:860px) 120vw, (max-width:1352px) 92vw, 1240px"><span>Ver la película (1 min)</span></button>
 </div>
 </section>
 
@@ -158,7 +158,7 @@
 <!-- 4. CINQ GESTES -->
 <section class="nuit dark" id="fonctionnement">
 <div class="wrap">
-<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Kiosco de autopedido de 23,8 pulgadas con pie" loading="lazy">
+<img class="gros" src="/img/ecran-baoboys.webp" width="681" height="2148" alt="Kiosco de autopedido de 23,8 pulgadas con pie" loading="lazy" sizes="(max-width:860px) 336px, 495px">
 <div class="d">
 <h2>Cómo funciona el kiosco de autopedido, en cinco gestos.</h2>
 <ol>
@@ -215,10 +215,10 @@
 </div>
 <div class="pay">
 <span>Pagos aceptados en el kiosco</span>
-<img src="/img/pay-twint.png" alt="TWINT" loading="lazy">
-<img src="/img/pay-visa.png" alt="Visa" loading="lazy">
-<img src="/img/pay-mastercard.png" alt="Mastercard" loading="lazy">
-<img src="/img/pay-postfinance.png" alt="PostFinance" loading="lazy">
+<img src="/img/pay-twint.webp" alt="TWINT" loading="lazy">
+<img src="/img/pay-visa.webp" alt="Visa" loading="lazy">
+<img src="/img/pay-mastercard.webp" alt="Mastercard" loading="lazy">
+<img src="/img/pay-postfinance.webp" alt="PostFinance" loading="lazy">
 </div>
 </div>
 </section>
@@ -241,12 +241,12 @@
 <button type="button" data-ville="Lausanne" aria-pressed="false">Lausana</button>
 </div>
 <div class="gallery" id="gallery" tabindex="0" aria-label="Instalaciones, desplazar en horizontal">
-<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Kiosco de autopedido en Pizza'Fun, Neuchâtel" loading="lazy"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Dos kioscos de autopedido en Bao Boys, restaurante asiático de Neuchâtel" loading="lazy" style="object-position:50% 50%"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
-<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="Kiosco de autopedido en Big Boss Snack Bar, La Neuveville" loading="lazy"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
-<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Kiosco de autopedido en Curtis, Courtelary" loading="lazy"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Dos kioscos de autopedido en Krousty, Lausana" loading="lazy" style="object-position:0% 50%"><figcaption>Krousty<span>Lausana</span></figcaption></figure>
-<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Kiosco de autopedido en Giga Tacos, Lausana" loading="lazy"><figcaption>Giga Tacos<span>Lausana</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/pizzafun.jpg" alt="Kiosco de autopedido en Pizza'Fun, Neuchâtel" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Pizza'Fun<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="Neuchâtel"><img src="/img/bornes-baoboys-2027.jpg" alt="Dos kioscos de autopedido en Bao Boys, restaurante asiático de Neuchâtel" loading="lazy" style="object-position:50% 50%" sizes="(max-width:560px) 75vw, 397px"><figcaption>Bao Boys<span>Neuchâtel</span></figcaption></figure>
+<figure data-ville="La Neuveville"><img src="/img/bigboss.jpg" alt="Kiosco de autopedido en Big Boss Snack Bar, La Neuveville" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Big Boss Snack Bar<span>La Neuveville</span></figcaption></figure>
+<figure data-ville="Courtelary"><img src="/img/curtis.jpg" alt="Kiosco de autopedido en Curtis, Courtelary" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Curtis<span>Courtelary</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/krousty.jpg" alt="Dos kioscos de autopedido en Krousty, Lausana" loading="lazy" style="object-position:0% 50%" sizes="(max-width:560px) 167vw, 884px"><figcaption>Krousty<span>Lausana</span></figcaption></figure>
+<figure data-ville="Lausanne"><img src="/img/gigatacos.jpg" alt="Kiosco de autopedido en Giga Tacos, Lausana" loading="lazy" sizes="(max-width:560px) 75vw, 397px"><figcaption>Giga Tacos<span>Lausana</span></figcaption></figure>
 </div>
 </div>
 </section>
