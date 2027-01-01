@@ -45,28 +45,28 @@
   var ferme = null;
 
   var T = {
-    fr: { titre: 'Un petit cookie avec votre visite ?', texte: 'Avec votre accord, Meta, Google et TikTok gardent des données de votre visite pour mesurer nos publicités et vous les remontrer. Rien ne part avant votre choix.', lien: 'Confidentialité', non: 'Tout refuser', oui: 'Tout accepter', choix: 'Choisir mes cookies',
+    fr: { invite: 'Cookies', titre: 'Un petit cookie avec votre visite ?', texte: 'Avec votre accord, Meta, Google et TikTok gardent des données de votre visite pour mesurer nos publicités et vous les remontrer. Rien ne part avant votre choix.', lien: 'Confidentialité', non: 'Tout refuser', oui: 'Tout accepter', choix: 'Choisir mes cookies',
       titre2: 'Composez votre commande', garder: 'Valider', detail: 'Données concernées : pages vues, clics sur « Réserver », démo demandée ou réservée. Elles servent à mesurer nos publicités et à vous les remontrer, et peuvent être traitées aux États-Unis.', retour: 'Retour', fermer: 'Fermer',
       base: ['Le nécessaire', 'Toujours inclus. Votre choix de cookies, gardé 6 mois dans ce navigateur.'],
       meta: ['Meta', 'Nos publicités sur Facebook et Instagram.'],
       google: ['Google Ads', 'Nos annonces sur Google.'],
       tiktok: ['TikTok', 'Nos publicités sur TikTok.'],
       origine: ['Votre provenance', 'La publicité ou le site qui vous a amené, gardé 30 jours ici et joint à votre réservation. Pour nous seulement.'] },
-    es: { titre: '¿Una cookie con su visita?', texte: 'Con su permiso, Meta, Google y TikTok guardan datos de su visita para medir nuestra publicidad y volver a mostrársela. Nada se envía antes de que usted elija.', lien: 'Privacidad (en francés)', non: 'Rechazar todo', oui: 'Aceptar todo', choix: 'Elegir mis cookies',
+    es: { invite: 'Cookies', titre: '¿Una cookie con su visita?', texte: 'Con su permiso, Meta, Google y TikTok guardan datos de su visita para medir nuestra publicidad y volver a mostrársela. Nada se envía antes de que usted elija.', lien: 'Privacidad (en francés)', non: 'Rechazar todo', oui: 'Aceptar todo', choix: 'Elegir mis cookies',
       titre2: 'Prepare su pedido', garder: 'Confirmar', detail: 'Datos: páginas vistas, clics en «Reservar», demo solicitada o reservada. Sirven para medir nuestra publicidad y volver a mostrársela, y pueden tratarse en Estados Unidos.', retour: 'Volver', fermer: 'Cerrar',
       base: ['Lo necesario', 'Siempre incluido. Su elección de cookies, guardada 6 meses en este navegador.'],
       meta: ['Meta', 'Nuestra publicidad en Facebook e Instagram.'],
       google: ['Google Ads', 'Nuestros anuncios en Google.'],
       tiktok: ['TikTok', 'Nuestra publicidad en TikTok.'],
       origine: ['De dónde viene', 'El anuncio o el sitio que le ha traído, guardado aquí 30 días y unido a su reserva. Solo para nosotros.'] },
-    it: { titre: 'Un cookie con la vostra visita?', texte: 'Con il vostro consenso, Meta, Google e TikTok conservano dati della vostra visita per misurare le nostre pubblicità e mostrarvele di nuovo. Nulla parte prima della vostra scelta.', lien: 'Privacy (in francese)', non: 'Rifiuta tutto', oui: 'Accetta tutto', choix: 'Scegli i miei cookie',
+    it: { invite: 'Cookies', titre: 'Un cookie con la vostra visita?', texte: 'Con il vostro consenso, Meta, Google e TikTok conservano dati della vostra visita per misurare le nostre pubblicità e mostrarvele di nuovo. Nulla parte prima della vostra scelta.', lien: 'Privacy (in francese)', non: 'Rifiuta tutto', oui: 'Accetta tutto', choix: 'Scegli i miei cookie',
       titre2: 'Componete il vostro ordine', garder: 'Conferma', detail: 'Dati: pagine viste, clic su «Prenota», demo richiesta o prenotata. Servono a misurare le nostre pubblicità e a mostrarvele di nuovo, e possono essere trattati negli Stati Uniti.', retour: 'Indietro', fermer: 'Chiudi',
       base: ['Il necessario', 'Sempre incluso. La vostra scelta sui cookie, conservata 6 mesi in questo browser.'],
       meta: ['Meta', 'Le nostre pubblicità su Facebook e Instagram.'],
       google: ['Google Ads', 'I nostri annunci su Google.'],
       tiktok: ['TikTok', 'Le nostre pubblicità su TikTok.'],
       origine: ['La vostra provenienza', 'La pubblicità o il sito da cui arrivate, conservato qui 30 giorni e unito alla prenotazione. Solo per noi.'] },
-    tr: { titre: 'Ziyaretinizin yanında bir çerez?', texte: 'İzin verirseniz Meta, Google ve TikTok, reklamlarımızı ölçmek ve size yeniden göstermek için ziyaretinizle ilgili verileri saklar. Siz seçmeden hiçbir şey gönderilmez.', lien: 'Gizlilik (Fransızca)', non: 'Tümünü reddet', oui: 'Tümünü kabul et', choix: 'Çerezlerimi seç',
+    tr: { invite: 'Çerezler', titre: 'Ziyaretinizin yanında bir çerez?', texte: 'İzin verirseniz Meta, Google ve TikTok, reklamlarımızı ölçmek ve size yeniden göstermek için ziyaretinizle ilgili verileri saklar. Siz seçmeden hiçbir şey gönderilmez.', lien: 'Gizlilik (Fransızca)', non: 'Tümünü reddet', oui: 'Tümünü kabul et', choix: 'Çerezlerimi seç',
       titre2: 'Siparişinizi oluşturun', garder: 'Onayla', detail: 'Veriler: görülen sayfalar, randevu düğmesine tıklamalar, istenen veya alınan demo. Reklamlarımızı ölçmek ve size yeniden göstermek için kullanılır, ABD\'de işlenebilir.', retour: 'Geri', fermer: 'Kapat',
       base: ['Gerekli olan', 'Her zaman dahil. Çerez tercihiniz bu tarayıcıda 6 ay saklanır.'],
       meta: ['Meta', 'Facebook ve Instagram reklamlarımız.'],
@@ -92,22 +92,23 @@
     var t = T[document.documentElement.lang] || T.fr, el = null, retourA = null;
     function creer() {
       el = document.createElement('div');
-      el.className = 'borne-c range';
-      el.setAttribute('role', 'dialog');
-      el.setAttribute('aria-labelledby', 'kpct');
+      el.className = 'borne-c plie range';
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', 'Cookies');
       var ligne = function (s) {
         return '<li' + (s === 'base' ? ' class="fixe"' : '') + '><label><span><b>' + t[s][0] + '</b>' + t[s][1] + '</span><input type="checkbox" role="switch" ' + (s === 'base' ? 'checked disabled' : 'value="' + s + '"') + '></label></li>';
       };
-      el.innerHTML = '<div class="c-ecran"><div class="c-tete">' + biscuit() + '<h2 id="kpct" tabindex="-1"></h2></div>' +
+      el.innerHTML = '<div class="c-corps" id="kpcc"><div><div class="c-ecran"><div class="c-tete">' + biscuit() + '<h2 id="kpct" tabindex="-1"></h2></div>' +
         '<div data-v="1"><p>' + t.texte + ' <a href="/kioskpos/confidentialite" hreflang="fr">' + t.lien + '</a></p>' +
         '<div class="c-actes"><button type="button" data-a="non">' + t.non + '</button><button type="button" data-a="oui">' + t.oui + '</button><button type="button" class="doux" data-a="choix">' + t.choix + '</button></div></div>' +
         '<div data-v="2" hidden><p>' + t.detail + '</p><ul>' + ['base'].concat(SERVICES).map(ligne).join('') + '</ul>' +
         '<div class="c-actes"><button type="button" data-a="non">' + t.non + '</button><button type="button" data-a="garder">' + t.garder + '</button><button type="button" class="doux" data-a="retour"></button></div></div>' +
-        '</div><div class="c-socle" aria-hidden="true">KioskPOS</div>';
+        '</div></div></div><button type="button" class="c-socle" data-a="plier" aria-controls="kpcc">' + biscuit() + '<span class="invite">' + t.invite + '</span><span class="marque">KioskPOS</span></button>';
       document.body.insertBefore(el, document.body.firstChild);
       el.addEventListener('click', function (e) {
         var b = e.target.closest('button'), a = b && b.getAttribute('data-a');
         if (!a) return;
+        if (a === 'plier') return lire() ? fermer() : plier(!el.classList.contains('plie'));
         if (a === 'choix') return vue(2, true);
         if (a === 'retour') return lire() ? fermer() : vue(1, true);
         var liste = a === 'oui' ? SERVICES.slice() : a === 'non' ? [] : [].slice.call(el.querySelectorAll('input[value]:checked')).map(function (i) { return i.value; });
@@ -115,7 +116,13 @@
         if (liste.length) el.classList.add('miam');
         setTimeout(function () { fermer(); if (recharge) location.reload(); }, liste.length && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 700 : 0);
       });
-      el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lire()) fermer(); });
+      el.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (lire()) fermer(); else { plier(true); el.querySelector('.c-socle').focus({ preventScroll: true }); } });
+    }
+    // Repliée, la borne ne montre que son socle. Rien n'est envoyé tant qu'aucun choix n'est fait.
+    function plier(oui) {
+      el.classList.toggle('plie', oui);
+      el.querySelector('.c-socle').setAttribute('aria-expanded', String(!oui));
+      if (!oui) el.querySelector('.c-ecran').scrollTop = 0; else vue(1, false);
     }
     function vue(n, focus) {
       el.querySelector('#kpct').textContent = n === 1 ? t.titre : t.titre2;
@@ -133,12 +140,31 @@
     ouvrir = function (demande) {
       if (!el) creer();
       if (demande) retourA = document.activeElement;
+      plier(!demande);
       vue(demande ? 2 : 1, false);
       el.offsetHeight; // position de départ de l'animation
       el.classList.remove('range');
       if (demande) setTimeout(function () { el.querySelector('#kpct').focus({ preventScroll: true }); }, 50);
     };
-    if (!lire()) ouvrir(false);
+    if (!lire()) {
+      ouvrir(false);
+      // La borne repliée ne cache jamais un bouton de la page.
+      var prevu = false, pousser = function () {
+        prevu = false;
+        if (!el.classList.contains('plie') || el.classList.contains('range')) return;
+        var bas = innerHeight - parseFloat(getComputedStyle(el).bottom), haut = bas - el.offsetHeight, g = el.offsetLeft;
+        var f = document.getElementById('bookFrame'), r = f && f.getBoundingClientRect();
+        el.classList.toggle('discrete', !!r && innerWidth <= 980 && r.top < bas && r.bottom > haut);
+        el.classList.toggle('monte', [].some.call(document.querySelectorAll('main .btn'), function (b) {
+          var q = b.getBoundingClientRect();
+          return q.width && q.right > g && q.top < bas + 8 && q.bottom > haut - 8;
+        }));
+      }, suivre = function () { if (!prevu) { prevu = true; requestAnimationFrame(pousser); } };
+      addEventListener('scroll', suivre, { passive: true });
+      addEventListener('resize', suivre);
+      el.addEventListener('transitionend', suivre);
+      suivre();
+    }
   }
   if (integre) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installer); else installer();
