@@ -292,4 +292,4 @@ async function readJson(req) {
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-module.exports = { CONFIG, travelTime, travelBetween, calendarEvents, planSlot, dayPlans, TYPES, TZ, DATE_RE, zurich, hhmm, localDateTime, todayZurich, addDays, weekday, gcal, freeSlots, send, readJson, esc };
+module.exports = { CONFIG, travelTime, travelBetween, calendarEvents, planSlot, dayPlans, TYPES, TZ, DATE_RE, zurich, hhmm, localDateTime, todayZurich, addDays, weekday, gcal, holidays, freeSlots, send, readJson, esc };
