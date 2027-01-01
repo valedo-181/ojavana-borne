@@ -29,8 +29,9 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:32px;padding:16px var(--g);background:#fff}
 .logo{font-stretch:125%;font-weight:750;font-size:1.1875rem}
 .prog{flex:1;display:flex;gap:8px}
-.prog button{flex:1;height:48px;padding:0;border:0;background:none}
-.prog button::before{content:"";display:block;height:8px;border-radius:8px;background:#d5d6d8;transition:background .25s}
+.prog button{flex:1 1 0;min-height:48px;padding:0;border:0;background:none;font-size:.875rem;line-height:1.3;text-align:left;color:#6f7277;white-space:nowrap}
+.prog .fait{color:var(--encre)}.prog [aria-current]{font-weight:700}
+.prog button::before{content:"";display:block;height:8px;border-radius:8px;margin-bottom:8px;background:#d5d6d8;transition:background .25s}
 .prog .fait::before{background:var(--encre)}
 .new{min-height:48px;padding:0 24px;border:1.5px solid var(--encre);border-radius:24px;background:none;font-weight:600;font-size:.9375rem;white-space:nowrap}
 .new:hover{background:var(--encre);color:#fff}
@@ -83,13 +84,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pan b{display:block;margin:8px 0;font:400 clamp(3rem,5.6vw,5rem)/1.15 var(--titre);color:var(--mot);white-space:nowrap}
 .pan .d{color:#c9cbcf}
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
-.plans label{position:relative;display:block;padding:16px;border:1.5px solid var(--trait);border-radius:16px;cursor:pointer;font-size:.875rem;line-height:1.4;color:var(--texte)}
+.plans div{position:relative}
+.plans label{position:relative;display:block;height:100%;padding:16px;border:1.5px solid var(--trait);border-radius:16px;cursor:pointer;font-size:.875rem;line-height:1.4;color:var(--texte)}
 .plans input{position:absolute;opacity:0}
-.plans strong{display:block;color:var(--encre);font-size:1rem}
+.plans strong{display:block;padding-right:32px;color:var(--encre);font-size:1rem}
 .plans b{display:block;margin:8px 0;font:400 3rem/1.2 var(--titre);color:var(--encre)}
 .plans label:has(:checked){border-color:var(--encre);background:var(--encre);color:#d5d6d8}
 .plans :checked~strong,.plans :checked~b{color:#fff}
 .plans label:has(:focus-visible){outline:2.5px solid var(--encre);outline-offset:3px}
+.i{position:absolute;top:4px;right:4px;width:48px;height:48px;padding:8px;border:0;background:none;color:var(--encre)}
+.i::before{content:"i";display:grid;place-items:center;width:32px;height:32px;border:1.5px solid currentColor;border-radius:50%;font:700 1.0625rem/1 Archivo,sans-serif}
+.i:hover::before{background:var(--encre);color:#fff}.plans div:has(:checked) .i{color:#fff}.plans div:has(:checked) .i:hover::before{background:#fff;color:var(--encre)}
+#info{width:min(760px,100% - 32px);max-height:calc(100dvh - 32px);padding:32px;border:0;border-radius:32px;background:#fff;color:var(--encre);overflow:auto}
+#info::backdrop{background:rgba(12,13,14,.64)}
+#info h2{font-size:2.5rem}#info .pr{margin-top:8px;font-size:1.1875rem;font-weight:600}
+#info h3{margin-top:24px;font-size:1rem}
+#info ul{list-style:none;margin:8px 0 0;padding:0}
+#info li{position:relative;padding:4px 0 4px 32px}
+#info li::before{content:"";position:absolute;left:8px;top:8px;width:8px;height:16px;border:solid var(--encre);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+#info .no{margin-top:16px;font-size:.875rem;color:var(--texte)}
+#info li{break-inside:avoid}@media (min-width:641px){#info ul{columns:2;column-gap:32px}}
+#info .acts{position:sticky;bottom:-32px;flex-wrap:nowrap;margin:16px -32px -32px;padding:16px 32px 24px;background:#fff}#info .acts button{padding:0 16px}#info .acts button{flex:1 1 0}
 .avis{margin-top:16px;padding:16px 24px;border-radius:16px;background:var(--perle)}
 [hidden]{display:none!important}
 /* Résultat */
@@ -148,13 +163,13 @@ summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 4px;border:solid;
 .src ul{margin:8px 0 0;padding-left:24px;max-width:76ch;color:var(--texte)}.src li{margin-bottom:16px}
 .src a{color:var(--encre);text-underline-offset:4px}
 @media (min-width:861px) and (max-height:860px){.et{padding:24px 0}.et h2{font-size:clamp(2rem,3vw,2.75rem)}.champs{margin-top:16px}.f{padding:8px 0}input[type=range]{height:32px}.big{font-size:clamp(4rem,8vw,7rem)}.e-res .deux{margin-top:24px!important}.sous{margin-top:8px}.fin{margin-top:16px}.eq{margin-top:8px}.pay{margin-top:16px;padding:16px 24px}.cmp{gap:8px}.cmp i{height:16px}.li li{padding:8px 0}}
-@media (max-width:1100px){:root{--g:24px}.deux{gap:32px}.top{gap:16px}.pan{padding:32px 24px}}
+@media (max-width:1100px){:root{--g:24px}.deux{gap:32px}.top{gap:16px}.pan{padding:32px 24px}.top{flex-wrap:wrap;gap:8px 16px;padding-block:8px}.logo{flex:1}.prog{order:3;flex:1 0 100%}}
 @media (max-width:860px){
   .deux,.off3{grid-template-columns:minmax(0,1fr)}.et{align-items:flex-start;padding:32px 0}.off3 div{padding:24px}
   .metiers{grid-template-columns:repeat(4,1fr);gap:8px}.plans{grid-template-columns:1fr 1fr}.mois{gap:24px}
 }
 @media (max-width:860px){.e-pdf .deux{grid-template-columns:minmax(0,1fr)}.e-pdf canvas{width:100%;height:auto;max-height:none}}
-@media (max-width:480px){.acts button{flex:1 0 100%}:root{--g:16px}.top{flex-wrap:wrap;gap:0 16px;padding-block:8px 0}.logo{flex:1}.prog{order:3;flex:1 0 100%;gap:4px}.prog button{height:32px}.new{border:0;padding:0}.new:hover{background:none;color:inherit}
+@media (max-width:480px){.acts button{flex:1 0 100%}:root{--g:16px}.top{gap:0 16px;padding-block:0 8px}.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:0 8px}.prog button{min-height:40px;font-size:.8125rem}.prog button::before{height:4px;margin-bottom:4px}.new{border:0;padding:0}.new:hover{background:none;color:inherit}
   .metiers{grid-template-columns:1fr 1fr}.metiers span{height:88px}.f{gap:8px 12px}.v{padding:0 12px}.plans label{padding:16px 12px}.bas{padding-block:8px}.bas span{display:none}.bas button{padding:0 24px}#suiv{flex:1}}
 @media (prefers-reduced-motion:reduce){.et.on{animation:none}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
@@ -181,8 +196,8 @@ summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 4px;border:solid;
 </div></section>
 
 <section class="et" data-e="prix"><div class="wrap">
-<h2 tabindex="-1">Quelle formule pour vous&nbsp;?</h2>
-<div class="plans" id="plans" role="radiogroup" aria-label="Formule"></div>
+<h2 tabindex="-1">Quel abonnement pour vous&nbsp;?</h2>
+<div class="plans" id="plans" role="radiogroup" aria-label="Abonnement"></div>
 <p class="gagne" id="gagne"></p>
 <p class="achat" id="achat"></p>
 <details class="reg"><summary>Réglages</summary><div></div></details></div></section>
@@ -214,6 +229,8 @@ summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 4px;border:solid;
 </div></section>
 </form>
 
+<dialog id="info" aria-labelledby="i-nom"><h2 id="i-nom"></h2><p class="pr" id="i-prix"></p><div id="i-liste"></div><p class="no">Aide 7 jours sur 7, de 7&nbsp;h à 22&nbsp;h. Prix hors TVA. Matériel, installation et frais de carte en plus.</p><div class="acts"><button type="button" class="p" id="i-choix"></button><button type="button" id="i-ferme">Fermer</button></div></dialog>
+
 <div class="bas"><button type="button" id="prec">Retour</button><span id="num"></span><button type="button" id="suiv">Continuer</button></div>
 
 <script>
@@ -237,6 +254,12 @@ prix:[['borne','Prix de la borne','','CHF',0,10000,0,1999],
 ['inst','Installation et formation','0 si l\'installation est offerte.','CHF',0,10000,0,380]]};
 const PRINC=Object.values(CHAMPS).flat().map(c=>c[0]);
 const PLANS=[['Standard',49,'Caisse et borne'],['Fidélité',78,'+ programme de fidélité'],['Shop',119,'+ commande en ligne'],['Application',189,'+ votre application']];
+// Ce que chaque abonnement ajoute, d'après le flyer des abonnements (décembre 2026). Chaque formule comprend les précédentes.
+const INCLUS=[['Logiciel pour la caisse et la borne','Borne en plusieurs langues','Suppléments proposés à chaque commande','Commandes envoyées directement en cuisine','TWINT, Visa, Mastercard et PostFinance','Maintenance'],
+['Programme de fidélité','Carte de fidélité lue par la borne'],
+['Commande en ligne','Réservation de tables'],
+['Application iPhone et Android','À votre logo et à votre image','Hébergement chez Apple et Android']];
+const AIDE=['Aide par e-mail','Aide par WhatsApp, réponse en 4 à 6\u00a0h','Aide par WhatsApp, réponse en 2 à 4\u00a0h','Aide par WhatsApp, réponse en 1 à 2\u00a0h'];
 const METIERS=[['kebab','Kebab','/img/metier-kebab.webp'],['pizzeria','Pizzeria','/img/metier-pizzeria.webp'],['burger','Burger','/img/metier-burger.webp'],['sushi','Sushi','/img/metier-sushi.webp']];
 const DEF=()=>({nom:'',m:'kebab',plan:2,et:'debut',v:Object.fromEntries([CHAMPS,REG].flatMap(Object.values).flat().map(c=>[c[0],c[7]])),vu:{}});
 let e=DEF(),R={},pdf=null;
@@ -249,7 +272,7 @@ const L=[CHAMPS,REG].flatMap(Object.values).flat();
 const champs=l=>l.map(([i,l,a,u,mi,ma,p])=>`<div class="f" id="f-${i}"><label for="${i}">${l}${a?`<small>${a}</small>`:''}</label><span class="v"><input id="${i}" inputmode="decimal" autocomplete="off">${u?`<i>${u}</i>`:''}</span>${p?`<input type="range" id="r-${i}" min="${mi}" max="${ma}" step="${p}" aria-label="${l}" tabindex="-1">`:''}</div>`).join('');
 for(const b in CHAMPS)document.querySelector(`[data-e=${b}] .champs`).innerHTML=champs(CHAMPS[b]);
 for(const b in REG)document.querySelector(`[data-e=${b}] .reg div`).innerHTML=champs(REG[b]);
-$('plans').innerHTML=PLANS.map(([n,p,d],i)=>`<label><input type="radio" name="plan" value="${i}" id="p${i}"><strong>${n}</strong><b>${p}.–</b>${d}</label>`).join('');
+$('plans').innerHTML=PLANS.map(([n,p,d],i)=>`<div><label><input type="radio" name="plan" value="${i}" id="p${i}"><strong>${n}</strong><b>${p}.–</b>${d}</label><button type="button" class="i" data-i="${i}" aria-label="Ce qui est compris dans ${n}"></button></div>`).join('');
 $('metiers').innerHTML=METIERS.map(([k,n,s])=>`<label><input type="radio" name="metier" value="${k}" id="m-${k}"><span style="background-image:url(${s})"></span>${n}</label>`).join('');
 
 function remplir(){
@@ -294,11 +317,11 @@ function sauve(){
   try{localStorage.setItem(CLE,JSON.stringify(e))}catch(x){}
 }
 function ordre(){return['debut','plat','perso','res','mois','prix','pdf']}
-const NOMS={debut:'Restaurant',plat:'Just Eat et Uber Eats',perso:'Temps à la caisse',prix:'Formule',res:'Votre gain',mois:'Comparer',pdf:'Résumé PDF'};
+const NOMS={debut:'Restaurant',plat:'Livraison',perso:'Caisse',res:'Votre gain',mois:'Comparer',prix:'Abonnement',pdf:'Résumé'};
 function etapes(){
   const o=ordre();if(!o.includes(e.et))e.et='debut';const n=o.indexOf(e.et);
   document.querySelectorAll('.et').forEach(x=>x.classList.toggle('on',x.dataset.e===e.et));
-  if($('prog').childElementCount!==o.length)$('prog').innerHTML=o.map(k=>`<button type="button" data-k="${k}" aria-label="${NOMS[k]}" title="${NOMS[k]}"></button>`).join('');
+  if($('prog').childElementCount!==o.length)$('prog').innerHTML=o.map(k=>`<button type="button" data-k="${k}" >${NOMS[k]}</button>`).join('');
   [...$('prog').children].forEach((b,i)=>{b.classList.toggle('fait',i<=n);i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
   $('num').textContent=`Étape ${n+1} sur ${o.length}`;
   $('prec').style.visibility=n?'visible':'hidden';$('suiv').style.visibility=n<o.length-1?'visible':'hidden';
@@ -308,8 +331,19 @@ function va(k){if(!k)return;e.et=k;etapes();sauve();if(k==='pdf')resume();scroll
 const pas=d=>{const o=ordre();va(o[o.indexOf(e.et)+d])};
 $('suiv').onclick=()=>pas(1);$('prec').onclick=()=>pas(-1);
 $('prog').onclick=x=>{const b=x.target.closest('button');if(b)va(b.dataset.k)};
+function info(i){
+  const[n,p]=PLANS[i],ul=l=>`<ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  $('i-nom').textContent=n;$('i-prix').textContent=`CHF ${p} par mois`+(i===3?', et CHF 350 une seule fois pour créer l\'application':'');
+  $('i-liste').innerHTML=i?`<h3>En plus avec cet abonnement</h3>${ul([...INCLUS[i],AIDE[i]])}<h3>Aussi compris</h3>${ul(INCLUS.slice(0,i).reverse().flat())}`:`<h3>Ce qui est compris</h3>${ul([...INCLUS[0],AIDE[0]])}`;
+  $('i-choix').textContent='Choisir '+n;$('i-choix').onclick=()=>{e.plan=i;$('p'+i).checked=true;calcul();$('info').close()};
+  $('info').showModal();$('info').scrollTop=0;
+}
+$('plans').onclick=x=>{const b=x.target.closest('.i');if(b)info(+b.dataset.i)};
+$('i-ferme').onclick=()=>$('info').close();
+$('info').onclick=x=>{const d=$('info'),c=d.getBoundingClientRect();if(x.target===d&&(x.clientX<c.left||x.clientX>c.right||x.clientY<c.top||x.clientY>c.bottom))d.close()};
 $('f').onsubmit=x=>x.preventDefault();
 addEventListener('keydown',x=>{
+  if($('info').open)return;
   const champ=x.target.matches('input,summary,a,button');
   if(x.key==='Enter'&&x.target.matches('input')){x.preventDefault();x.target.blur();pas(1)}
   else if(!champ&&x.key==='ArrowRight')pas(1);else if(!champ&&x.key==='ArrowLeft')pas(-1);
