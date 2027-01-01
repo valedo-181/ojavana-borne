@@ -22,6 +22,12 @@
   var lqs = lq.toString(); try { lqs = decodeURIComponent(lqs.replace(/\+/g, ' ')); } catch (e) {}
   var landing = (location.pathname + (lqs ? '?' + lqs : '')).slice(0, 200);
 
+  // Facebook ou Instagram : l'application où le lien s'ouvre, sinon le lien tagué (ig, fb) ou le site précédent.
+  // « utm_source=facebook » seul ne suffit pas : nos pubs Meta le portent aussi quand elles passent sur Instagram.
+  var ua = navigator.userAgent || '';
+  var reseau = /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'Facebook' : /^ig$|instagram/.test(src) ? 'Instagram' : src === 'fb' ? 'Facebook'
+    : /(^|\.)instagram\.com$/.test(ref) ? 'Instagram' : /(^|\.)(facebook|fb)\.(com|me)$/.test(ref) ? 'Facebook' : '';
+
   var group = '', detail = '';
   var paid = /cpc|ppc|paid|ads?$|pub|demandgen|display|video/.test(med);
   if (gclid || (src === 'google' && paid)) { group = 'Google Ads'; detail = [camp, content].filter(Boolean).join(' · '); }
@@ -29,14 +35,16 @@
   else if (med === 'reel') { group = 'Reel'; detail = camp || src; }
   else if (src === 'carte') { group = 'Carte de visite'; detail = camp; }
   else if (src === 'flyer') { group = 'Flyer'; detail = camp; }
-  else if (/facebook|instagram|meta|^fb$|^ig$/.test(src)) { group = paid ? 'Pub Meta' : 'Facebook / Instagram'; detail = content || camp; }
-  else if (fbclid) { group = 'Facebook / Instagram (clic, pub ou post)'; }
+  else if (/facebook|instagram|meta|^fb$|^ig$/.test(src)) { group = paid ? 'Pub Meta' + (reseau ? ' (' + reseau + ')' : '') : reseau || 'Facebook / Instagram'; detail = content || camp; }
+  else if (fbclid) { group = (reseau || 'Facebook / Instagram') + ' (clic, pub ou post)'; }
   else if (src) { group = 'Autre lien'; detail = [src, camp].filter(Boolean).join(' · '); }
   else if (/(^|\.)google\./.test(ref)) { group = 'Google (recherche)'; }
   else if (/(^|\.)bing\.|duckduckgo|(^|\.)search\.|ecosia|qwant/.test(ref)) { group = 'Moteur de recherche'; detail = ref; }
-  else if (/facebook|instagram|fb\.com|fb\.me/.test(ref)) { group = 'Facebook / Instagram'; }
+  else if (/facebook|instagram|fb\.com|fb\.me/.test(ref)) { group = reseau || 'Facebook / Instagram'; }
   else if (/(^|\.)tiktok\.com$/.test(ref)) { group = 'TikTok'; }
   else if (ref) { group = 'Autre site'; detail = ref; }
+  // Ouvert dans l'application sans autre indice (bio, message) ; n'efface pas une origine plus précise déjà connue.
+  else if (reseau && !(read() || {}).group) { group = reseau; }
 
   var now = Date.now(), cur = read();
   if (group) {
