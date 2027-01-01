@@ -236,6 +236,44 @@ export function avecSommaire(html) {
   return { html: sortie, titres };
 }
 
+// ---------- appels à réserver dans le texte ----------
+// Chaque article, présent ou à venir, reçoit ces blocs automatiquement : rien à écrire dans le JSON.
+// Un avec photo après l'introduction, un second vers le milieu si l'article est long ; le formulaire est à la fin (#demo).
+
+const appelTexte = (titre, texte, photo = "") => `<aside class="cta-b" aria-label="Réserver une démo gratuite">
+<div>
+<p class="cta-titre">${titre}</p>
+<p>${texte}</p>
+<a class="btn i-next" href="#demo">Réserver ma démo gratuite</a>
+</div>${photo}
+</aside>
+`;
+const APPEL_DEBUT = appelTexte(
+  "Voyez la borne tourner chez vous.",
+  "On vient avec la borne dans votre restaurant. 45\u00a0minutes, gratuit et sans engagement.",
+  '\n<img src="/img/produit-curtis.jpg" width="675" height="900" alt="Borne de commande installée chez Curtis, à Courtelary" loading="lazy" decoding="async">',
+);
+const APPEL_MILIEU = appelTexte(
+  "Testez-la comme vos clients.",
+  "On regarde aussi votre espace, votre carte et vos heures de pointe. 45\u00a0minutes chez vous, gratuit et sans engagement.",
+);
+
+/** Place les appels juste avant un titre h2, jamais au milieu d'une explication. */
+export function avecAppels(html) {
+  const places = [...html.matchAll(/<h2\b/g)].map((m) => m.index);
+  const debut = places.find((i) => texteBrut(html.slice(0, i)));
+  if (debut === undefined) {
+    // Article sans sous-titre : après le premier paragraphe.
+    const fin = html.indexOf("</p>");
+    return fin < 0 ? `${html}\n${APPEL_DEBUT}` : `${html.slice(0, fin + 4)}\n${APPEL_DEBUT}${html.slice(fin + 4)}`;
+  }
+  // Le milieu : le titre le plus proche de la moitié du texte, à deux sections au moins du premier appel et de la fin.
+  const candidats = places.slice(places.indexOf(debut) + 2, -1);
+  const ecart = (i) => Math.abs(i - html.length / 2);
+  const milieu = candidats.length ? candidats.reduce((a, b) => (ecart(b) < ecart(a) ? b : a)) : html.length;
+  return html.slice(0, debut) + APPEL_DEBUT + html.slice(debut, milieu) + (candidats.length ? APPEL_MILIEU : "") + html.slice(milieu);
+}
+
 // ---------- partage sur les réseaux sociaux ----------
 // De simples liens, sans script ni cookie des réseaux : rien n'est envoyé à Facebook, LinkedIn… avant le clic.
 // Instagram n'offre aucun lien de partage web : sur téléphone, le bouton ouvre le menu de partage de l'appareil
@@ -312,6 +350,29 @@ const appel = `<section class="appel-b">
 </div>
 </section>`;
 
+const COCHE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+// Fin d'article : le même formulaire que sur les pages par métier, sans changer de page.
+const reservation = `<section id="demo">
+<div class="wrap book-grid">
+<div>
+<h2>Démo gratuite de la borne : <em>on vient chez vous.</em></h2>
+<ul class="check">
+${[
+  "Une démo de 45 minutes dans votre restaurant, à l'heure que vous choisissez.",
+  "On regarde votre espace, votre carte et vos heures de pointe.",
+  "Vous testez la borne comme vos clients le feront.",
+  "Gratuit et sans engagement.",
+].map((t) => `<li>${COCHE}${t}</li>`).join("\n")}
+</ul>
+</div>
+<div class="book">
+<iframe id="bookFrame" src="/reserver?embed=1" title="Réserver une démo : formulaire et calendrier" loading="lazy"></iframe>
+<noscript><a class="btn" href="/reserver">Je réserve ma démo</a></noscript>
+</div>
+</div>
+</section>`;
+
 export function pageListe(modele, articles) {
   const url = `${SITE}/blog`;
   const liste = articles.length
@@ -347,6 +408,7 @@ ${appel}`;
     TITRE_PAGE: "Conseils pour restaurateurs : borne et service | KioskPOS",
     DESCRIPTION: echapper("Guides pratiques pour les restaurateurs en Suisse : choisir une borne de commande, réduire l'attente aux heures de pointe, organiser sa carte et ses paiements."),
     CLASSE: "",
+    RESERVER: "/reserver",
     ROBOTS: articles.length ? "" : '<meta name="robots" content="noindex,follow">\n',
     URL: url,
     OG_TYPE: "website",
@@ -386,16 +448,15 @@ ${partage(url, a.titre)}
 <div class="wrap lecture-b">
 <aside class="cote-b">
 ${sommaire}
-<div class="demo-b"><p><b>Démo gratuite</b><br>45 minutes, dans votre restaurant.</p><a class="btn sm" href="/reserver">Réserver</a></div>
 </aside>
 <div class="corps-b">${photo}
-${html}${metier ? `\n<p class="suite-b"><a href="${metier.page}"><span>À voir aussi</span>La borne de commande pour ${metier.nom.charAt(0).toLowerCase()}${metier.nom.slice(1)}</a></p>` : ""}
+${avecAppels(html)}${metier ? `\n<p class="suite-b"><a href="${metier.page}"><span>À voir aussi</span>La borne de commande pour ${metier.nom.charAt(0).toLowerCase()}${metier.nom.slice(1)}</a></p>` : ""}
 ${partage(url, a.titre, true)}
 </div>
 </div>
 </article>
 
-${appel}${
+${reservation}${
     autres.length
       ? `
 
@@ -441,6 +502,7 @@ ${autres.map((x) => carte(x, "h3")).join("\n")}
     OG_IMAGE: echapper(imageAbsolue(a.image)),
     CLASSE: metier?.classe ? ` class="${metier.classe}"` : "",
     ROBOTS: "",
+    RESERVER: "#demo",
     JSONLD: ld.map(jsonLd).join("\n"),
     CONTENU: contenu,
   });
